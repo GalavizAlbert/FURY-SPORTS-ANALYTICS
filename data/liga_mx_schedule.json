@@ -1,0 +1,190 @@
+{
+  "days": 7,
+  "games": [
+    {
+      "game_id": "401931997",
+      "season": 2026,
+      "stage": "Apertura Quarterfinals",
+      "date": "2026-11-29",
+      "starts_at": "2026-11-29T01:00:00.000Z",
+      "status": "scheduled",
+      "status_detail": "Sat, November 28th at 8:00 PM EST",
+      "home": {
+        "team_id": "216",
+        "abbrev": "ATS",
+        "name": "Atlas",
+        "score": null
+      },
+      "away": {
+        "team_id": "223",
+        "abbrev": "TOL",
+        "name": "Toluca",
+        "score": null
+      },
+      "result": null,
+      "neutral_site": null,
+      "venue": "Estadio Jalisco",
+      "city": "Guadalajara",
+      "attendance": null,
+      "win_prob": {
+        "home": 0.269,
+        "draw": 0.259,
+        "away": 0.472,
+        "model": "elo-soccer-pregame",
+        "version": 1
+      },
+      "line": {
+        "books": 9,
+        "home_ml": 185,
+        "draw_ml": 275,
+        "away_ml": 119,
+        "total": 3.25,
+        "home_handicap": 0.13,
+        "implied": {
+          "home": 0.351,
+          "draw": 0.267,
+          "away": 0.457
+        }
+      }
+    },
+    {
+      "game_id": "401931996",
+      "season": 2026,
+      "stage": "Apertura Quarterfinals",
+      "date": "2026-11-29",
+      "starts_at": "2026-11-29T03:10:00.000Z",
+      "status": "scheduled",
+      "status_detail": "Sat, November 28th at 10:10 PM EST",
+      "home": {
+        "team_id": "227",
+        "abbrev": "AME",
+        "name": "América",
+        "score": null
+      },
+      "away": {
+        "team_id": "220",
+        "abbrev": "MTY",
+        "name": "Monterrey",
+        "score": null
+      },
+      "result": null,
+      "neutral_site": null,
+      "venue": "Estadio Banorte",
+      "city": "Mexico City",
+      "attendance": null,
+      "win_prob": {
+        "home": 0.568,
+        "draw": 0.227,
+        "away": 0.205,
+        "model": "elo-soccer-pregame",
+        "version": 1
+      },
+      "line": {
+        "books": 9,
+        "home_ml": -105,
+        "draw_ml": 235,
+        "away_ml": 285,
+        "total": 2.5,
+        "home_handicap": -0.25,
+        "implied": {
+          "home": 0.512,
+          "draw": 0.299,
+          "away": 0.26
+        }
+      }
+    },
+    {
+      "game_id": "401931983",
+      "season": 2026,
+      "stage": "Apertura Quarterfinals",
+      "date": "2026-11-30",
+      "starts_at": "2026-11-30T01:07:00.000Z",
+      "status": "scheduled",
+      "status_detail": "Sun, November 29th at 8:07 PM EST",
+      "home": {
+        "team_id": "219",
+        "abbrev": "GDL",
+        "name": "Guadalajara",
+        "score": null
+      },
+      "away": {
+        "team_id": "234",
+        "abbrev": "PAC",
+        "name": "Pachuca",
+        "score": null
+      },
+      "result": null,
+      "neutral_site": null,
+      "venue": "Estadio Akron",
+      "city": "Guadalajara",
+      "attendance": null,
+      "win_prob": {
+        "home": 0.46,
+        "draw": 0.263,
+        "away": 0.277,
+        "model": "elo-soccer-pregame",
+        "version": 1
+      },
+      "line": {
+        "books": 9,
+        "home_ml": -160,
+        "draw_ml": 295,
+        "away_ml": 380,
+        "total": 2.5,
+        "home_handicap": -0.87,
+        "implied": {
+          "home": 0.615,
+          "draw": 0.253,
+          "away": 0.208
+        }
+      }
+    },
+    {
+      "game_id": "401932000",
+      "season": 2026,
+      "stage": "Apertura Quarterfinals",
+      "date": "2026-11-30",
+      "starts_at": "2026-11-30T03:00:00.000Z",
+      "status": "scheduled",
+      "status_detail": "Sun, November 29th at 10:00 PM EST",
+      "home": {
+        "team_id": "218",
+        "abbrev": "CAZ",
+        "name": "Cruz Azul",
+        "score": null
+      },
+      "away": {
+        "team_id": "228",
+        "abbrev": "LEO",
+        "name": "León",
+        "score": null
+      },
+      "result": null,
+      "neutral_site": null,
+      "venue": "Estadio Banorte",
+      "city": "Mexico City",
+      "attendance": null,
+      "win_prob": {
+        "home": 0.713,
+        "draw": 0.179,
+        "away": 0.108,
+        "model": "elo-soccer-pregame",
+        "version": 1
+      },
+      "line": {
+        "books": 8,
+        "home_ml": -147,
+        "draw_ml": 298,
+        "away_ml": 328,
+        "total": 2.5,
+        "home_handicap": -0.37,
+        "implied": {
+          "home": 0.596,
+          "draw": 0.252,
+          "away": 0.234
+        }
+      }
+    }
+  ],
+  "count": 4
+}
