@@ -1,0 +1,8530 @@
+[
+  {
+    "game_id": "401931995",
+    "season": 2026,
+    "stage": "Apertura Quarterfinals",
+    "date": "2026-11-27",
+    "starts_at": "2026-11-27T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 0
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 4
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": null
+  },
+  {
+    "game_id": "401931982",
+    "season": 2026,
+    "stage": "Apertura Quarterfinals",
+    "date": "2026-11-27",
+    "starts_at": "2026-11-27T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": null
+  },
+  {
+    "game_id": "401931998",
+    "season": 2026,
+    "stage": "Apertura Quarterfinals",
+    "date": "2026-11-26",
+    "starts_at": "2026-11-26T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": null
+  },
+  {
+    "game_id": "401931986",
+    "season": 2026,
+    "stage": "Apertura Quarterfinals",
+    "date": "2026-11-26",
+    "starts_at": "2026-11-26T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": null
+  },
+  {
+    "game_id": "401877046",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-23",
+    "starts_at": "2026-11-23T01:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 2
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": null
+  },
+  {
+    "game_id": "401877047",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-22",
+    "starts_at": "2026-11-22T23:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401877048",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-22",
+    "starts_at": "2026-11-22T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": null
+  },
+  {
+    "game_id": "401877049",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-22",
+    "starts_at": "2026-11-22T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 0
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401877051",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-21",
+    "starts_at": "2026-11-21T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 1
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": null
+  },
+  {
+    "game_id": "401877050",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-21",
+    "starts_at": "2026-11-21T22:50:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": null
+  },
+  {
+    "game_id": "401877052",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-21",
+    "starts_at": "2026-11-21T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 1
+    },
+    "away": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": null
+  },
+  {
+    "game_id": "401877053",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-21",
+    "starts_at": "2026-11-21T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 3
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 3
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": null
+  },
+  {
+    "game_id": "401877054",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-21",
+    "starts_at": "2026-11-21T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": null
+  },
+  {
+    "game_id": "401876988",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-14",
+    "starts_at": "2026-11-14T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 0
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": null
+  },
+  {
+    "game_id": "401876902",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-09",
+    "starts_at": "2026-11-09T02:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": null
+  },
+  {
+    "game_id": "401876903",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-09",
+    "starts_at": "2026-11-09T00:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 0
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": null
+  },
+  {
+    "game_id": "401876904",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-08",
+    "starts_at": "2026-11-08T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 2
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876905",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-08",
+    "starts_at": "2026-11-08T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 4
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": null
+  },
+  {
+    "game_id": "401876906",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-08",
+    "starts_at": "2026-11-08T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 2
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": null
+  },
+  {
+    "game_id": "401876907",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-07",
+    "starts_at": "2026-11-07T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 4
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401876908",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-07",
+    "starts_at": "2026-11-07T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 0
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876909",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-07",
+    "starts_at": "2026-11-07T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": null
+  },
+  {
+    "game_id": "401876910",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-07",
+    "starts_at": "2026-11-07T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 0
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": null
+  },
+  {
+    "game_id": "401876911",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-02",
+    "starts_at": "2026-11-02T01:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876912",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-01",
+    "starts_at": "2026-11-01T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 1
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": null
+  },
+  {
+    "game_id": "401876913",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-01",
+    "starts_at": "2026-11-01T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 2
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876915",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-01",
+    "starts_at": "2026-11-01T01:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 4
+    },
+    "away": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 2
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401876914",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-11-01",
+    "starts_at": "2026-11-01T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 3
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 3
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": null
+  },
+  {
+    "game_id": "401876916",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-31",
+    "starts_at": "2026-10-31T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 3
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": null
+  },
+  {
+    "game_id": "401876917",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-31",
+    "starts_at": "2026-10-31T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": null
+  },
+  {
+    "game_id": "401876918",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-31",
+    "starts_at": "2026-10-31T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 3
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": null
+  },
+  {
+    "game_id": "401876919",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-31",
+    "starts_at": "2026-10-31T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 0
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": null
+  },
+  {
+    "game_id": "401876986",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-29",
+    "starts_at": "2026-10-29T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 1
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876920",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-26",
+    "starts_at": "2026-10-26T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 4
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": null
+  },
+  {
+    "game_id": "401876922",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-26",
+    "starts_at": "2026-10-26T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 1
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876921",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-26",
+    "starts_at": "2026-10-26T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": null
+  },
+  {
+    "game_id": "401876923",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-25",
+    "starts_at": "2026-10-25T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 4
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 3
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401876924",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-25",
+    "starts_at": "2026-10-25T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 1
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876925",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-25",
+    "starts_at": "2026-10-25T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": null
+  },
+  {
+    "game_id": "401876926",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-24",
+    "starts_at": "2026-10-24T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": null
+  },
+  {
+    "game_id": "401876927",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-24",
+    "starts_at": "2026-10-24T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 0
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876928",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-24",
+    "starts_at": "2026-10-24T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": null
+  },
+  {
+    "game_id": "401876929",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-22",
+    "starts_at": "2026-10-22T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 2
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": null
+  },
+  {
+    "game_id": "401876930",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-22",
+    "starts_at": "2026-10-22T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 1
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": null
+  },
+  {
+    "game_id": "401876931",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-22",
+    "starts_at": "2026-10-22T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": null
+  },
+  {
+    "game_id": "401876932",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-22",
+    "starts_at": "2026-10-22T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 2
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 5
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401876933",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-22",
+    "starts_at": "2026-10-22T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 4
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": null
+  },
+  {
+    "game_id": "401876935",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-21",
+    "starts_at": "2026-10-21T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 0
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": null
+  },
+  {
+    "game_id": "401876936",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-21",
+    "starts_at": "2026-10-21T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 0
+    },
+    "away": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": null
+  },
+  {
+    "game_id": "401876937",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-21",
+    "starts_at": "2026-10-21T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 2
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": null
+  },
+  {
+    "game_id": "401876934",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-21",
+    "starts_at": "2026-10-21T00:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401876938",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-19",
+    "starts_at": "2026-10-19T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 2
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": null
+  },
+  {
+    "game_id": "401876939",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-18",
+    "starts_at": "2026-10-18T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 5
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876940",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-18",
+    "starts_at": "2026-10-18T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 1
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": 26000
+  },
+  {
+    "game_id": "401876941",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-18",
+    "starts_at": "2026-10-18T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 3
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 5
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": null
+  },
+  {
+    "game_id": "401876943",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-17",
+    "starts_at": "2026-10-17T23:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401876942",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-17",
+    "starts_at": "2026-10-17T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 5
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": null
+  },
+  {
+    "game_id": "401876944",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-17",
+    "starts_at": "2026-10-17T03:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 0
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": null
+  },
+  {
+    "game_id": "401876945",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-17",
+    "starts_at": "2026-10-17T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 1
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876946",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-17",
+    "starts_at": "2026-10-17T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 0
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": null
+  },
+  {
+    "game_id": "401876947",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-12",
+    "starts_at": "2026-10-12T01:15:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 3
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 3
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876949",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-11",
+    "starts_at": "2026-10-11T23:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 3
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 3
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": null
+  },
+  {
+    "game_id": "401876948",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-11",
+    "starts_at": "2026-10-11T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 1
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": null,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": null
+  },
+  {
+    "game_id": "401876950",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-11",
+    "starts_at": "2026-10-11T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 1
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876951",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-11",
+    "starts_at": "2026-10-11T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401876952",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-10",
+    "starts_at": "2026-10-10T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": null
+  },
+  {
+    "game_id": "401876955",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-10",
+    "starts_at": "2026-10-10T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 2
+    },
+    "away": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": null
+  },
+  {
+    "game_id": "401876953",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-10",
+    "starts_at": "2026-10-10T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 3
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 2
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": null
+  },
+  {
+    "game_id": "401876954",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-10-10",
+    "starts_at": "2026-10-10T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": null
+  },
+  {
+    "game_id": "401876956",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-28",
+    "starts_at": "2026-09-28T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 2
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 4
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": null
+  },
+  {
+    "game_id": "401876957",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-28",
+    "starts_at": "2026-09-28T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": null
+  },
+  {
+    "game_id": "401876958",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-27",
+    "starts_at": "2026-09-27T18:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 2
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876960",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-27",
+    "starts_at": "2026-09-27T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": null
+  },
+  {
+    "game_id": "401876961",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-27",
+    "starts_at": "2026-09-27T03:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 1
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": null
+  },
+  {
+    "game_id": "401876962",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-26",
+    "starts_at": "2026-09-26T23:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 0
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401876959",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-26",
+    "starts_at": "2026-09-26T22:50:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 3
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 3
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876963",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-26",
+    "starts_at": "2026-09-26T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 2
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": null
+  },
+  {
+    "game_id": "401876964",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-26",
+    "starts_at": "2026-09-26T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 4
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 2
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876965",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-21",
+    "starts_at": "2026-09-21T02:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": null
+  },
+  {
+    "game_id": "401876966",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-21",
+    "starts_at": "2026-09-21T00:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": null
+  },
+  {
+    "game_id": "401876967",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-21",
+    "starts_at": "2026-09-21T00:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": null
+  },
+  {
+    "game_id": "401876968",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-20",
+    "starts_at": "2026-09-20T03:15:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 2
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876969",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-20",
+    "starts_at": "2026-09-20T01:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 1
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": null
+  },
+  {
+    "game_id": "401876970",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-19",
+    "starts_at": "2026-09-19T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 3
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": null
+  },
+  {
+    "game_id": "401876971",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-19",
+    "starts_at": "2026-09-19T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401876972",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-19",
+    "starts_at": "2026-09-19T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 2
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": null
+  },
+  {
+    "game_id": "401876973",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-19",
+    "starts_at": "2026-09-19T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "away": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": null
+  },
+  {
+    "game_id": "401876991",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-16",
+    "starts_at": "2026-09-16T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 0
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": null
+  },
+  {
+    "game_id": "401876977",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-15",
+    "starts_at": "2026-09-15T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": null
+  },
+  {
+    "game_id": "401876975",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-14",
+    "starts_at": "2026-09-14T01:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 3
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401876976",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-14",
+    "starts_at": "2026-09-14T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 2
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": null
+  },
+  {
+    "game_id": "401876981",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-13",
+    "starts_at": "2026-09-13T03:15:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 4
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 3
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876974",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-13",
+    "starts_at": "2026-09-13T01:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": null
+  },
+  {
+    "game_id": "401876982",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-12",
+    "starts_at": "2026-09-12T23:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 5
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 2
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": null
+  },
+  {
+    "game_id": "401876978",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-12",
+    "starts_at": "2026-09-12T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 0
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": null
+  },
+  {
+    "game_id": "401876979",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-12",
+    "starts_at": "2026-09-12T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 0
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876980",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-12",
+    "starts_at": "2026-09-12T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 0
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": null
+  },
+  {
+    "game_id": "401876984",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-11",
+    "starts_at": "2026-09-11T03:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 3
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876983",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-06",
+    "starts_at": "2026-09-06T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 1
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876985",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-06",
+    "starts_at": "2026-09-06T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "away": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401876987",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-06",
+    "starts_at": "2026-09-06T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": null
+  },
+  {
+    "game_id": "401876989",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-05",
+    "starts_at": "2026-09-05T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 0
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": null
+  },
+  {
+    "game_id": "401876990",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-09-05",
+    "starts_at": "2026-09-05T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 0
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": null
+  },
+  {
+    "game_id": "401876992",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-31",
+    "starts_at": "2026-08-31T02:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 1
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": null
+  },
+  {
+    "game_id": "401876993",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-31",
+    "starts_at": "2026-08-31T00:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 4
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": null
+  },
+  {
+    "game_id": "401876994",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-30",
+    "starts_at": "2026-08-30T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 0
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": null
+  },
+  {
+    "game_id": "401876995",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-30",
+    "starts_at": "2026-08-30T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 2
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401876996",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-29",
+    "starts_at": "2026-08-29T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 1
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": null
+  },
+  {
+    "game_id": "401876997",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-29",
+    "starts_at": "2026-08-29T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401876998",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-29",
+    "starts_at": "2026-08-29T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 2
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": null
+  },
+  {
+    "game_id": "401876999",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-29",
+    "starts_at": "2026-08-29T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 1
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401877000",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-29",
+    "starts_at": "2026-08-29T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": null
+  },
+  {
+    "game_id": "401877001",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-24",
+    "starts_at": "2026-08-24T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 1
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401877002",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-23",
+    "starts_at": "2026-08-23T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 1
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": null
+  },
+  {
+    "game_id": "401877003",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-23",
+    "starts_at": "2026-08-23T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 0
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401877009",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-23",
+    "starts_at": "2026-08-23T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 3
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 2
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": null
+  },
+  {
+    "game_id": "401877006",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-22",
+    "starts_at": "2026-08-22T23:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 5
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 2
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401877007",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-22",
+    "starts_at": "2026-08-22T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": null
+  },
+  {
+    "game_id": "401877008",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-22",
+    "starts_at": "2026-08-22T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": null
+  },
+  {
+    "game_id": "401877004",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-22",
+    "starts_at": "2026-08-22T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 2
+    },
+    "away": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": null
+  },
+  {
+    "game_id": "401877005",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-22",
+    "starts_at": "2026-08-22T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": null
+  },
+  {
+    "game_id": "401877010",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-18",
+    "starts_at": "2026-08-18T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": null
+  },
+  {
+    "game_id": "401877011",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-18",
+    "starts_at": "2026-08-18T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": null
+  },
+  {
+    "game_id": "401877012",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-17",
+    "starts_at": "2026-08-17T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 2
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": null
+  },
+  {
+    "game_id": "401877013",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-17",
+    "starts_at": "2026-08-17T01:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 0
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": null
+  },
+  {
+    "game_id": "401877014",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-16",
+    "starts_at": "2026-08-16T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 3
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401877015",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-16",
+    "starts_at": "2026-08-16T18:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 0
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401877016",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-16",
+    "starts_at": "2026-08-16T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 2
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401877017",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-16",
+    "starts_at": "2026-08-16T01:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 6
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": null
+  },
+  {
+    "game_id": "401877018",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-15",
+    "starts_at": "2026-08-15T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 0
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401877019",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-03",
+    "starts_at": "2026-08-03T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 3
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": null
+  },
+  {
+    "game_id": "401877020",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-02",
+    "starts_at": "2026-08-02T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 3
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401877021",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-02",
+    "starts_at": "2026-08-02T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "away": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401877023",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-02",
+    "starts_at": "2026-08-02T01:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": null
+  },
+  {
+    "game_id": "401877022",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-02",
+    "starts_at": "2026-08-02T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 0
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401877024",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-01",
+    "starts_at": "2026-08-01T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 3
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 2
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": null
+  },
+  {
+    "game_id": "401877025",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-01",
+    "starts_at": "2026-08-01T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 5
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": null
+  },
+  {
+    "game_id": "401877026",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-01",
+    "starts_at": "2026-08-01T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 0
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": null
+  },
+  {
+    "game_id": "401877027",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-08-01",
+    "starts_at": "2026-08-01T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": null
+  },
+  {
+    "game_id": "401877028",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-27",
+    "starts_at": "2026-07-27T01:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 1
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": null
+  },
+  {
+    "game_id": "401877029",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-26",
+    "starts_at": "2026-07-26T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 2
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": null
+  },
+  {
+    "game_id": "401877030",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-26",
+    "starts_at": "2026-07-26T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 0
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": null
+  },
+  {
+    "game_id": "401877034",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-26",
+    "starts_at": "2026-07-26T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 2
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": null
+  },
+  {
+    "game_id": "401877031",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-25",
+    "starts_at": "2026-07-25T23:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401877032",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-25",
+    "starts_at": "2026-07-25T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 1
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": null
+  },
+  {
+    "game_id": "401877033",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-25",
+    "starts_at": "2026-07-25T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 1
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401877035",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-22",
+    "starts_at": "2026-07-22T03:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 1
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": null
+  },
+  {
+    "game_id": "401877036",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-22",
+    "starts_at": "2026-07-22T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401877037",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-19",
+    "starts_at": "2026-07-19T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 0
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": null
+  },
+  {
+    "game_id": "401877039",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-19",
+    "starts_at": "2026-07-19T01:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 0
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401877038",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-19",
+    "starts_at": "2026-07-19T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 3
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 2
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": null
+  },
+  {
+    "game_id": "401877040",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-18",
+    "starts_at": "2026-07-18T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 0
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401877041",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-18",
+    "starts_at": "2026-07-18T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 0
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": null
+  },
+  {
+    "game_id": "401877042",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-18",
+    "starts_at": "2026-07-18T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": null
+  },
+  {
+    "game_id": "401877043",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-18",
+    "starts_at": "2026-07-18T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 2
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": null
+  },
+  {
+    "game_id": "401877044",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-17",
+    "starts_at": "2026-07-17T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 3
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": null
+  },
+  {
+    "game_id": "401877045",
+    "season": 2026,
+    "stage": "Apertura Regular Season",
+    "date": "2026-07-17",
+    "starts_at": "2026-07-17T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 2
+    },
+    "away": {
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": null
+  },
+  {
+    "game_id": "401873246",
+    "season": 2026,
+    "stage": "Clausura Final",
+    "date": "2026-05-25",
+    "starts_at": "2026-05-25T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 1
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401873245",
+    "season": 2026,
+    "stage": "Clausura Final",
+    "date": "2026-05-22",
+    "starts_at": "2026-05-22T02:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 0
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Ciudad de los Deportes",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401872573",
+    "season": 2026,
+    "stage": "Clausura Semifinals",
+    "date": "2026-05-18",
+    "starts_at": "2026-05-18T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 1
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401872571",
+    "season": 2026,
+    "stage": "Clausura Semifinals",
+    "date": "2026-05-17",
+    "starts_at": "2026-05-17T01:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401872572",
+    "season": 2026,
+    "stage": "Clausura Semifinals",
+    "date": "2026-05-15",
+    "starts_at": "2026-05-15T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 1
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": null
+  },
+  {
+    "game_id": "401872570",
+    "season": 2026,
+    "stage": "Clausura Semifinals",
+    "date": "2026-05-14",
+    "starts_at": "2026-05-14T02:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401870508",
+    "season": 2026,
+    "stage": "Clausura Quarterfinals",
+    "date": "2026-05-11",
+    "starts_at": "2026-05-11T01:15:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 3
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 3
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401870615",
+    "season": 2026,
+    "stage": "Clausura Quarterfinals",
+    "date": "2026-05-10",
+    "starts_at": "2026-05-10T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": null
+  },
+  {
+    "game_id": "401870509",
+    "season": 2026,
+    "stage": "Clausura Quarterfinals",
+    "date": "2026-05-10",
+    "starts_at": "2026-05-10T03:15:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 1
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401870507",
+    "season": 2026,
+    "stage": "Clausura Quarterfinals",
+    "date": "2026-05-10",
+    "starts_at": "2026-05-10T01:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 2
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401870614",
+    "season": 2026,
+    "stage": "Clausura Quarterfinals",
+    "date": "2026-05-04",
+    "starts_at": "2026-05-04T01:15:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 0
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": null
+  },
+  {
+    "game_id": "401870485",
+    "season": 2026,
+    "stage": "Clausura Quarterfinals",
+    "date": "2026-05-03",
+    "starts_at": "2026-05-03T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 3
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 3
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401870484",
+    "season": 2026,
+    "stage": "Clausura Quarterfinals",
+    "date": "2026-05-03",
+    "starts_at": "2026-05-03T03:15:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 2
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401870486",
+    "season": 2026,
+    "stage": "Clausura Quarterfinals",
+    "date": "2026-05-03",
+    "starts_at": "2026-05-03T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 3
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": null
+  },
+  {
+    "game_id": "401840967",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-27",
+    "starts_at": "2026-04-27T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 4
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": 20448
+  },
+  {
+    "game_id": "401840966",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-26",
+    "starts_at": "2026-04-26T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 3
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": 11568
+  },
+  {
+    "game_id": "401840965",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-26",
+    "starts_at": "2026-04-26T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 0
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": 37516
+  },
+  {
+    "game_id": "401840964",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-26",
+    "starts_at": "2026-04-26T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 2
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": 6942
+  },
+  {
+    "game_id": "401840963",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-26",
+    "starts_at": "2026-04-26T01:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 0
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": 39994
+  },
+  {
+    "game_id": "401840962",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-26",
+    "starts_at": "2026-04-26T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 4
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": 27273
+  },
+  {
+    "game_id": "401840960",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-25",
+    "starts_at": "2026-04-25T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 0
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": 20263
+  },
+  {
+    "game_id": "401840961",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-25",
+    "starts_at": "2026-04-25T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 5
+    },
+    "away": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": 41615
+  },
+  {
+    "game_id": "401840959",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-25",
+    "starts_at": "2026-04-25T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 9979
+  },
+  {
+    "game_id": "401840958",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-23",
+    "starts_at": "2026-04-23T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 0
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": 20598
+  },
+  {
+    "game_id": "401840957",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-23",
+    "starts_at": "2026-04-23T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 3
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": 17333
+  },
+  {
+    "game_id": "401840954",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-23",
+    "starts_at": "2026-04-23T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 0
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": 22052
+  },
+  {
+    "game_id": "401840955",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-23",
+    "starts_at": "2026-04-23T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 2
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": 10695
+  },
+  {
+    "game_id": "401840956",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-23",
+    "starts_at": "2026-04-23T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 4
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 3
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio El Encanto",
+    "city": "Mazatlán",
+    "attendance": 19384
+  },
+  {
+    "game_id": "401840953",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-22",
+    "starts_at": "2026-04-22T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": 26668
+  },
+  {
+    "game_id": "401840952",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-22",
+    "starts_at": "2026-04-22T03:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 2
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": 28391
+  },
+  {
+    "game_id": "401840950",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-22",
+    "starts_at": "2026-04-22T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 4
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 2
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": 19156
+  },
+  {
+    "game_id": "401840951",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-22",
+    "starts_at": "2026-04-22T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": 29822
+  },
+  {
+    "game_id": "401840949",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-19",
+    "starts_at": "2026-04-19T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 0
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": 12312
+  },
+  {
+    "game_id": "401840948",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-19",
+    "starts_at": "2026-04-19T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 2
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": 42041
+  },
+  {
+    "game_id": "401840947",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-19",
+    "starts_at": "2026-04-19T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 3
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": 24792
+  },
+  {
+    "game_id": "401840945",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-19",
+    "starts_at": "2026-04-19T01:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 5
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": 38266
+  },
+  {
+    "game_id": "401840946",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-19",
+    "starts_at": "2026-04-19T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 1
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": 39138
+  },
+  {
+    "game_id": "401840943",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-18",
+    "starts_at": "2026-04-18T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": 15936
+  },
+  {
+    "game_id": "401840944",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-18",
+    "starts_at": "2026-04-18T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 1
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 8336
+  },
+  {
+    "game_id": "401840941",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-18",
+    "starts_at": "2026-04-18T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 1
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio El Encanto",
+    "city": "Mazatlán",
+    "attendance": 11581
+  },
+  {
+    "game_id": "401840942",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-18",
+    "starts_at": "2026-04-18T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 0
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": 21016
+  },
+  {
+    "game_id": "401840940",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-13",
+    "starts_at": "2026-04-13T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 1
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": 27272
+  },
+  {
+    "game_id": "401840939",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-12",
+    "starts_at": "2026-04-12T18:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 3
+    },
+    "away": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": 25820
+  },
+  {
+    "game_id": "401840938",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-12",
+    "starts_at": "2026-04-12T03:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 1
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": 46884
+  },
+  {
+    "game_id": "401840936",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-12",
+    "starts_at": "2026-04-12T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 4
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 2
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": 9365
+  },
+  {
+    "game_id": "401840937",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-12",
+    "starts_at": "2026-04-12T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 0
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": 19217
+  },
+  {
+    "game_id": "401840934",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-11",
+    "starts_at": "2026-04-11T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 3
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": 9633
+  },
+  {
+    "game_id": "401840935",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-11",
+    "starts_at": "2026-04-11T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 4
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": 41615
+  },
+  {
+    "game_id": "401840933",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-11",
+    "starts_at": "2026-04-11T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": 8752
+  },
+  {
+    "game_id": "401840932",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-11",
+    "starts_at": "2026-04-11T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 0
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 11503
+  },
+  {
+    "game_id": "401840876",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-08",
+    "starts_at": "2026-04-08T00:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": 7593
+  },
+  {
+    "game_id": "401840931",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-06",
+    "starts_at": "2026-04-06T02:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 2
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": 40907
+  },
+  {
+    "game_id": "401840929",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-05",
+    "starts_at": "2026-04-05T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 1
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": 23258
+  },
+  {
+    "game_id": "401840927",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-05",
+    "starts_at": "2026-04-05T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 1
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 14726
+  },
+  {
+    "game_id": "401840928",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-05",
+    "starts_at": "2026-04-05T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": 22437
+  },
+  {
+    "game_id": "401840926",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-04",
+    "starts_at": "2026-04-04T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 1
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": 41467
+  },
+  {
+    "game_id": "401840930",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-04",
+    "starts_at": "2026-04-04T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": 21363
+  },
+  {
+    "game_id": "401840925",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-04",
+    "starts_at": "2026-04-04T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 1
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": 21533
+  },
+  {
+    "game_id": "401840924",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-04",
+    "starts_at": "2026-04-04T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 2
+    },
+    "away": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": 16632
+  },
+  {
+    "game_id": "401840923",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-04-04",
+    "starts_at": "2026-04-04T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 14344
+  },
+  {
+    "game_id": "401840922",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-23",
+    "starts_at": "2026-03-23T01:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 2
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": 11511
+  },
+  {
+    "game_id": "401840917",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-22",
+    "starts_at": "2026-03-22T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 1
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": 18509
+  },
+  {
+    "game_id": "401840921",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-22",
+    "starts_at": "2026-03-22T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 2
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": 10821
+  },
+  {
+    "game_id": "401840920",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-22",
+    "starts_at": "2026-03-22T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 1
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": 42610
+  },
+  {
+    "game_id": "401840919",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-22",
+    "starts_at": "2026-03-22T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 2
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": 48853
+  },
+  {
+    "game_id": "401840918",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-22",
+    "starts_at": "2026-03-22T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 1
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": 10659
+  },
+  {
+    "game_id": "401840916",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-21",
+    "starts_at": "2026-03-21T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 0
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": 15321
+  },
+  {
+    "game_id": "401840915",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-21",
+    "starts_at": "2026-03-21T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 1
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio El Encanto",
+    "city": "Mazatlán",
+    "attendance": 13746
+  },
+  {
+    "game_id": "401840914",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-21",
+    "starts_at": "2026-03-21T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 3
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": 14840
+  },
+  {
+    "game_id": "401840913",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-19",
+    "starts_at": "2026-03-19T02:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 5
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": 35150
+  },
+  {
+    "game_id": "401840912",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-16",
+    "starts_at": "2026-03-16T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 2
+    },
+    "away": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Ciudad de los Deportes",
+    "city": "Mexico City",
+    "attendance": 24786
+  },
+  {
+    "game_id": "401840904",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-15",
+    "starts_at": "2026-03-15T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 0
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": 40217
+  },
+  {
+    "game_id": "401840911",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-15",
+    "starts_at": "2026-03-15T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 2
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": 42223
+  },
+  {
+    "game_id": "401840909",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-15",
+    "starts_at": "2026-03-15T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 0
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": 23301
+  },
+  {
+    "game_id": "401840910",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-15",
+    "starts_at": "2026-03-15T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 1
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": 27272
+  },
+  {
+    "game_id": "401840907",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-14",
+    "starts_at": "2026-03-14T23:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 3
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": 36263
+  },
+  {
+    "game_id": "401840908",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-14",
+    "starts_at": "2026-03-14T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 1
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": 11096
+  },
+  {
+    "game_id": "401840906",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-14",
+    "starts_at": "2026-03-14T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 2
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": 9425
+  },
+  {
+    "game_id": "401840905",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-14",
+    "starts_at": "2026-03-14T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 0
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 12190
+  },
+  {
+    "game_id": "401840903",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-09",
+    "starts_at": "2026-03-09T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 1
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": 14833
+  },
+  {
+    "game_id": "401840902",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-08",
+    "starts_at": "2026-03-08T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 3
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": 27273
+  },
+  {
+    "game_id": "401840900",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-08",
+    "starts_at": "2026-03-08T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": 41615
+  },
+  {
+    "game_id": "401840898",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-08",
+    "starts_at": "2026-03-08T01:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": 10893
+  },
+  {
+    "game_id": "401840899",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-08",
+    "starts_at": "2026-03-08T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": 36767
+  },
+  {
+    "game_id": "401840897",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-07",
+    "starts_at": "2026-03-07T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 3
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 10090
+  },
+  {
+    "game_id": "401840901",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-07",
+    "starts_at": "2026-03-07T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": 29388
+  },
+  {
+    "game_id": "401840896",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-07",
+    "starts_at": "2026-03-07T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 0
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": 18290
+  },
+  {
+    "game_id": "401840895",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-07",
+    "starts_at": "2026-03-07T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 4
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio El Encanto",
+    "city": "Mazatlán",
+    "attendance": 6792
+  },
+  {
+    "game_id": "401840893",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-05",
+    "starts_at": "2026-03-05T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 2
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": 15171
+  },
+  {
+    "game_id": "401840894",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-05",
+    "starts_at": "2026-03-05T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 1
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Ciudad de los Deportes",
+    "city": "Mexico City",
+    "attendance": 12560
+  },
+  {
+    "game_id": "401840891",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-05",
+    "starts_at": "2026-03-05T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 4
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": 36491
+  },
+  {
+    "game_id": "401840892",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-05",
+    "starts_at": "2026-03-05T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 3
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 15661
+  },
+  {
+    "game_id": "401840889",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-04",
+    "starts_at": "2026-03-04T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 2
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": 29068
+  },
+  {
+    "game_id": "401840890",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-04",
+    "starts_at": "2026-03-04T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 4
+    },
+    "away": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": 8808
+  },
+  {
+    "game_id": "401840887",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-04",
+    "starts_at": "2026-03-04T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": 8601
+  },
+  {
+    "game_id": "401840888",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-04",
+    "starts_at": "2026-03-04T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 1
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": 15065
+  },
+  {
+    "game_id": "401840886",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-01",
+    "starts_at": "2026-03-01T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 1
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 4
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Ciudad de los Deportes",
+    "city": "Mexico City",
+    "attendance": 26410
+  },
+  {
+    "game_id": "401840884",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-01",
+    "starts_at": "2026-03-01T01:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": 24456
+  },
+  {
+    "game_id": "401840885",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-03-01",
+    "starts_at": "2026-03-01T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": 47907
+  },
+  {
+    "game_id": "401840882",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-28",
+    "starts_at": "2026-02-28T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 0
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": 11416
+  },
+  {
+    "game_id": "401840883",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-28",
+    "starts_at": "2026-02-28T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": 27273
+  },
+  {
+    "game_id": "401840880",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-28",
+    "starts_at": "2026-02-28T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 1
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": 21333
+  },
+  {
+    "game_id": "401840881",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-28",
+    "starts_at": "2026-02-28T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 3
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": 8242
+  },
+  {
+    "game_id": "401840878",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-28",
+    "starts_at": "2026-02-28T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 1
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio El Encanto",
+    "city": "Mazatlán",
+    "attendance": 6971
+  },
+  {
+    "game_id": "401840879",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-28",
+    "starts_at": "2026-02-28T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 2
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": 9911
+  },
+  {
+    "game_id": "401840875",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-22",
+    "starts_at": "2026-02-22T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 2
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": 21867
+  },
+  {
+    "game_id": "401840877",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-22",
+    "starts_at": "2026-02-22T05:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 1
+    },
+    "away": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": 15333
+  },
+  {
+    "game_id": "401840874",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-22",
+    "starts_at": "2026-02-22T03:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 43134
+  },
+  {
+    "game_id": "401840872",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-22",
+    "starts_at": "2026-02-22T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": 25098
+  },
+  {
+    "game_id": "401840873",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-22",
+    "starts_at": "2026-02-22T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 0
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": 20013
+  },
+  {
+    "game_id": "401840871",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-21",
+    "starts_at": "2026-02-21T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 3
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 2
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": 16057
+  },
+  {
+    "game_id": "401840870",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-21",
+    "starts_at": "2026-02-21T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 0
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 4
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 37204
+  },
+  {
+    "game_id": "401840869",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-21",
+    "starts_at": "2026-02-21T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": 41615
+  },
+  {
+    "game_id": "401840867",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-15",
+    "starts_at": "2026-02-15T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 1
+    },
+    "away": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": 10767
+  },
+  {
+    "game_id": "401840868",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-15",
+    "starts_at": "2026-02-15T22:30:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 16419
+  },
+  {
+    "game_id": "401840866",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-15",
+    "starts_at": "2026-02-15T03:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": 43078
+  },
+  {
+    "game_id": "401840861",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-15",
+    "starts_at": "2026-02-15T01:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 1
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": 6796
+  },
+  {
+    "game_id": "401840864",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-15",
+    "starts_at": "2026-02-15T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 1
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": 44902
+  },
+  {
+    "game_id": "401840863",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-14",
+    "starts_at": "2026-02-14T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 3
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": 13170
+  },
+  {
+    "game_id": "401840865",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-14",
+    "starts_at": "2026-02-14T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 3
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": 10627
+  },
+  {
+    "game_id": "401840862",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-14",
+    "starts_at": "2026-02-14T03:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 1
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": 27273
+  },
+  {
+    "game_id": "401840860",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-14",
+    "starts_at": "2026-02-14T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 2
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 16340
+  },
+  {
+    "game_id": "401840859",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-08",
+    "starts_at": "2026-02-08T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 1
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Ciudad de los Deportes",
+    "city": "Mexico City",
+    "attendance": 23939
+  },
+  {
+    "game_id": "401840858",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-08",
+    "starts_at": "2026-02-08T01:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": 7112
+  },
+  {
+    "game_id": "401840857",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-08",
+    "starts_at": "2026-02-08T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 2
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": 22127
+  },
+  {
+    "game_id": "401840855",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-07",
+    "starts_at": "2026-02-07T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 2
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": 11333
+  },
+  {
+    "game_id": "401840856",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-07",
+    "starts_at": "2026-02-07T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 1
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": 27273
+  },
+  {
+    "game_id": "401840853",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-07",
+    "starts_at": "2026-02-07T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 1
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio El Encanto",
+    "city": "Mazatlán",
+    "attendance": 16251
+  },
+  {
+    "game_id": "401840854",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-07",
+    "starts_at": "2026-02-07T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 0
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": 16933
+  },
+  {
+    "game_id": "401840851",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-07",
+    "starts_at": "2026-02-07T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 5
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": 38487
+  },
+  {
+    "game_id": "401840852",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-07",
+    "starts_at": "2026-02-07T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 4
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": 13337
+  },
+  {
+    "game_id": "401840849",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-01",
+    "starts_at": "2026-02-01T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 0
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": 12338
+  },
+  {
+    "game_id": "401840846",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-01",
+    "starts_at": "2026-02-01T01:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": 22565
+  },
+  {
+    "game_id": "401840847",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-02-01",
+    "starts_at": "2026-02-01T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 2
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": 44748
+  },
+  {
+    "game_id": "401840845",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-31",
+    "starts_at": "2026-01-31T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "away": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": 19723
+  },
+  {
+    "game_id": "401840850",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-31",
+    "starts_at": "2026-01-31T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 2
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": 22883
+  },
+  {
+    "game_id": "401840848",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-31",
+    "starts_at": "2026-01-31T22:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 2
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Ciudad de los Deportes",
+    "city": "Mexico City",
+    "attendance": 26544
+  },
+  {
+    "game_id": "401840844",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-31",
+    "starts_at": "2026-01-31T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 3
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 4
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": 14124
+  },
+  {
+    "game_id": "401840843",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-31",
+    "starts_at": "2026-01-31T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 4
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": 20130
+  },
+  {
+    "game_id": "401840842",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-31",
+    "starts_at": "2026-01-31T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 0
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 20703
+  },
+  {
+    "game_id": "401840841",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-19",
+    "starts_at": "2026-01-19T01:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 0
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": 13403
+  },
+  {
+    "game_id": "401840840",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-18",
+    "starts_at": "2026-01-18T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 2
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": 11767
+  },
+  {
+    "game_id": "401840839",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-18",
+    "starts_at": "2026-01-18T18:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 1
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": 21487
+  },
+  {
+    "game_id": "401840837",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-18",
+    "starts_at": "2026-01-18T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 1
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": 17733
+  },
+  {
+    "game_id": "401840838",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-18",
+    "starts_at": "2026-01-18T03:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 1
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 15440
+  },
+  {
+    "game_id": "401840836",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-18",
+    "starts_at": "2026-01-18T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 0
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": 40319
+  },
+  {
+    "game_id": "401840834",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-17",
+    "starts_at": "2026-01-17T23:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 2
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": 34839
+  },
+  {
+    "game_id": "401840835",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-17",
+    "starts_at": "2026-01-17T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 0
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": 17557
+  },
+  {
+    "game_id": "401840833",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-17",
+    "starts_at": "2026-01-17T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 1
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 5
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio El Encanto",
+    "city": "Mazatlán",
+    "attendance": 9411
+  },
+  {
+    "game_id": "401840832",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-15",
+    "starts_at": "2026-01-15T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 3
+    },
+    "away": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": 26513
+  },
+  {
+    "game_id": "401840831",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-15",
+    "starts_at": "2026-01-15T03:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 0
+    },
+    "away": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Universitario",
+    "city": "San Nicolás de los Garza",
+    "attendance": 40074
+  },
+  {
+    "game_id": "401840829",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-15",
+    "starts_at": "2026-01-15T01:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 0
+    },
+    "away": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Ciudad de los Deportes",
+    "city": "Mexico City",
+    "attendance": 15331
+  },
+  {
+    "game_id": "401840830",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-15",
+    "starts_at": "2026-01-15T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "away": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Corregidora",
+    "city": "Santiago de Querétaro",
+    "attendance": 10915
+  },
+  {
+    "game_id": "401840827",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-14",
+    "starts_at": "2026-01-14T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "away": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 7519
+  },
+  {
+    "game_id": "401840828",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-14",
+    "starts_at": "2026-01-14T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 0
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Benito Juárez",
+    "city": "Ciudad Juárez",
+    "attendance": 14558
+  },
+  {
+    "game_id": "401840825",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-14",
+    "starts_at": "2026-01-14T01:06:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Hidalgo",
+    "city": "Pachuca",
+    "attendance": 9114
+  },
+  {
+    "game_id": "401840824",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-14",
+    "starts_at": "2026-01-14T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 0
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Victoria",
+    "city": "Aguascalientes",
+    "attendance": 12638
+  },
+  {
+    "game_id": "401840826",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-13",
+    "starts_at": "2026-01-13T23:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 2
+    },
+    "away": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Cuauhtémoc",
+    "city": "Puebla",
+    "attendance": 8696
+  },
+  {
+    "game_id": "401840823",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-12",
+    "starts_at": "2026-01-12T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "score": 1
+    },
+    "away": {
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Libertad Financiera",
+    "city": "San Luis Potosi",
+    "attendance": 16900
+  },
+  {
+    "game_id": "401840822",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-11",
+    "starts_at": "2026-01-11T18:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "score": 1
+    },
+    "away": {
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Olímpico Universitario",
+    "city": "Mexico City",
+    "attendance": 22135
+  },
+  {
+    "game_id": "401840821",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-11",
+    "starts_at": "2026-01-11T03:05:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 1
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": 45238
+  },
+  {
+    "game_id": "401840819",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-11",
+    "starts_at": "2026-01-11T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio León",
+    "city": "León de los Aldamas",
+    "attendance": 18694
+  },
+  {
+    "game_id": "401840820",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-11",
+    "starts_at": "2026-01-11T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "score": 1
+    },
+    "away": {
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "score": 3
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Corona",
+    "city": "Torreón",
+    "attendance": 15174
+  },
+  {
+    "game_id": "401840818",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-10",
+    "starts_at": "2026-01-10T23:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 2
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": 35278
+  },
+  {
+    "game_id": "401840815",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-10",
+    "starts_at": "2026-01-10T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 1
+    },
+    "away": {
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": 17086
+  },
+  {
+    "game_id": "401840816",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-10",
+    "starts_at": "2026-01-10T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "score": 0
+    },
+    "away": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Caliente",
+    "city": "Tijuana",
+    "attendance": 28833
+  },
+  {
+    "game_id": "401840817",
+    "season": 2026,
+    "stage": "Clausura Regular Season",
+    "date": "2026-01-10",
+    "starts_at": "2026-01-10T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "score": 1
+    },
+    "away": {
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio El Encanto",
+    "city": "Mazatlán",
+    "attendance": 6472
+  },
+  {
+    "game_id": "401932000",
+    "season": 2026,
+    "stage": "Apertura Quarterfinals",
+    "date": "2026-11-30",
+    "starts_at": "2026-11-30T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "away": {
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401931983",
+    "season": 2026,
+    "stage": "Apertura Quarterfinals",
+    "date": "2026-11-30",
+    "starts_at": "2026-11-30T01:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 4
+    },
+    "away": {
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": false,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": null
+  },
+  {
+    "game_id": "401931996",
+    "season": 2026,
+    "stage": "Apertura Quarterfinals",
+    "date": "2026-11-29",
+    "starts_at": "2026-11-29T03:10:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "score": 0
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 2
+    },
+    "result": "A",
+    "neutral_site": false,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null
+  },
+  {
+    "game_id": "401931997",
+    "season": 2026,
+    "stage": "Apertura Quarterfinals",
+    "date": "2026-11-29",
+    "starts_at": "2026-11-29T01:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "score": 2
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 2
+    },
+    "result": "D",
+    "neutral_site": false,
+    "venue": "Estadio Jalisco",
+    "city": "Guadalajara",
+    "attendance": null
+  }
+]

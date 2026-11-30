@@ -1,0 +1,159 @@
+{
+  "as_of": "2026-11-30",
+  "ratings": [
+    {
+      "rank": 1,
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "elo": 1658,
+      "last_game": "2026-11-30"
+    },
+    {
+      "rank": 2,
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "elo": 1619.3,
+      "last_game": "2026-11-30"
+    },
+    {
+      "rank": 3,
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "elo": 1604,
+      "last_game": "2026-11-29"
+    },
+    {
+      "rank": 4,
+      "team_id": "234",
+      "abbrev": "PAC",
+      "name": "Pachuca",
+      "elo": 1586.3,
+      "last_game": "2026-11-30"
+    },
+    {
+      "rank": 5,
+      "team_id": "227",
+      "abbrev": "AME",
+      "name": "América",
+      "elo": 1574.3,
+      "last_game": "2026-11-29"
+    },
+    {
+      "rank": 6,
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "elo": 1542.8,
+      "last_game": "2026-11-29"
+    },
+    {
+      "rank": 7,
+      "team_id": "10125",
+      "abbrev": "TIJ",
+      "name": "Tijuana",
+      "elo": 1538.9,
+      "last_game": "2026-11-21"
+    },
+    {
+      "rank": 8,
+      "team_id": "233",
+      "abbrev": "UNAM",
+      "name": "Pumas UNAM",
+      "elo": 1524.2,
+      "last_game": "2026-11-22"
+    },
+    {
+      "rank": 9,
+      "team_id": "232",
+      "abbrev": "UANL",
+      "name": "Tigres UANL",
+      "elo": 1510.6,
+      "last_game": "2026-11-22"
+    },
+    {
+      "rank": 10,
+      "team_id": "228",
+      "abbrev": "LEO",
+      "name": "León",
+      "elo": 1486.6,
+      "last_game": "2026-11-30"
+    },
+    {
+      "rank": 11,
+      "team_id": "216",
+      "abbrev": "ATS",
+      "name": "Atlas",
+      "elo": 1476.5,
+      "last_game": "2026-11-29"
+    },
+    {
+      "rank": 12,
+      "team_id": "15720",
+      "abbrev": "ASL",
+      "name": "Atlético de San Luis",
+      "elo": 1449,
+      "last_game": "2026-11-21"
+    },
+    {
+      "rank": 13,
+      "team_id": "225",
+      "abbrev": "SAN",
+      "name": "Santos",
+      "elo": 1447,
+      "last_game": "2026-11-21"
+    },
+    {
+      "rank": 14,
+      "team_id": "222",
+      "abbrev": "QRO",
+      "name": "Querétaro",
+      "elo": 1442.4,
+      "last_game": "2026-11-23"
+    },
+    {
+      "rank": 15,
+      "team_id": "226",
+      "abbrev": "ATL",
+      "name": "Atlante",
+      "elo": 1435,
+      "last_game": "2026-11-21"
+    },
+    {
+      "rank": 16,
+      "team_id": "17851",
+      "abbrev": "JUA",
+      "name": "FC Juárez",
+      "elo": 1408.9,
+      "last_game": "2026-11-21"
+    },
+    {
+      "rank": 17,
+      "team_id": "229",
+      "abbrev": "NCX",
+      "name": "Necaxa",
+      "elo": 1407,
+      "last_game": "2026-11-23"
+    },
+    {
+      "rank": 18,
+      "team_id": "20702",
+      "abbrev": "MAZ",
+      "name": "Mazatlán FC",
+      "elo": 1403.3,
+      "last_game": "2026-04-25"
+    },
+    {
+      "rank": 19,
+      "team_id": "231",
+      "abbrev": "PUE",
+      "name": "Puebla",
+      "elo": 1395.7,
+      "last_game": "2026-11-21"
+    }
+  ],
+  "count": 19,
+  "method": "Elo from every final match in this competition: K 20, home advantage 60 points (none at neutral venues), scaled by goal difference, a third of the way back to 1500 between seasons. 400 points = 10-to-1 odds. A rating moves only on this competition's matches."
+}
