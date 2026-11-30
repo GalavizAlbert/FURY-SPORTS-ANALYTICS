@@ -1512,7 +1512,7 @@ html[data-fury-theme="light"] #matchaiTab .fury-favorite-badge{background:#dcfce
 <section class="hidden" id="matchaiTab">
 <div class="player-hero"><div class="player-eyebrow">FURY SPORTS AI / FIXTURE INTELLIGENCE</div><h2>Projections</h2><p>Compact Poisson match projections for every fixture in Odds &amp; Schedule: projected score, expected goals, 1X2 probabilities, over/under and BTTS. Select Analyze with AI for the existing detailed AI workflow.</p><span class="player-hero-tag">Same protected schedule feed · No extra API calls per card</span></div>
 <div class="panel player-filter-panel"><div class="filter-heading"><div><span class="filter-eyebrow">MATCH SCANNER</span><h3>Upcoming matches</h3></div><span class="filter-chip">FURY AI</span></div>
-<div class="controls"><label>League<select id="matchAiLeague"><option value="all">All available leagues</option><option value="laliga">La Liga</option><option value="premier_league">Premier League</option><option value="bundesliga">Bundesliga</option><option value="serie_a">Serie A</option><option value="ligue_1">Ligue 1</option><option value="liga_mx">Liga MX</option><option value="champions_league">Champions League</option><option value="nations_league">UEFA Nations League</option><option disabled="" value="eredivisie">Eredivisie (feed unavailable)</option><option disabled="" value="portugal_primeira_liga">Liga Portugal (feed unavailable)</option></select></label><label>Find team<input autocomplete="off" id="matchAiSearch" placeholder="Search fixtures…" type="search"/></label><label>Date<select id="matchAiDate"><option value="all">All upcoming dates</option></select></label><label>Model availability<select id="matchAiModel"><option value="all">All fixtures</option><option value="ready">Model available</option><option value="missing">No model estimate</option></select></label><label>Match sample<select id="matchAiPeriod"><option value="5">Last 5 matches</option><option value="10">Last 10 matches</option><option value="0">All available matches</option></select></label><label class="venue-toggle-wrap"><span class="venue-toggle-title">Home vs Away only</span><span class="venue-switch"><input aria-label="Use home matches for home team and away matches for away team" id="matchAiVenueOnly" type="checkbox"/><span aria-hidden="true" class="venue-switch-track"></span></span></label><label>Refresh<button id="matchAiRefresh" type="button">Refresh schedule</button></label></div>
+<div class="controls"><label>League<select id="matchAiLeague"><option value="all">All available leagues</option><option value="laliga">La Liga</option><option value="premier_league">Premier League</option><option value="bundesliga">Bundesliga</option><option value="serie_a">Serie A</option><option value="ligue_1">Ligue 1</option><option value="liga_mx">Liga MX</option><option value="champions_league">Champions League</option><option value="nations_league">UEFA Nations League</option><option disabled="" value="eredivisie">Eredivisie (feed unavailable)</option><option disabled="" value="portugal_primeira_liga">Liga Portugal (feed unavailable)</option></select></label><label>Find team<input autocomplete="off" id="matchAiSearch" placeholder="Search fixtures…" type="search"/></label><label>Date<select id="matchAiDate"><option value="all">All match dates</option></select></label><label>Model availability<select id="matchAiModel"><option value="all">All fixtures</option><option value="ready">Model available</option><option value="missing">No model estimate</option></select></label><label>Match sample<select id="matchAiPeriod"><option value="5">Last 5 matches</option><option value="10">Last 10 matches</option><option value="0">All available matches</option></select></label><label class="venue-toggle-wrap"><span class="venue-toggle-title">Home vs Away only</span><span class="venue-switch"><input aria-label="Use home matches for home team and away matches for away team" id="matchAiVenueOnly" type="checkbox"/><span aria-hidden="true" class="venue-switch-track"></span></span></label><label>Refresh<button id="matchAiRefresh" type="button">Refresh schedule</button></label></div>
 <p aria-live="polite" class="hint" id="matchAiStatus">Open this section to load the schedule.</p></div>
 <div id="furyBatchBar" class="fury-batch-bar"><strong id="furyBatchCount" aria-live="polite">0 matches selected</strong><button type="button" id="furyBatchAll">Select visible</button><button type="button" id="furyBatchClear">Clear</button><button type="button" id="furyBatchSend" disabled>Add selected to Parlay</button></div><div class="fury-matchai-grid" id="matchAiCards"></div>
 <p class="hint">Bookmaker probabilities are market-derived, not AI predictions. FURY model values are displayed only when the required historical match data is available. AI commentary is generated on demand via the existing Match Analysis tool.</p>
@@ -1523,7 +1523,7 @@ html[data-fury-theme="light"] #matchaiTab .fury-favorite-badge{background:#dcfce
 <div class="filter-heading"><div><span class="filter-eyebrow">ODDS EXPLORER</span><h3>Upcoming fixtures</h3></div><span class="filter-chip">THE ODDS API</span></div>
 <div class="controls odds-controls"><label class="fury-context-league">League<select id="oddsLeague"><option value="laliga">🇪🇸 La Liga</option><option value="premier_league">🇬🇧 Premier League</option><option value="bundesliga">🇩🇪 Bundesliga</option><option value="serie_a">🇮🇹 Serie A</option><option value="ligue_1">🇫🇷 Ligue 1</option><option value="liga_mx">🇲🇽 Liga MX</option><option value="champions_league">🏆 Champions League</option><option value="nations_league">🌍 UEFA Nations League</option><option value="eredivisie">🇳🇱 Eredivisie</option><option value="portugal_primeira_liga">🇵🇹 Liga Portugal</option><option value="all">All ten leagues</option></select></label>
 <label>Find a team<input autocomplete="off" id="oddsSearch" placeholder="Search team name…" type="search"/></label>
-<label>Date<select id="oddsDate"><option value="all">All upcoming dates</option></select></label>
+<label>Date<select id="oddsDate"><option value="all">All match dates</option></select></label>
 <div aria-label="Filter decimal odds range" class="odds-range-filter" role="group"><span class="odds-range-title">ODDS</span><input aria-label="Minimum decimal odds" id="oddsMin" inputmode="decimal" min="1.01" placeholder="Min" step="0.01" type="number"><span class="odds-range-to">to</span><input aria-label="Maximum decimal odds" id="oddsMax" inputmode="decimal" min="1.01" placeholder="Max" step="0.01" type="number"/></input></div>
 <label>Update<button id="oddsRefresh" type="button">Refresh odds</button></label>
 </div>
@@ -1706,7 +1706,7 @@ function renderTeams(){
       return renderTeams();
     }
   }
-  $('teamVenueNote').textContent=teamVenue==='all'?($('leagueSelect').value==='liga_mx'?'2026 results · provider season averages; advanced history is partial (16 matches). Recent/venue stats use available records only.':'All matches'):(teamVenue==='home'?'Home matches only':'Away matches only');
+  $('teamVenueNote').textContent=teamVenue==='all'?($('leagueSelect').value==='liga_mx'?'2026 results · provider season averages; advanced history is partial. Recent/venue stats use available records only.':'All matches'):(teamVenue==='home'?'Home matches only':'Away matches only');
   const selected=venueTeams.filter(r=>(!filter||r.team===filter)&&String(r.team||'').toLowerCase().includes(search));
   const key=(metric,dir=d)=>metric==='xg_diff'?'xg_diff_'+p:metric+'_'+dir+'_'+p;
   const mean=(items,metric,dir='for')=>{
@@ -2031,7 +2031,29 @@ function analyze(){if(!matchPool.length)return;const home=$('homeTeam').value,aw
 
 // Reuse each authenticated JSON response for this page session (including in-flight requests).
 const furyDataCache = new Map();
+
+let mxRawPromise=null;
+async function mxRaw(refresh=false){
+ if(refresh)mxRawPromise=null;
+ if(!mxRawPromise)mxRawPromise=(async()=>{
+ const names=['matches','advanced_stats','get_team_stats','get_ratings','get_schedule'];
+ const [history,advanced,stats,ratings,schedule]=await Promise.all(names.map(async n=>{const f='liga_mx_'+n+'_2026.json';const r=await fetch('./data/'+f,{cache:'no-store'});if(!r.ok)throw Error(f+' HTTP '+r.status);return r.json()}));
+ const games=new Map(history.map(g=>[String(g.game_id),g]));for(const d of advanced)if(d.game?.status==='final')games.set(String(d.game.game_id),d.game);
+ const details=new Map(advanced.map(d=>[String(d.game.game_id),d.team_stats||[]]));const providers=new Map(stats.teams.map(t=>[String(t.team_id),t]));const elo=new Map(ratings.ratings.map(t=>[String(t.team_id),t.elo]));
+ const fields=['goals','shots','shots_on_target','corners','fouls','yellow_cards','red_cards','xg','possession_pct','passes','tackles','interceptions'];const aliases={corners_for:'corners',fouls_for:'fouls',yellow_cards_for:'yellow_cards',possession_pct_for:'possession_pct',passes_for:'passes',tackles_for:'tackles',interceptions_for:'interceptions'};
+ const rows=[],groups=new Map();const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+ for(const g of [...games.values()].sort((a,b)=>String(a.starts_at).localeCompare(String(b.starts_at)))){if(g.status!=='final'||g.home.score==null||g.away.score==null)continue;const ds=details.get(String(g.game_id))||[];for(const side of ['home','away']){const other=side==='home'?'away':'home',t=g[side],o=g[other],id=String(t.team_id),a=ds.find(x=>String(x.team_id)===id)||{},b=ds.find(x=>String(x.team_id)===String(o.team_id))||{},p=providers.get(id)||{};const r={date:g.starts_at,team:t.name,opponent:o.name,venue:side==='home'?'Home':'Away',game_id:String(g.game_id),team_id:id,stage:g.stage,advanced_available:!!a.team_id&&!!b.team_id,season_projection:{}};for(const f of fields){r[f+'_for']=f==='goals'?t.score:a[f]??null;r[f+'_against']=f==='goals'?o.score:b[f]??null;for(const k of [f+'_for',f+'_against'])r.season_projection[k]=p[aliases[k]||k]??null;}rows.push(r);if(!groups.has(id))groups.set(id,[]);groups.get(id).push(r)}}
+ const metrics=[...groups].map(([id,rr])=>{const p=providers.get(id)||{},m={team:rr[0].team,team_id:id,matches:rr.length,elo:elo.get(id),provider_stats:p,provider_stats_games:p.games,advanced_matches:rr.filter(r=>r.advanced_available).length};for(const f of fields)for(const side of ['for','against']){const k=f+'_'+side,v=rr.map(r=>r[k]).filter(Number.isFinite);m[k+'_avg']=f==='goals'?avg(v):p[aliases[k]||k]??avg(v);m[k+'_total']=v.length===rr.length?v.reduce((a,b)=>a+b,0):null;m[k+'_sample_n']=v.length;for(const n of [5,10])m[k+'_L'+n]=avg(rr.slice(-n).map(r=>r[k]).filter(Number.isFinite));}const c=rr.filter(r=>Number.isFinite(r.corners_for)&&Number.isFinite(r.corners_against)).map(r=>r.corners_for+r.corners_against);for(const n of [7.5,8.5,9.5,10.5,11.5])m['corners_over_'+n+'_pct']=c.length?100*c.filter(x=>x>n).length/c.length:null;m.corners_sample_n=c.length;return m});
+ const fixtures=new Map((schedule.games||[]).map(g=>[String(g.game_id),g]));for(const [id,g] of games)fixtures.set(id,g);
+ const events=[...fixtures.values()].map(g=>({id:String(g.game_id),league:'liga_mx',home_team:g.home.name,away_team:g.away.name,commence_time:g.starts_at,mxStatus:g.status,mxHome:g.home.score,mxAway:g.away.score,bookmaker:'StrikerAPI snapshot'}));
+ return {rows,metrics,events};
+ })().catch(e=>{mxRawPromise=null;throw e});return mxRawPromise;
+}
+
 async function load(file){
+ if(file==='liga_mx_team_matches.json')return (await mxRaw()).rows;
+ if(file==='liga_mx_team_metrics.json')return (await mxRaw()).metrics;
+
   if(!window.furyPrivateLoad)throw new Error('Authentication required');
   if(!furyDataCache.has(file)){
     const request=Promise.resolve().then(()=>window.furyPrivateLoad(file)).catch(error=>{
@@ -2271,7 +2293,7 @@ async function setupCrossLeagueMatchData(){
     for(const filename of matchFiles[league]){
       try{const data=await load(filename);if(Array.isArray(data)&&data.length)return data;}
       catch(e){/* Try the next supported export filename. */}
-      if(league==='liga_mx'){try{const cached=furyModelCache.get(league);if(cached?.length)return cached;const response=await fetch('./data/'+filename,{cache:'no-cache'});if(response.ok){const data=await response.json();if(Array.isArray(data)&&data.length)return data;}}catch(e){console.warn('Liga MX history fallback:',e);}}
+      if(league==='liga_mx'){break;try{const cached=furyModelCache.get(league);if(cached?.length)return cached;const response=await fetch('./data/'+filename,{cache:'no-cache'});if(response.ok){const data=await response.json();if(Array.isArray(data)&&data.length)return data;}}catch(e){console.warn('Liga MX history fallback:',e);}}
     }
     return null;
   }));
@@ -2449,7 +2471,7 @@ async function furyLoadBookmakerOdds(){
  const league=document.getElementById('homeLeague')?.value,awayLeague=document.getElementById('awayLeague')?.value;
  grid.replaceChildren();if(!home||!away||home===away)return;
  if(league!==awayLeague){status.textContent='Bookmaker odds require both teams in the same league.';return;}
- if(typeof window.furyOddsRequest!=='function'){status.textContent='Odds connection not ready. Sign in and try again.';return;}
+ if(selected!=='liga_mx'&&typeof window.furyOddsRequest!=='function'){status.textContent='Odds connection not ready. Sign in and try again.';return;}
  status.textContent='Searching upcoming bookmaker fixtures…';
  try{
   const data=await window.furyOddsRequest(league);
@@ -2693,6 +2715,7 @@ async function furyEnsureModels(events){
     let lastError='';
     for(const file of furyModelFiles[league]){
      try{
+      if(league==='liga_mx'){const data=(await mxRaw()).rows;furyModelCache.set(league,data);furyProjectionCache.clear();return data;}
       const response=await fetch('./data/'+file,{cache:'no-cache'});
       if(!response.ok)throw Error('HTTP '+response.status);
       const data=await response.json();
@@ -2760,6 +2783,7 @@ function furyRankingFromRows(home,away,league,rows){
  return {available:true,homeMultiplier:1+factor,awayMultiplier:1-factor,homePosition:standings.indexOf(h)+1,awayPosition:standings.indexOf(a)+1};
 }
 function furyEstimateEvent(event){
+ if(event.league==='liga_mx'&&event.mxStatus==='final')return null;
  const sample=Number(document.getElementById('matchAiPeriod')?.value??5);
  const venueOnly=document.getElementById('matchAiVenueOnly')?.checked===true;
  const cacheKey=[event.league,event.home_team,event.away_team,sample,venueOnly].join('|');
@@ -2942,6 +2966,7 @@ async function furyUpdateLiveNode(node){
  const e=furyLiveNodes.get(node);if(!e)return;const t=Date.parse(e.commence_time),lg=furyLiveLeagues[e.league];
  const label=node.querySelector('span'),value=node.querySelector('b');
  const set=(state,caption,score='—')=>{node.dataset.state=state;label.textContent=caption;value.textContent=score};
+ if(e.league==='liga_mx'){const valid=e.mxHome!=null&&e.mxAway!=null;set(e.mxStatus==='final'?'final':e.mxStatus==='scheduled'?'pre':'unknown',e.mxStatus==='final'?'Full time':e.mxStatus==='scheduled'?'Not started':'Snapshot status',valid?e.mxHome+' – '+e.mxAway:'—');return;}
  if(!lg||!Number.isFinite(t)){set('unknown','Score unavailable');return}
  if(t>Date.now()+3600000){set('pre','Not started');return}
  try{const events=await furyLiveFeed(lg,furyLiveDay(t));const matches=events.filter(x=>{const c=x.competitions?.[0],h=c?.competitors?.find(y=>y.homeAway==='home'),a=c?.competitors?.find(y=>y.homeAway==='away');return Math.abs(Date.parse(x.date)-t)<6*3600000&&furyLiveTeamMatches(h?.team,e.home_team,e.league)&&furyLiveTeamMatches(a?.team,e.away_team,e.league)});
@@ -2978,7 +3003,7 @@ function furyBuildPredictionCard(e,snapshotModel){
   const score=document.createElement('div');score.className='fury-matchai-score';
   const scoreNum=document.createElement('strong');const scoreNote=document.createElement('small');
   if(model){const [h,a]=furyCompactScore(model.eh,model.ea);scoreNum.textContent=h+' – '+a;scoreNote.textContent='Poisson projected score'}
-  else{scoreNum.textContent='— : —';scoreNote.textContent='Model unavailable'}
+  else{scoreNum.textContent='— : —';scoreNote.textContent=e.mxStatus==='final'?'Completed match · no saved pre-match prediction':'Model unavailable'}
   score.append(scoreNum,scoreNote,furyMakeLiveScore(e));fixture.append(score);addTeam(e.away_team,'away');
   const game=furyBatchGame(e),key=furyBatchKey(game);const selection=document.createElement('label');selection.className='fury-batch-label';const check=document.createElement('input');check.type='checkbox';check.className='fury-batch-check';check.dataset.key=key;check.checked=furyBatchGames.has(key);check.setAttribute('aria-label','Select '+game.home+' vs '+game.away);check.onchange=()=>{if(check.checked)furyBatchGames.set(key,game);else furyBatchGames.delete(key);furyBatchSync()};selection.append(check,document.createTextNode('Select match'));card.append(selection,meta,fixture);
   if(model){
@@ -2988,7 +3013,7 @@ function furyBuildPredictionCard(e,snapshotModel){
    const p=model.probs;card.append(furyCompactMarket('Moneyline · FURY 1X2 model',[e.home_team,'Draw',e.away_team],[p.home,p.draw,p.away]));
    if(Number.isFinite(p.over))card.append(furyCompactMarket('Over / Under 2.5 goals',['Over','Under'],[p.over,1-p.over]));
    const btts=(1-Math.exp(-model.eh))*(1-Math.exp(-model.ea));card.append(furyCompactMarket('Both teams to score',['Yes','No'],[btts,1-btts]));
-  }else{const missing=document.createElement('div');missing.className='fury-matchai-unavailable';missing.textContent=furyProjectionMissingReason(e);card.append(missing)}
+  }else{const missing=document.createElement('div');missing.className='fury-matchai-unavailable';missing.textContent=e.mxStatus==='final'?'Historical result · no saved pre-match projection':furyProjectionMissingReason(e);card.append(missing)}
   const odds=document.createElement('div');odds.className='fury-matchai-odds';
   for(const [label,price] of [['Home odds',e.h2h?.home],['Draw odds',e.h2h?.draw],['Away odds',e.h2h?.away]]){const item=document.createElement('div');item.className='fury-matchai-odd';const small=document.createElement('small');small.textContent=label;const strong=document.createElement('strong');strong.textContent=oddsPrice(price);item.append(small,strong);odds.append(item)}card.append(odds);
   const button=document.createElement('button');button.type='button';button.className='fury-matchai-action';button.textContent='View Match Analysis';button.addEventListener('click',()=>furyOpenMatchAnalysis(e));const actions=document.createElement('div');actions.className='fury-projection-actions';actions.append(button);
@@ -3007,14 +3032,14 @@ function furyBuildPredictionCard(e,snapshotModel){
       showTab('parlay');
     }catch(err){console.error(err);alert('Unable to add game: '+err.message)}
   });
-  actions.append(add);card.append(actions);return card;
+  if(e.mxStatus==='final'){add.disabled=true;check.disabled=true;}actions.append(add);card.append(actions);return card;
 }
 function furyRenderMatchAiCards(){
  const host=document.getElementById('matchAiCards');if(!host)return;
  const search=document.getElementById('matchAiSearch').value.trim().toLowerCase();
  const dateSelect=document.getElementById('matchAiDate'),previous=dateSelect.value;
  const dates=[...new Set(oddsScheduleData.map(oddsDateKey).filter(Boolean))].sort();
- dateSelect.replaceChildren(new Option('All upcoming dates','all'));
+ dateSelect.replaceChildren(new Option('All match dates','all'));
  for(const d of dates)dateSelect.add(new Option(new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}),d));
  dateSelect.value=dates.includes(previous)?previous:'all';
  const date=dateSelect.value,modelFilter=document.getElementById('matchAiModel').value,projectionLeague=document.getElementById('matchAiLeague').value;
@@ -3061,11 +3086,11 @@ async function loadOddsSchedule(force=false){
  const selected=oddsLeagueEl.value;
  if(!force&&oddsLoadedLeague===selected){renderOddsSchedule();return}
  const sequence=++oddsRequestSequence;
- if(typeof window.furyOddsRequest!=='function'){oddsStatusEl.textContent='Sign in to load the protected odds feed.';return}
+ if(selected!=='liga_mx'&&typeof window.furyOddsRequest!=='function'){oddsStatusEl.textContent='Sign in to load the protected odds feed.';return}
  const leagues=selected==='all'?Object.keys(oddsLeagueLabels):[selected];
  oddsStatusEl.textContent=`Loading upcoming fixtures for ${selected==='all'?'all ten leagues':oddsLeagueLabels[selected]}…`;
  // Only refresh supported leagues; unsupported leagues remain visible in the dropdown.
- const supported=leagues.filter(league=>!['eredivisie','portugal_primeira_liga'].includes(league));
+ const supported=leagues.filter(league=>!['eredivisie','portugal_primeira_liga','liga_mx'].includes(league));
  const results=[];
  if(force){
   // Refresh one league at a time to avoid many simultaneous long-running Edge requests.
@@ -3080,6 +3105,7 @@ async function loadOddsSchedule(force=false){
  }
  if(sequence!==oddsRequestSequence)return;
  const errors=[],events=[];
+ if(leagues.includes('liga_mx')){try{const mx=await mxRaw(force);if(sequence!==oddsRequestSequence)return;events.push(...mx.events);furyModelCache.set('liga_mx',mx.rows);furyDomesticRankRows.set('liga_mx',mx.rows);furyProjectionCache.clear();}catch(e){errors.push('Liga MX: '+e.message)}}
  const warnings=[];
  results.forEach((r,i)=>{if(r.status==='fulfilled'){const list=r.value.data?.events;if(Array.isArray(list)){events.push(...list.map(e=>({...e,league:r.value.league})));if(r.value.data?.stale)warnings.push(`${oddsLeagueLabels[r.value.league]}: last saved data retained (refresh failed)`);if(r.value.data?.warning)warnings.push(`${oddsLeagueLabels[r.value.league]}: ${r.value.data.warning}`)}else errors.push(`${oddsLeagueLabels[supported[i]]}: invalid response`)}else errors.push(`${oddsLeagueLabels[supported[i]]}: ${r.reason?.message||'request failed'}`)});
  const ranks={'DraftKings':0,'Bookmaker 19':0,'BetMGM':1,'Bookmaker 22':1,'FanDuel':2,'Bookmaker 23':2};
@@ -3092,7 +3118,7 @@ async function loadOddsSchedule(force=false){
  events.splice(0,events.length,...chosen.values());
  events.sort((a,b)=>new Date(a.commence_time)-new Date(b.commence_time));
  oddsScheduleData=events;oddsLoadedLeague=errors.length?null:selected;
- const previous=oddsDateEl.value;oddsDateEl.replaceChildren();const all=document.createElement('option');all.value='all';all.textContent='All upcoming dates';oddsDateEl.appendChild(all);
+ const previous=oddsDateEl.value;oddsDateEl.replaceChildren();const all=document.createElement('option');all.value='all';all.textContent='All match dates';oddsDateEl.appendChild(all);
  [...new Set(events.map(oddsDateKey).filter(Boolean))].sort().forEach(day=>{const o=document.createElement('option');o.value=day;o.textContent=new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});oddsDateEl.appendChild(o)});
  oddsDateEl.value=[...oddsDateEl.options].some(o=>o.value===previous)?previous:'all';
  const lastSaved=results.filter(r=>r.status==='fulfilled').map(r=>r.value.data?.updated_at).filter(Boolean).sort().at(-1);
