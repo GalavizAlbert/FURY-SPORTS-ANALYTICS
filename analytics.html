@@ -1384,7 +1384,9 @@ html[data-fury-theme="light"] #matchaiTab .fury-favorite-badge{background:#dcfce
 #matchaiTab .fury-matchai-team[data-favorite-tier="4"] img,#matchaiTab .fury-matchai-team[data-favorite-tier="4"] .fury-matchai-logo-fallback{animation:furyFavoritePulse 3s ease-in-out infinite}
 @keyframes furyFavoritePulse{0%,100%{filter:drop-shadow(0 0 5px #34d399) drop-shadow(0 0 8px #10b98188)}50%{filter:drop-shadow(0 0 7px #6ee7b7) drop-shadow(0 0 13px #10b981aa)}}
 @media(prefers-reduced-motion:reduce){#matchaiTab .fury-matchai-team[data-favorite-tier="4"] img,#matchaiTab .fury-matchai-team[data-favorite-tier="4"] .fury-matchai-logo-fallback{animation:none!important}}
-</style><style id="fury-batch-matte">#parlayTab .fury-parlay-hero{background:#222d39!important;border-color:#354454!important;box-shadow:none!important}#parlayTab iframe{background:#151b23!important}.fury-batch-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:#222d39;border:1px solid #354454;border-radius:12px;margin:0 0 14px;position:sticky;top:0;z-index:12;color:#edf2f7}.fury-batch-bar strong{margin-right:auto}.fury-batch-bar button{background:#28566e;border-color:#426a7d;color:white;font-size:12px}.fury-batch-bar #furyBatchSend{background:#28634f;border-color:#427862}.fury-batch-bar button:disabled{opacity:.45;cursor:not-allowed}.fury-batch-label{display:flex;align-items:center;gap:7px;color:#a9b9cb;font-size:12px;margin-bottom:9px;cursor:pointer}.fury-batch-label input{width:17px!important;height:17px;min-width:0!important;accent-color:#39866e;margin:0}.fury-batch-selected{outline:2px solid #39866e;outline-offset:-2px}</style><style>#furySnapshotDialog{width:min(560px,94vw);max-height:90vh;overflow:auto;padding:38px 14px 14px;border:1px solid #415565;border-radius:16px;background:#151b23;color:#edf2f7;box-shadow:0 16px 60px #0009}#furySnapshotDialog::backdrop{background:#080e16b8;backdrop-filter:blur(3px)}.fury-snapshot-close{position:absolute;top:6px;right:9px;background:transparent!important;border:0!important;color:#b8c9da!important;font-size:25px;cursor:pointer}.fury-snapshot-label{font-size:12px;color:#9ab5cb;margin:0 0 10px}#furySnapshotContent .fury-matchai-card{width:100%;box-sizing:border-box}</style></head>
+</style><style id="fury-batch-matte">#parlayTab .fury-parlay-hero{background:#222d39!important;border-color:#354454!important;box-shadow:none!important}#parlayTab iframe{background:#151b23!important}.fury-batch-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:#222d39;border:1px solid #354454;border-radius:12px;margin:0 0 14px;position:sticky;top:0;z-index:12;color:#edf2f7}.fury-batch-bar strong{margin-right:auto}.fury-batch-bar button{background:#28566e;border-color:#426a7d;color:white;font-size:12px}.fury-batch-bar #furyBatchSend{background:#28634f;border-color:#427862}.fury-batch-bar button:disabled{opacity:.45;cursor:not-allowed}.fury-batch-label{display:flex;align-items:center;gap:7px;color:#a9b9cb;font-size:12px;margin-bottom:9px;cursor:pointer}.fury-batch-label input{width:17px!important;height:17px;min-width:0!important;accent-color:#39866e;margin:0}.fury-batch-selected{outline:2px solid #39866e;outline-offset:-2px}</style><style>#furySnapshotDialog{width:min(560px,94vw);max-height:90vh;overflow:auto;padding:38px 14px 14px;border:1px solid #415565;border-radius:16px;background:#151b23;color:#edf2f7;box-shadow:0 16px 60px #0009}#furySnapshotDialog::backdrop{background:#080e16b8;backdrop-filter:blur(3px)}.fury-snapshot-close{position:absolute;top:6px;right:9px;background:transparent!important;border:0!important;color:#b8c9da!important;font-size:25px;cursor:pointer}.fury-snapshot-label{font-size:12px;color:#9ab5cb;margin:0 0 10px}#furySnapshotContent .fury-matchai-card{width:100%;box-sizing:border-box}</style><style id="fury-live-score-css">
+.fury-live-score{margin:8px auto 0;padding:6px 5px;border:1px solid #526b80;border-radius:9px;background:#14283a;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:70px;color:#b9cbd9;font-size:10px;line-height:1.2}.fury-live-score b{font-size:20px;font-variant-numeric:tabular-nums;color:#e5f4ff}.fury-live-score[data-state="live"]{border-color:#37b88c;color:#6ce5ad}.fury-live-score[data-state="live"] b{color:#6ce5ad}.fury-live-score[data-state="live"] span:before{content:'● ';color:#38d99a}.fury-live-score[data-state="final"]{border-color:#7794ae}.fury-live-score span{text-align:center;overflow-wrap:anywhere}html[data-fury-theme="light"] .fury-live-score{background:#eaf3f8;color:#425c70}html[data-fury-theme="light"] .fury-live-score b{color:#173d58}html[data-fury-theme="light"] .fury-live-score[data-state="live"] b{color:#08784e}
+</style></head>
 <body class="fury-side-closed"><div class="fury-side-backdrop" id="furySideBackdrop"></div>
 <aside aria-label="Sports analytics navigation" class="fury-side-panel" id="furySidePanel">
 <div class="fury-side-scroll">
@@ -2926,6 +2928,32 @@ window.furyOpenParlaySnapshot=function(g){
  if(event){const card=furyBuildPredictionCard(event,g.predictionEvent?g.predictionModel:undefined);card.querySelectorAll('.fury-batch-label,.fury-projection-actions').forEach(x=>x.remove());content.append(card);}else{const msg=document.createElement('p');msg.textContent='No saved prediction for '+g.home+' vs '+g.away+'. Load the Projections schedule and try again, or re-add the match from Projections.';content.append(msg);}
  if(!dialog.open)dialog.showModal();
 };
+const furyLiveLeagues={laliga:'esp.1',premier_league:'eng.1',bundesliga:'ger.1',serie_a:'ita.1',ligue_1:'fra.1',liga_mx:'mex.1',champions_league:'uefa.champions',nations_league:'uefa.nations',eredivisie:'ned.1',portugal_primeira_liga:'por.1'};
+const furyLiveNodes=new WeakMap(),furyLiveCache=new Map();
+function furyLiveDay(t){return new Date(t).toISOString().slice(0,10).replace(/-/g,'')}
+function furyLiveName(n,l){return furyModelClubKey(n,l)}
+function furyLiveTeamMatches(team,name,l){return [team?.displayName,team?.shortDisplayName,team?.name,team?.location].filter(Boolean).some(n=>furyLiveName(n,l)===furyLiveName(name,l))}
+async function furyLiveFeed(league,day){
+ const key=league+'|'+day,old=furyLiveCache.get(key);if(old&&Date.now()-old.at<55000)return old.promise;
+ const promise=(async()=>{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+league+'/scoreboard?dates='+day,{cache:'no-store'});if(!r.ok)throw Error('Score feed unavailable');const d=await r.json();if(!Array.isArray(d.events))throw Error('Invalid score feed');return d.events})();
+ furyLiveCache.set(key,{at:Date.now(),promise});return promise;
+}
+async function furyUpdateLiveNode(node){
+ const e=furyLiveNodes.get(node);if(!e)return;const t=Date.parse(e.commence_time),lg=furyLiveLeagues[e.league];
+ const label=node.querySelector('span'),value=node.querySelector('b');
+ const set=(state,caption,score='—')=>{node.dataset.state=state;label.textContent=caption;value.textContent=score};
+ if(!lg||!Number.isFinite(t)){set('unknown','Score unavailable');return}
+ if(t>Date.now()+3600000){set('pre','Not started');return}
+ try{const events=await furyLiveFeed(lg,furyLiveDay(t));const matches=events.filter(x=>{const c=x.competitions?.[0],h=c?.competitors?.find(y=>y.homeAway==='home'),a=c?.competitors?.find(y=>y.homeAway==='away');return Math.abs(Date.parse(x.date)-t)<6*3600000&&furyLiveTeamMatches(h?.team,e.home_team,e.league)&&furyLiveTeamMatches(a?.team,e.away_team,e.league)});
+ if(matches.length!==1){set('unknown',t>Date.now()?'Not started':'Score unavailable');return}
+ const c=matches[0].competitions[0],st=c.status||matches[0].status||{},type=st.type||{},h=c.competitors.find(y=>y.homeAway==='home'),a=c.competitors.find(y=>y.homeAway==='away');
+ if(type.state==='pre'){set('pre','Not started');return}const valid=[h?.score,a?.score].every(v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v)));const score=valid?h.score+' – '+a.score:'—';
+ if(type.completed){set('final','Full time',score)}else if(type.state==='in'){set('live',/half.?time/i.test(type.description||'')?'Halftime':'LIVE '+(st.displayClock||''),score)}else{set('unknown',type.description||'Score unavailable',score)}
+ }catch(err){set('unknown','Score unavailable')}
+}
+function furyMakeLiveScore(e){const n=document.createElement('div');n.className='fury-live-score';const label=document.createElement('span');label.textContent='Checking score';const b=document.createElement('b');b.textContent='—';n.append(label,b);furyLiveNodes.set(n,e);void furyUpdateLiveNode(n);return n}
+setInterval(()=>{if(document.hidden)return;document.querySelectorAll('.fury-live-score').forEach(n=>void furyUpdateLiveNode(n));},60000);
+
 function furyBuildPredictionCard(e,snapshotModel){
   const model=snapshotModel===undefined?furyEstimateEvent(e):snapshotModel,card=document.createElement('article');card.className='fury-matchai-card';
   const meta=document.createElement('div');meta.className='fury-matchai-meta';
@@ -2951,7 +2979,7 @@ function furyBuildPredictionCard(e,snapshotModel){
   const scoreNum=document.createElement('strong');const scoreNote=document.createElement('small');
   if(model){const [h,a]=furyCompactScore(model.eh,model.ea);scoreNum.textContent=h+' – '+a;scoreNote.textContent='Poisson projected score'}
   else{scoreNum.textContent='— : —';scoreNote.textContent='Model unavailable'}
-  score.append(scoreNum,scoreNote);fixture.append(score);addTeam(e.away_team,'away');
+  score.append(scoreNum,scoreNote,furyMakeLiveScore(e));fixture.append(score);addTeam(e.away_team,'away');
   const game=furyBatchGame(e),key=furyBatchKey(game);const selection=document.createElement('label');selection.className='fury-batch-label';const check=document.createElement('input');check.type='checkbox';check.className='fury-batch-check';check.dataset.key=key;check.checked=furyBatchGames.has(key);check.setAttribute('aria-label','Select '+game.home+' vs '+game.away);check.onchange=()=>{if(check.checked)furyBatchGames.set(key,game);else furyBatchGames.delete(key);furyBatchSync()};selection.append(check,document.createTextNode('Select match'));card.append(selection,meta,fixture);
   if(model){
    const xg=document.createElement('div');xg.className='fury-matchai-xg';xg.textContent=`Expected goals: ${model.eh.toFixed(2)} – ${model.ea.toFixed(2)} · ${(model.eh+model.ea).toFixed(2)} total · ${document.getElementById('matchAiVenueOnly').checked?'Home/Away':'Overall'} sample ${model.homeN}/${model.awayN}`;card.append(xg);
