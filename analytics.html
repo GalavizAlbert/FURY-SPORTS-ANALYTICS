@@ -1386,6 +1386,10 @@ html[data-fury-theme="light"] #matchaiTab .fury-favorite-badge{background:#dcfce
 @media(prefers-reduced-motion:reduce){#matchaiTab .fury-matchai-team[data-favorite-tier="4"] img,#matchaiTab .fury-matchai-team[data-favorite-tier="4"] .fury-matchai-logo-fallback{animation:none!important}}
 </style><style id="fury-batch-matte">#parlayTab .fury-parlay-hero{background:#222d39!important;border-color:#354454!important;box-shadow:none!important}#parlayTab iframe{background:#151b23!important}.fury-batch-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:#222d39;border:1px solid #354454;border-radius:12px;margin:0 0 14px;position:sticky;top:0;z-index:12;color:#edf2f7}.fury-batch-bar strong{margin-right:auto}.fury-batch-bar button{background:#28566e;border-color:#426a7d;color:white;font-size:12px}.fury-batch-bar #furyBatchSend{background:#28634f;border-color:#427862}.fury-batch-bar button:disabled{opacity:.45;cursor:not-allowed}.fury-batch-label{display:flex;align-items:center;gap:7px;color:#a9b9cb;font-size:12px;margin-bottom:9px;cursor:pointer}.fury-batch-label input{width:17px!important;height:17px;min-width:0!important;accent-color:#39866e;margin:0}.fury-batch-selected{outline:2px solid #39866e;outline-offset:-2px}</style><style>#furySnapshotDialog{width:min(560px,94vw);max-height:90vh;overflow:auto;padding:38px 14px 14px;border:1px solid #415565;border-radius:16px;background:#151b23;color:#edf2f7;box-shadow:0 16px 60px #0009}#furySnapshotDialog::backdrop{background:#080e16b8;backdrop-filter:blur(3px)}.fury-snapshot-close{position:absolute;top:6px;right:9px;background:transparent!important;border:0!important;color:#b8c9da!important;font-size:25px;cursor:pointer}.fury-snapshot-label{font-size:12px;color:#9ab5cb;margin:0 0 10px}#furySnapshotContent .fury-matchai-card{width:100%;box-sizing:border-box}</style><style id="fury-live-score-css">
 .fury-live-score{margin:8px auto 0;padding:6px 5px;border:1px solid #526b80;border-radius:9px;background:#14283a;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:70px;color:#b9cbd9;font-size:10px;line-height:1.2}.fury-live-score b{font-size:20px;font-variant-numeric:tabular-nums;color:#e5f4ff}.fury-live-score[data-state="live"]{border-color:#37b88c;color:#6ce5ad}.fury-live-score[data-state="live"] b{color:#6ce5ad}.fury-live-score[data-state="live"] span:before{content:'● ';color:#38d99a}.fury-live-score[data-state="final"]{border-color:#7794ae}.fury-live-score span{text-align:center;overflow-wrap:anywhere}html[data-fury-theme="light"] .fury-live-score{background:#eaf3f8;color:#425c70}html[data-fury-theme="light"] .fury-live-score b{color:#173d58}html[data-fury-theme="light"] .fury-live-score[data-state="live"] b{color:#08784e}
+</style><style id="fury-projection-team-stats">
+.fury-matchai-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fury-team-stat{padding:8px 5px}.fury-team-stat>small{font-weight:800;color:#9edfff;font-size:10px}
+.fury-team-stat-sides{display:grid;grid-template-columns:1fr 1fr;gap:4px}.fury-team-stat-sides>div+div{border-left:1px solid #35536b}.fury-team-stat-sides strong{font-variant-numeric:tabular-nums;font-size:15px}.fury-team-stat-sides small{font-size:9px;margin:3px 0}
 </style></head>
 <body class="fury-side-closed"><div class="fury-side-backdrop" id="furySideBackdrop"></div>
 <aside aria-label="Sports analytics navigation" class="fury-side-panel" id="furySidePanel">
@@ -2745,7 +2749,8 @@ function furySharedProjectionEngine({home,away,homeLeague,awayLeague,homeGames,a
  const eh=Math.max(0,(enhanced?.available?enhanced.homeLambda:baseEh)*ranking.homeMultiplier);
  const ea=Math.max(0,(enhanced?.available?enhanced.awayLambda:baseEa)*ranking.awayMultiplier);
  return {eh,ea,probs:poissonProjection(eh,ea),homeN:homeGames.length,awayN:awayGames.length,
-   ranking,enhanced,homeLeague,awayLeague};
+   ranking,enhanced,homeLeague,awayLeague,
+   teamStats:{sot:[mxProjectedSide(homeGames,awayGames,'shots_on_target'),mxProjectedSide(awayGames,homeGames,'shots_on_target')],corners:[mxProjectedSide(homeGames,awayGames,'corners'),mxProjectedSide(awayGames,homeGames,'corners')]}};
 }
 function furyMatchAnalysisEngine(homeTeam,awayTeam,league,rows,venueCount=5,venueOnly=false,awayLeague=league){
  const pool=Array.isArray(rows)?rows:[];
@@ -3006,7 +3011,18 @@ function furyBuildPredictionCard(e,snapshotModel){
   if(model){
    const xg=document.createElement('div');xg.className='fury-matchai-xg';xg.textContent=`Expected goals: ${model.eh.toFixed(2)} – ${model.ea.toFixed(2)} · ${(model.eh+model.ea).toFixed(2)} total · ${document.getElementById('matchAiVenueOnly').checked?'Home/Away':'Overall'} sample ${model.homeN}/${model.awayN}`;card.append(xg);
    const metrics=document.createElement('div');metrics.className='fury-matchai-metrics';
-   for(const [label,value] of [['Home xG',model.eh.toFixed(2)],['Total xG',(model.eh+model.ea).toFixed(2)],['Away xG',model.ea.toFixed(2)]]){const tile=document.createElement('div');tile.className='fury-matchai-metric';const small=document.createElement('small');small.textContent=label;small.title='Expected Goals';const ball=document.createElement('span');ball.className='fury-xg-ball';ball.textContent='⚽';ball.setAttribute('aria-hidden','true');const strong=document.createElement('strong');strong.textContent=value;small.prepend(ball);tile.append(small,strong);metrics.append(tile)}card.append(metrics);
+   const stats=model.teamStats||furyEstimateEvent(e)?.teamStats;
+   for(const [label,icon,values] of [['Shots on target (SOT)','🎯',stats?.sot],['Corners','⚑',stats?.corners]]){
+     const tile=document.createElement('div');tile.className='fury-matchai-metric fury-team-stat';
+     const heading=document.createElement('small');heading.textContent=icon+' '+label;tile.append(heading);
+     const sides=document.createElement('div');sides.className='fury-team-stat-sides';
+     for(const [i,side] of ['Home','Away'].entries()){
+       const cell=document.createElement('div'),caption=document.createElement('small'),value=document.createElement('strong');
+       caption.textContent=side;caption.title=i===0?e.home_team:e.away_team;
+       value.textContent=Number.isFinite(values?.[i])?values[i].toFixed(1):'N/A';cell.append(caption,value);sides.append(cell);
+     }
+     tile.append(sides);metrics.append(tile);
+   }card.append(metrics);
    const p=model.probs;card.append(furyCompactMarket('Moneyline · FURY 1X2 model',[e.home_team,'Draw',e.away_team],[p.home,p.draw,p.away]));
    if(Number.isFinite(p.over))card.append(furyCompactMarket('Over / Under 2.5 goals',['Over','Under'],[p.over,1-p.over]));
    const btts=(1-Math.exp(-model.eh))*(1-Math.exp(-model.ea));card.append(furyCompactMarket('Both teams to score',['Yes','No'],[btts,1-btts]));
