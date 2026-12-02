@@ -3013,9 +3013,9 @@ function furyBuildPredictionCard(e,snapshotModel){
   addTeam(e.home_team,'home');
   const score=document.createElement('div');score.className='fury-matchai-score';
   const scoreNum=document.createElement('strong');const scoreNote=document.createElement('small');
-  if(model){const [h,a]=furyCompactScore(model.eh,model.ea);scoreNum.textContent=h+' – '+a;scoreNote.textContent='Most likely exact score · Poisson model'}
+  if(model){const [h,a]=furyCompactScore(model.eh,model.ea);scoreNum.textContent=h+' – '+a;scoreNote.textContent='Projected score'}
   else{scoreNum.textContent='— : —';scoreNote.textContent=e.mxStatus==='final'?'Completed match · no saved pre-match prediction':'Model unavailable'}
-  score.append(scoreNum,scoreNote,furyMakeLiveScore(e));fixture.append(score);addTeam(e.away_team,'away');
+  score.append(scoreNote,scoreNum,furyMakeLiveScore(e));fixture.append(score);addTeam(e.away_team,'away');
   const game=furyBatchGame(e),key=furyBatchKey(game);const selection=document.createElement('label');selection.className='fury-batch-label';const check=document.createElement('input');check.type='checkbox';check.className='fury-batch-check';check.dataset.key=key;check.checked=furyBatchGames.has(key);check.setAttribute('aria-label','Select '+game.home+' vs '+game.away);check.onchange=()=>{if(check.checked)furyBatchGames.set(key,game);else furyBatchGames.delete(key);furyBatchSync()};selection.append(check,document.createTextNode('Select match'));card.append(selection,meta,fixture);
   if(model){
    const xg=document.createElement('div');xg.className='fury-matchai-xg';xg.textContent=`Expected goals: ${model.eh.toFixed(2)} – ${model.ea.toFixed(2)} · ${(model.eh+model.ea).toFixed(2)} total · ${document.getElementById('matchAiVenueOnly').checked?'Home/Away':'Overall'} sample ${model.homeN}/${model.awayN}`;card.append(xg);
