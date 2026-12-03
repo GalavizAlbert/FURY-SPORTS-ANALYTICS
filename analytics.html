@@ -2452,7 +2452,9 @@ function init(){
   ['pdLine','pdGames','pdVenue'].forEach(id=>$(id).addEventListener('change',renderPlayerDetail));
   updatePlayerLines();
   changeLeague();
-  if(new URLSearchParams(location.search).get('tab')==='dashboard')showTab('dashboard');
+  const initialTab=new URLSearchParams(location.search).get('tab');
+  if(initialTab==='dashboard')showTab('dashboard');
+
 }
 
 
@@ -3079,10 +3081,11 @@ function furyRenderMatchAiCards(){
  const host=document.getElementById('matchAiCards');if(!host)return;
  const search=document.getElementById('matchAiSearch').value.trim().toLowerCase();
  const dateSelect=document.getElementById('matchAiDate'),previous=dateSelect.value;
- const dates=[...new Set(oddsScheduleData.map(oddsDateKey).filter(Boolean))].sort();
+ const today=oddsDateKey({commence_time:new Date()});
+ const dates=[...new Set([today,...oddsScheduleData.map(oddsDateKey).filter(Boolean)])].sort();
  dateSelect.replaceChildren(new Option('All match dates','all'));
- for(const d of dates)dateSelect.add(new Option(new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}),d));
- dateSelect.value=dates.includes(previous)?previous:'all';
+ for(const d of dates)dateSelect.add(new Option((d===today?'Today · ':'')+new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}),d));
+ dateSelect.value=previous==='all'&&dateSelect.dataset.userSelected==='1'?'all':dates.includes(previous)?previous:today;
  const date=dateSelect.value,modelFilter=document.getElementById('matchAiModel').value,projectionLeague=document.getElementById('matchAiLeague').value;
  const items=oddsScheduleData.filter(e=>{
   if(projectionLeague!=='all'&&e.league!==projectionLeague)return false;
@@ -3097,8 +3100,22 @@ function furyRenderMatchAiCards(){
  }
  furyBatchSync();
  document.getElementById('matchAiStatus').textContent=`${items.length} compact match projections · ${oddsScheduleData.length} fixtures loaded · ${items.filter(e=>!!furyEstimateEvent(e)).length} with historical model data`;
- if(!items.length){const empty=document.createElement('div');empty.className='panel';empty.textContent=oddsScheduleData.length?'No fixtures match these filters.':'No fixtures loaded. Sign in and load the Odds & Schedule feed.';host.append(empty)}
+ if(!items.length){const empty=document.createElement('div');empty.className='panel';empty.textContent=oddsScheduleData.length?(date===today?'No fixtures today for these filters. Choose another date or league.':'No fixtures match these filters.'):(oddsStatusEl.textContent||'Loading fixtures…');host.append(empty)}
 }
+let furyProjectionStartTimer;
+function furyStartProjections(){
+ clearTimeout(furyProjectionStartTimer);
+ furyRenderMatchAiCards();
+ const started=Date.now();
+ function ready(){
+  if(document.body.classList.contains('fury-authorized')&&typeof window.furyOddsRequest==='function'){
+   showTab('matchai');return;
+  }
+  if(Date.now()-started<30000)furyProjectionStartTimer=setTimeout(ready,250);
+ }
+ ready();
+}
+document.getElementById('matchAiDate').addEventListener('input',e=>{e.target.dataset.userSelected='1'});
 document.getElementById('matchAiLeague').addEventListener('change',()=>{oddsLeagueEl.value=document.getElementById('matchAiLeague').value;void loadOddsSchedule(false)});
 for(const id of ['matchAiSearch','matchAiDate','matchAiModel','matchAiPeriod','matchAiVenueOnly'])document.getElementById(id).addEventListener('input',furyRenderMatchAiCards);
 document.getElementById('matchAiRefresh').addEventListener('click',()=>void loadOddsSchedule(true));
@@ -3868,4 +3885,4 @@ html:not([data-fury-theme="light"]) #matchaiTab .fury-matchai-card {
 html:not([data-fury-theme="light"]) #matchaiTab .fury-matchai-card::before {background:#649BD5!important;}
 html:not([data-fury-theme="light"]) #matchaiTab .fury-matchai-card:hover {border-color:#649BD5!important;box-shadow:0 10px 28px #0006!important;}
 </style>
-</body></html>
+<script>if(new URLSearchParams(location.search).get('tab')==='matchai'){furyStartProjections();}</script></body></html>
