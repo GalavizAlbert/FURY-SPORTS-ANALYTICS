@@ -23,7 +23,16 @@
     "neutral_site": null,
     "venue": "Estadio León",
     "city": "León de los Aldamas",
-    "attendance": null
+    "attendance": null,
+    "tie": {
+      "leg": 1,
+      "other_leg_game_id": "401932000",
+      "aggregate": {
+        "home": 2,
+        "away": 6
+      },
+      "advanced": "CAZ"
+    }
   },
   {
     "game_id": "401931982",
@@ -49,7 +58,16 @@
     "neutral_site": null,
     "venue": "Estadio Hidalgo",
     "city": "Pachuca",
-    "attendance": null
+    "attendance": null,
+    "tie": {
+      "leg": 1,
+      "other_leg_game_id": "401931983",
+      "aggregate": {
+        "home": 3,
+        "away": 5
+      },
+      "advanced": "GDL"
+    }
   },
   {
     "game_id": "401931998",
@@ -75,7 +93,16 @@
     "neutral_site": null,
     "venue": "Estadio BBVA",
     "city": "Guadalupe",
-    "attendance": null
+    "attendance": null,
+    "tie": {
+      "leg": 1,
+      "other_leg_game_id": "401931996",
+      "aggregate": {
+        "home": 2,
+        "away": 0
+      },
+      "advanced": "MTY"
+    }
   },
   {
     "game_id": "401931986",
@@ -101,7 +128,16 @@
     "neutral_site": null,
     "venue": "Estadio Nemesio Díez Riega",
     "city": "Toluca",
-    "attendance": null
+    "attendance": null,
+    "tie": {
+      "leg": 1,
+      "other_leg_game_id": "401931997",
+      "aggregate": {
+        "home": 4,
+        "away": 2
+      },
+      "advanced": "TOL"
+    }
   },
   {
     "game_id": "401877046",
@@ -8444,10 +8480,19 @@
       "score": 2
     },
     "result": "D",
-    "neutral_site": false,
+    "neutral_site": null,
     "venue": "Estadio Banorte",
     "city": "Mexico City",
-    "attendance": null
+    "attendance": null,
+    "tie": {
+      "leg": 2,
+      "other_leg_game_id": "401931995",
+      "aggregate": {
+        "home": 6,
+        "away": 2
+      },
+      "advanced": "CAZ"
+    }
   },
   {
     "game_id": "401931983",
@@ -8470,10 +8515,19 @@
       "score": 1
     },
     "result": "H",
-    "neutral_site": false,
+    "neutral_site": null,
     "venue": "Estadio Akron",
     "city": "Guadalajara",
-    "attendance": null
+    "attendance": null,
+    "tie": {
+      "leg": 2,
+      "other_leg_game_id": "401931982",
+      "aggregate": {
+        "home": 5,
+        "away": 3
+      },
+      "advanced": "GDL"
+    }
   },
   {
     "game_id": "401931996",
@@ -8496,10 +8550,19 @@
       "score": 2
     },
     "result": "A",
-    "neutral_site": false,
+    "neutral_site": null,
     "venue": "Estadio Banorte",
     "city": "Mexico City",
-    "attendance": null
+    "attendance": null,
+    "tie": {
+      "leg": 2,
+      "other_leg_game_id": "401931998",
+      "aggregate": {
+        "home": 0,
+        "away": 2
+      },
+      "advanced": "MTY"
+    }
   },
   {
     "game_id": "401931997",
@@ -8522,9 +8585,158 @@
       "score": 2
     },
     "result": "D",
-    "neutral_site": false,
+    "neutral_site": null,
     "venue": "Estadio Jalisco",
     "city": "Guadalajara",
-    "attendance": null
+    "attendance": null,
+    "tie": {
+      "leg": 2,
+      "other_leg_game_id": "401931986",
+      "aggregate": {
+        "home": 2,
+        "away": 4
+      },
+      "advanced": "TOL"
+    }
+  },
+  {
+    "game_id": "401931987",
+    "season": 2026,
+    "stage": "Apertura Semifinals",
+    "date": "2026-12-07",
+    "starts_at": "2026-12-07T02:07:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 1
+    },
+    "away": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 1
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio Akron",
+    "city": "Guadalajara",
+    "attendance": null,
+    "tie": {
+      "leg": 2,
+      "other_leg_game_id": "401931999",
+      "aggregate": {
+        "home": 1,
+        "away": 1
+      },
+      "advanced": null
+    }
+  },
+  {
+    "game_id": "401931985",
+    "season": 2026,
+    "stage": "Apertura Semifinals",
+    "date": "2026-12-06",
+    "starts_at": "2026-12-06T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 2
+    },
+    "away": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 0
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Banorte",
+    "city": "Mexico City",
+    "attendance": null,
+    "tie": {
+      "leg": 2,
+      "other_leg_game_id": "401931984",
+      "aggregate": {
+        "home": 3,
+        "away": 2
+      },
+      "advanced": "CAZ"
+    }
+  },
+  {
+    "game_id": "401931999",
+    "season": 2026,
+    "stage": "Apertura Semifinals",
+    "date": "2026-12-04",
+    "starts_at": "2026-12-04T03:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "220",
+      "abbrev": "MTY",
+      "name": "Monterrey",
+      "score": 0
+    },
+    "away": {
+      "team_id": "219",
+      "abbrev": "GDL",
+      "name": "Guadalajara",
+      "score": 0
+    },
+    "result": "D",
+    "neutral_site": null,
+    "venue": "Estadio BBVA",
+    "city": "Guadalupe",
+    "attendance": null,
+    "tie": {
+      "leg": 1,
+      "other_leg_game_id": "401931987",
+      "aggregate": {
+        "home": 1,
+        "away": 1
+      },
+      "advanced": null
+    }
+  },
+  {
+    "game_id": "401931984",
+    "season": 2026,
+    "stage": "Apertura Semifinals",
+    "date": "2026-12-03",
+    "starts_at": "2026-12-03T02:00:00.000Z",
+    "status": "final",
+    "status_detail": "FT",
+    "home": {
+      "team_id": "223",
+      "abbrev": "TOL",
+      "name": "Toluca",
+      "score": 2
+    },
+    "away": {
+      "team_id": "218",
+      "abbrev": "CAZ",
+      "name": "Cruz Azul",
+      "score": 1
+    },
+    "result": "H",
+    "neutral_site": null,
+    "venue": "Estadio Nemesio Díez Riega",
+    "city": "Toluca",
+    "attendance": null,
+    "tie": {
+      "leg": 1,
+      "other_leg_game_id": "401931985",
+      "aggregate": {
+        "home": 2,
+        "away": 3
+      },
+      "advanced": "CAZ"
+    }
   }
 ]

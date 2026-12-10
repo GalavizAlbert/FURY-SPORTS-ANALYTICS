@@ -1,5 +1,246 @@
 {
   "days": 7,
-  "games": [],
-  "count": 0
+  "games": [
+    {
+      "game_id": "401938871",
+      "season": 2026,
+      "stage": "Apertura Final",
+      "date": "2026-12-11",
+      "starts_at": "2026-12-11T02:00:00.000Z",
+      "status": "scheduled",
+      "status_detail": "Thu, December 10th at 9:00 PM EST",
+      "home": {
+        "team_id": "218",
+        "abbrev": "CAZ",
+        "name": "Cruz Azul",
+        "score": null
+      },
+      "away": {
+        "team_id": "219",
+        "abbrev": "GDL",
+        "name": "Guadalajara",
+        "score": null
+      },
+      "result": null,
+      "neutral_site": null,
+      "venue": "Estadio Banorte",
+      "city": "Mexico City",
+      "attendance": null,
+      "win_prob": {
+        "home": 0.525,
+        "draw": 0.242,
+        "away": 0.234,
+        "model": "elo-soccer-pregame",
+        "version": 2
+      },
+      "goals": {
+        "expected_goals": {
+          "home": 1.515,
+          "away": 1.19
+        },
+        "over": {
+          "2.5": 0.508
+        },
+        "likeliest_scores": [
+          {
+            "score": "1-1",
+            "p": 0.125
+          },
+          {
+            "score": "1-0",
+            "p": 0.097
+          },
+          {
+            "score": "2-1",
+            "p": 0.091
+          },
+          {
+            "score": "2-0",
+            "p": 0.077
+          },
+          {
+            "score": "0-1",
+            "p": 0.075
+          }
+        ],
+        "team_goals_over": {
+          "home": {
+            "0.5": 0.78,
+            "1.5": 0.447,
+            "2.5": 0.195
+          },
+          "away": {
+            "1.5": 0.334,
+            "2.5": 0.118
+          }
+        },
+        "clean_sheet": {
+          "away": 0.22
+        },
+        "win_to_nil": {
+          "home": 0.233,
+          "away": 0.148
+        },
+        "home_handicap": {
+          "1": {
+            "win": 0.706,
+            "push": 0.172
+          },
+          "-1": {
+            "win": 0.223,
+            "push": 0.22
+          },
+          "-1.5": {
+            "win": 0.223,
+            "push": 0
+          }
+        },
+        "first_half": {
+          "result": {
+            "home": 0.338,
+            "draw": 0.415,
+            "away": 0.246
+          }
+        },
+        "model": "soccer-goals",
+        "version": 1,
+        "fitted_for": "2026-12-05",
+        "note": "Model estimate from goals and point-in-time xG, no betting-market input; trails closing totals prices on past matches"
+      },
+      "line": {
+        "books": 9,
+        "home_ml": 115,
+        "draw_ml": 222,
+        "away_ml": 230,
+        "total": 2.5,
+        "home_handicap": -0.12,
+        "implied": {
+          "home": 0.465,
+          "draw": 0.311,
+          "away": 0.303
+        }
+      }
+    },
+    {
+      "game_id": "401938872",
+      "season": 2026,
+      "stage": "Apertura Final",
+      "date": "2026-12-14",
+      "starts_at": "2026-12-14T02:07:00.000Z",
+      "status": "scheduled",
+      "status_detail": "Sun, December 13th at 9:07 PM EST",
+      "home": {
+        "team_id": "219",
+        "abbrev": "GDL",
+        "name": "Guadalajara",
+        "score": null
+      },
+      "away": {
+        "team_id": "218",
+        "abbrev": "CAZ",
+        "name": "Cruz Azul",
+        "score": null
+      },
+      "result": null,
+      "neutral_site": null,
+      "venue": "Estadio Akron",
+      "city": "Guadalajara",
+      "attendance": null,
+      "win_prob": {
+        "home": 0.377,
+        "draw": 0.291,
+        "away": 0.332,
+        "model": "elo-soccer-pregame",
+        "version": 2
+      },
+      "goals": {
+        "expected_goals": {
+          "home": 1.48,
+          "away": 1.219
+        },
+        "over": {
+          "2.5": 0.506
+        },
+        "likeliest_scores": [
+          {
+            "score": "1-1",
+            "p": 0.126
+          },
+          {
+            "score": "1-0",
+            "p": 0.095
+          },
+          {
+            "score": "2-1",
+            "p": 0.09
+          },
+          {
+            "score": "0-1",
+            "p": 0.078
+          },
+          {
+            "score": "1-2",
+            "p": 0.074
+          }
+        ],
+        "team_goals_over": {
+          "home": {
+            "0.5": 0.772,
+            "1.5": 0.435,
+            "2.5": 0.186
+          },
+          "away": {
+            "1.5": 0.344,
+            "2.5": 0.125
+          }
+        },
+        "clean_sheet": {
+          "away": 0.228
+        },
+        "win_to_nil": {
+          "home": 0.224,
+          "away": 0.156
+        },
+        "home_handicap": {
+          "1": {
+            "win": 0.692,
+            "push": 0.177
+          },
+          "-1": {
+            "win": 0.211,
+            "push": 0.216
+          },
+          "-1.5": {
+            "win": 0.211,
+            "push": 0
+          }
+        },
+        "first_half": {
+          "result": {
+            "home": 0.329,
+            "draw": 0.417,
+            "away": 0.255
+          }
+        },
+        "model": "soccer-goals",
+        "version": 1,
+        "fitted_for": "2026-12-05",
+        "note": "Model estimate from goals and point-in-time xG, no betting-market input; trails closing totals prices on past matches"
+      },
+      "line": {
+        "books": 2,
+        "home_ml": 113,
+        "draw_ml": 220,
+        "away_ml": 245,
+        "total": 2.5,
+        "home_handicap": null,
+        "implied": {
+          "home": 0.471,
+          "draw": 0.313,
+          "away": 0.29
+        }
+      }
+    }
+  ],
+  "count": 2
 }
