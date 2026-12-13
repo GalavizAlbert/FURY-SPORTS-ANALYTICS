@@ -2122,6 +2122,14 @@ function renderProjection(home,away,homeGames,awayGames){
   $('projectionHomeXg').textContent=String(p.best.h);
   $('projectionAwayXg').textContent=String(p.best.a);
   $('projectionTotal').textContent=(shared?.locked?'Locked · ':shared?.origin==='Replay'?'Replay · ':'')+'V3 · '+v3Label(p)+' · Expected goals: '+eh.toFixed(2)+' – '+ea.toFixed(2)+' · '+(eh+ea).toFixed(2)+' total';
+  document.getElementById('auditDetails')?.remove();
+  const details=document.createElement('details'),summary=document.createElement('summary'),trace=document.createElement('div');
+  details.id='auditDetails';details.style.cssText='padding:14px;margin:12px 0;border:1px solid #8996aa66;border-radius:12px';
+  summary.style.cssText='cursor:pointer;font-weight:700';
+  summary.textContent='How this forecast was calculated · '+home+' vs '+away;
+  trace.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7;margin-top:12px;font-variant-numeric:tabular-nums';
+  trace.textContent='Home '+pct(p.home)+' / Draw '+pct(p.draw)+' / Away '+pct(p.away)+'\nMost likely exact score '+p.best.h+'–'+p.best.a+' ('+pct(p.best.p)+')\n\n'+(shared?.audit?.()||'The original calculation details are unavailable for this saved forecast.');
+  details.append(summary,trace);$('projectionPanel').after(details);
   furySetProjectionCrest('projectionHomeIcon',home);
   furySetProjectionCrest('projectionAwayIcon',away);
   $('projectionWinHome').textContent=home+' '+pct(p.home);
@@ -2144,7 +2152,7 @@ $('projectionCornersLine').addEventListener('change',updateCornersMarket);
 
 
 
-function analyze(){window.furyMCReset?.();if(!matchPool.length)return;const home=$('homeTeam').value,away=$('awayTeam').value,count=Number($('matchPeriod').value);if(!home||!away||home===away){$('matchStatus').textContent='Choose two different teams.';return}const h=venueGames(home,'Home',count),a=venueGames(away,'Away',count),venueOnly=$('matchVenueOnly').checked;if(!h.length||!a.length){$('matchStatus').textContent='Not enough '+(venueOnly?'home/away':'overall')+' match data for this selection.';return}$('matchStatus').textContent=(h[0]?.season_projection||a[0]?.season_projection?'Liga MX: season-average projections; historical hit rates use available matches only. · ':'')+(venueOnly?'V3 · 60% venue + 40% overall · ':'ALL MATCHES · ')+home+': '+h.length+(venueOnly?' home':' total')+' matches · '+away+': '+a.length+(venueOnly?' away':' total')+' matches'+(avg(h,'corners_for')===null||avg(a,'corners_for')===null?' · Corner history incomplete; projections may use season averages.':'');$('homeHead').textContent=home+(venueOnly?' (home only)':' (all matches)');$('awayHead').textContent=away+(venueOnly?' (away only)':' (all matches)');$('homeRateHead').textContent=home+(venueOnly?' (home only)':' (all matches)');$('awayRateHead').textContent=away+(venueOnly?' (away only)':' (all matches)');const defs=[['Goals','goals'],['Shots','shots'],['Shots on target','shots_on_target'],['Corners','corners'],['Fouls','fouls'],['Yellow cards','yellow_cards'],['Red cards','red_cards']];const goalModel=furySharedProjectionEngine({home,away,homeLeague:$('homeLeague').value,awayLeague:$('awayLeague').value,homeGames:h,awayGames:a,contextRows:matchPool,time:v3Time(),sample:Number($('matchPeriod').value),venueOnly:$('matchVenueOnly').checked});const estimates={};$('matchComparison').replaceChildren();defs.forEach(([label,key])=>{const hf=avg(h,key+'_for'),ha=avg(h,key+'_against'),af=avg(a,key+'_for'),aa=avg(a,key+'_against');const he=key==='goals'&&goalModel?goalModel.eh:mxProjectedSide(h,a,key),ae=key==='goals'&&goalModel?goalModel.ea:mxProjectedSide(a,h,key),total=he===null||ae===null?null:he+ae;estimates[key]=total;const tr=row($('matchComparison'),[label,f(he),f(ae),f(total)]);const td=document.createElement('td');if(he!==null&&ae!==null&&total>0){const bars=document.createElement('div');bars.className='bars';const b1=document.createElement('div');b1.className='bar1';b1.style.width=100*he/total+'%';const b2=document.createElement('div');b2.className='bar2';b2.style.width=100*ae/total+'%';bars.append(b1,b2);td.appendChild(bars)}else td.textContent='—';tr.appendChild(td)});renderProjection(home,away,h,a);$('matchGoals').textContent=f(estimates.goals);$('matchCorners').textContent=f(estimates.corners);$('matchShots').textContent=f(estimates.shots);$('matchSot').textContent=f(estimates.shots_on_target);const markets=[['Over 1.5 goals',['goals_for','goals_against'],r=>n(r.goals_for)+n(r.goals_against)>1.5],['Over 2.5 goals',['goals_for','goals_against'],r=>n(r.goals_for)+n(r.goals_against)>2.5],['Over 3.5 goals',['goals_for','goals_against'],r=>n(r.goals_for)+n(r.goals_against)>3.5],['Both teams to score',['goals_for','goals_against'],r=>n(r.goals_for)>0&&n(r.goals_against)>0],['Over 8.5 corners',['corners_for','corners_against'],r=>n(r.corners_for)+n(r.corners_against)>8.5],['Over 9.5 corners',['corners_for','corners_against'],r=>n(r.corners_for)+n(r.corners_against)>9.5],['Over 10.5 corners',['corners_for','corners_against'],r=>n(r.corners_for)+n(r.corners_against)>10.5],['Team 5+ corners',['corners_for'],r=>n(r.corners_for)>=5],['Team 6+ corners',['corners_for'],r=>n(r.corners_for)>=6],['Team 10+ shots',['shots_for'],r=>n(r.shots_for)>=10],['Team 4+ SOT',['shots_on_target_for'],r=>n(r.shots_on_target_for)>=4]];$('matchRates').replaceChildren();markets.forEach(([label,keys,test])=>row($('matchRates'),[label,hit(h,keys,test),hit(a,keys,test)]));renderCompleteMatchHistory(home,away)}
+function analyze(){document.getElementById("auditDetails")?.remove();window.furyMCReset?.();if(!matchPool.length)return;const home=$('homeTeam').value,away=$('awayTeam').value,count=Number($('matchPeriod').value);if(!home||!away||home===away){$('matchStatus').textContent='Choose two different teams.';return}const h=venueGames(home,'Home',count),a=venueGames(away,'Away',count),venueOnly=$('matchVenueOnly').checked;if(!h.length||!a.length){$('matchStatus').textContent='Not enough '+(venueOnly?'home/away':'overall')+' match data for this selection.';return}$('matchStatus').textContent=(h[0]?.season_projection||a[0]?.season_projection?'Liga MX: season-average projections; historical hit rates use available matches only. · ':'')+(venueOnly?'V3 · 60% venue + 40% overall · ':'ALL MATCHES · ')+home+': '+h.length+(venueOnly?' home':' total')+' matches · '+away+': '+a.length+(venueOnly?' away':' total')+' matches'+(avg(h,'corners_for')===null||avg(a,'corners_for')===null?' · Corner history incomplete; projections may use season averages.':'');$('homeHead').textContent=home+(venueOnly?' (home only)':' (all matches)');$('awayHead').textContent=away+(venueOnly?' (away only)':' (all matches)');$('homeRateHead').textContent=home+(venueOnly?' (home only)':' (all matches)');$('awayRateHead').textContent=away+(venueOnly?' (away only)':' (all matches)');const defs=[['Goals','goals'],['Shots','shots'],['Shots on target','shots_on_target'],['Corners','corners'],['Fouls','fouls'],['Yellow cards','yellow_cards'],['Red cards','red_cards']];const goalModel=furySharedProjectionEngine({home,away,homeLeague:$('homeLeague').value,awayLeague:$('awayLeague').value,homeGames:h,awayGames:a,contextRows:matchPool,time:v3Time(),sample:Number($('matchPeriod').value),venueOnly:$('matchVenueOnly').checked});const estimates={};$('matchComparison').replaceChildren();defs.forEach(([label,key])=>{const hf=avg(h,key+'_for'),ha=avg(h,key+'_against'),af=avg(a,key+'_for'),aa=avg(a,key+'_against');const he=key==='goals'&&goalModel?goalModel.eh:mxProjectedSide(h,a,key),ae=key==='goals'&&goalModel?goalModel.ea:mxProjectedSide(a,h,key),total=he===null||ae===null?null:he+ae;estimates[key]=total;const tr=row($('matchComparison'),[label,f(he),f(ae),f(total)]);const td=document.createElement('td');if(he!==null&&ae!==null&&total>0){const bars=document.createElement('div');bars.className='bars';const b1=document.createElement('div');b1.className='bar1';b1.style.width=100*he/total+'%';const b2=document.createElement('div');b2.className='bar2';b2.style.width=100*ae/total+'%';bars.append(b1,b2);td.appendChild(bars)}else td.textContent='—';tr.appendChild(td)});renderProjection(home,away,h,a);$('matchGoals').textContent=f(estimates.goals);$('matchCorners').textContent=f(estimates.corners);$('matchShots').textContent=f(estimates.shots);$('matchSot').textContent=f(estimates.shots_on_target);const markets=[['Over 1.5 goals',['goals_for','goals_against'],r=>n(r.goals_for)+n(r.goals_against)>1.5],['Over 2.5 goals',['goals_for','goals_against'],r=>n(r.goals_for)+n(r.goals_against)>2.5],['Over 3.5 goals',['goals_for','goals_against'],r=>n(r.goals_for)+n(r.goals_against)>3.5],['Both teams to score',['goals_for','goals_against'],r=>n(r.goals_for)>0&&n(r.goals_against)>0],['Over 8.5 corners',['corners_for','corners_against'],r=>n(r.corners_for)+n(r.corners_against)>8.5],['Over 9.5 corners',['corners_for','corners_against'],r=>n(r.corners_for)+n(r.corners_against)>9.5],['Over 10.5 corners',['corners_for','corners_against'],r=>n(r.corners_for)+n(r.corners_against)>10.5],['Team 5+ corners',['corners_for'],r=>n(r.corners_for)>=5],['Team 6+ corners',['corners_for'],r=>n(r.corners_for)>=6],['Team 10+ shots',['shots_for'],r=>n(r.shots_for)>=10],['Team 4+ SOT',['shots_on_target_for'],r=>n(r.shots_on_target_for)>=4]];$('matchRates').replaceChildren();markets.forEach(([label,keys,test])=>row($('matchRates'),[label,hit(h,keys,test),hit(a,keys,test)]));renderCompleteMatchHistory(home,away)}
 
 
 
@@ -2884,6 +2892,39 @@ function v3Fit(rows){
  }
  return {rho,n,h,a};
 }
+function furyAuditModel(home,away,h,a,allH,allA,fit,overall,enhanced,venueOnly,sample,ranking,eh,ea,same){
+ const f=n=>Number.isFinite(n)?n.toFixed(2):'—';
+ const lines=[home+' vs '+away,(venueOnly?'60% venue + 40% overall':'Overall only')+' · '+(sample?'Last '+sample:'All matches')];
+ const pair=(label,x,y)=>lines.push(label+'  '+f(x)+' / '+f(y));
+ if(venueOnly)pair('Venue goals after team adjustments',enhanced.homeLambda,enhanced.awayLambda);
+ pair('Overall goals after team adjustments',overall.homeLambda,overall.awayLambda);
+ const raw=k=>venueOnly?.6*enhanced[k]+.4*overall[k]:overall[k];
+ pair('Before league adjustment',raw('homeLambda'),raw('awayLambda'));
+ pair('Ranking multipliers',ranking.homeMultiplier,ranking.awayMultiplier);
+ pair('V3 expected goals',eh,ea);
+ if(same&&fit.h&&fit.a&&venueOnly){
+  const factor=(v,t,k,b)=>{
+   const ratio=(r,mean)=>(r.reduce((s,g)=>s+Number(g[k]),0)+4*mean)/((r.length+4)*mean);
+   return .6*ratio(v,b)+.4*ratio(t,(fit.h+fit.a)/2)
+  };
+  const x=fit.h*factor(h,allH,'goals_for',fit.h)*factor(a,allA,'goals_against',fit.h);
+  const y=fit.a*factor(a,allA,'goals_for',fit.a)*factor(h,allH,'goals_against',fit.a);
+  const u=(x+eh)/2,v=(y+ea)/2,p=poissonProjection(u,v,fit.rho);
+  lines.push('','Comparison only · does not change saved predictions');
+  pair('League home / away averages',fit.h,fit.a);
+  pair('Relative attack × opposing defense',x,y);
+  pair('50% V3 + 50% relative model',u,v);
+  lines.push('Home / Draw / Away  '+[p.home,p.draw,p.away].map(z=>(100*z).toFixed(1)+'%').join(' / '));
+ }
+ for(const [team,venue,overallRows] of [[home,h,allH],[away,a,allA]]){
+  for(const [group,rows] of venueOnly?[['venue',venue],['overall',overallRows]]:[['overall',overallRows]]){
+   lines.push('',team+' · '+group+' · '+rows.length+(sample?' of '+sample:'')+' games');
+   for(const r of rows)lines.push(String(r.date).slice(0,10)+'  '+r.venue+'  '+r.goals_for+'–'+r.goals_against+'  '+r.opponent);
+  }
+ }
+ return lines.join('\n')
+}
+
 function furySharedProjectionEngine({home,away,homeLeague,awayLeague,homeGames,awayGames,contextRows=[],venueOnly=true,sample=10,time=null}){
  const same=homeLeague===awayLeague;
  const members=typeof matchTeamsByLeague!=='undefined'&&typeof matchPool!=='undefined'&&contextRows===matchPool
@@ -2914,6 +2955,7 @@ function furySharedProjectionEngine({home,away,homeLeague,awayLeague,homeGames,a
  const ea=rate('awayLambda',venueOnly?fit.a:(fit.h+fit.a)/2,ranking.awayMultiplier);
  return {eh,ea,probs:poissonProjection(eh,ea,fit.rho),homeN:homeGames.length,awayN:awayGames.length,
    ranking,enhanced,homeLeague,awayLeague,fit,
+   audit:()=>furyAuditModel(home,away,homeGames,awayGames,allH,allA,fit,overall,enhanced,venueOnly,sample,ranking,eh,ea,same),
    teamStats:{sot:[mxProjectedSide(homeGames,awayGames,'shots_on_target'),mxProjectedSide(awayGames,homeGames,'shots_on_target')],corners:[mxProjectedSide(homeGames,awayGames,'corners'),mxProjectedSide(awayGames,homeGames,'corners')]}};
 }
 const v3Memory=new Map();
@@ -2962,7 +3004,7 @@ function v3Forecast(event,options={}){
  const now=Date.now();
  if(!started&&now<kick){
   m.savedAt=now;m.origin='Saved';
-  const {enhanced,...snapshot}=m;
+  const {enhanced,audit,...snapshot}=m;
   const same=old&&old.sample===sample&&old.venueOnly===venueOnly&&old.origin==='Saved'&&
    JSON.stringify({...old,savedAt:now})===JSON.stringify(snapshot);
   if(same)m.savedAt=old.savedAt;
