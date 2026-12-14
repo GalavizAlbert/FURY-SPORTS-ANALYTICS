@@ -2126,9 +2126,9 @@ function renderProjection(home,away,homeGames,awayGames){
   const details=document.createElement('details'),summary=document.createElement('summary'),trace=document.createElement('div');
   details.id='auditDetails';details.style.cssText='padding:14px;margin:12px 0;border:1px solid #8996aa66;border-radius:12px';
   summary.style.cssText='cursor:pointer;font-weight:700';
-  summary.textContent='Compare V3 and V4 · '+home+' vs '+away;
+  summary.textContent='V3 prediction details · '+home+' vs '+away;
   trace.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7;margin-top:12px;font-variant-numeric:tabular-nums';
-  trace.textContent=furyCompareText(shared)+'\n\nHome '+pct(p.home)+' / Draw '+pct(p.draw)+' / Away '+pct(p.away)+'\nMost likely exact score '+p.best.h+'–'+p.best.a+' ('+pct(p.best.p)+')\n\n'+(shared?.audit?.()||'The original calculation details are unavailable for this saved forecast.');
+  trace.textContent='Home '+pct(p.home)+' / Draw '+pct(p.draw)+' / Away '+pct(p.away)+'\nMost likely exact score '+p.best.h+'–'+p.best.a+' ('+pct(p.best.p)+')\n\n'+(shared?.audit?.()||'The original calculation details are unavailable for this saved forecast.');
   details.append(summary,trace);$('projectionPanel').after(details);
   furySetProjectionCrest('projectionHomeIcon',home);
   furySetProjectionCrest('projectionAwayIcon',away);
@@ -2892,52 +2892,6 @@ function v3Fit(rows){
  }
  return {rho,n,h,a};
 }
-// V4 runs in shadow mode. Only use completed rows from the fixture cutoff.
-function furyV4(pool,home,away,hv,av,ho,ao,fit,venueOnly){
- if(!fit.h||!fit.a||!ho.length||!ao.length)return null;
- const games=pool.filter(r=>String(r.venue).toLowerCase()==='home').sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
- const elo=new Map(),opps=new Map(),rating=t=>elo.get(t)??1500;
- const id=(t,r)=>JSON.stringify([t,r.date]);
- for(const r of games){
-  if(!r.opponent)continue;
-  const h=rating(r.team),a=rating(r.opponent);
-  opps.set(id(r.team,r),a);opps.set(id(r.opponent,r),h);
-  const y=+r.goals_for>+r.goals_against?1:+r.goals_for===+r.goals_against?.5:0;
-  const delta=20*(y-1/(1+10**((a-h-55)/400)));
-  elo.set(r.team,h+delta);elo.set(r.opponent,a-delta)
- }
- const mean=(fit.h+fit.a)/2,limit=x=>Math.min(2.6,Math.max(.35,x));
- const signal=(rows,key,b)=>{
-  const vals=rows.map(r=>r[key]).filter(x=>x!=null&&x!==''&&Number.isFinite(+x)&&+x>=0);
-  return vals.length? (vals.reduce((s,x)=>s+Number(x),0)+4*b)/((vals.length+4)*b):1
- };
- const schedule=rows=>rows.reduce((s,r)=>s+(opps.get(id(r.team,r))??1500)-1500,0)/rows.length;
- const validX=(r,k)=>r[k]!=null&&r[k]!==''&&Number.isFinite(+r[k])&&+r[k]>=0;
- const xg=[ho,ao].every(rs=>rs.length>=3&&rs.every(r=>validX(r,'xg_for')&&validX(r,'xg_against')));
- const weights={elo:30,xg:xg?25:0,form:20,venue:venueOnly?15:0,schedule:10};
- function side(t,o,rows,opp,venue,other,b){
-  const form=limit(signal(rows,'goals_for',mean)*signal(opp,'goals_against',mean));
-  const factors={
-   elo:limit(10**((rating(t)-rating(o))/800)),
-   xg:xg?limit(signal(rows,'xg_for',mean)*signal(opp,'xg_against',mean)):1,
-   form,
-   venue:venueOnly?limit(signal(venue,'goals_for',b)*signal(other,'goals_against',b)):1,
-   schedule:limit(form*10**((schedule(rows)-schedule(opp))/800))
-  };
-  let total=0,w=0;
-  for(const k of Object.keys(weights)){total+=weights[k]*Math.log(factors[k]);w+=weights[k]}
-  return Math.max(.05,Math.min(6,b*Math.exp(total/w)))
- }
- const eh=side(home,away,ho,ao,hv,av,venueOnly?fit.h:mean),ea=side(away,home,ao,ho,av,hv,venueOnly?fit.a:mean);
- return {eh,ea,probs:poissonProjection(eh,ea,fit.rho),elo:[rating(home),rating(away)].map(Math.round),xg,weights}
-}
-function furyCompareText(m){
- if(!m?.probs)return '';
- const line=(name,p)=>{const arr=[p.home,p.draw,p.away],max=Math.max(...arr);
- return name+' · '+['Home','Draw','Away'][arr.indexOf(max)]+' '+Math.round(100*max)+'% · Mode '+p.best.h+'–'+p.best.a};
- const v=m.v4;
- return line('V3',m.probs)+'\n'+(v?line('V4',v.probs)+'\nV4 goals '+v.eh.toFixed(2)+'–'+v.ea.toFixed(2)+' · Elo '+v.elo.join(' / ')+' · '+(v.xg?'xG available':'xG omitted'):'V4 unavailable for this fixture or snapshot')
-}
 
 function furyAuditModel(home,away,h,a,allH,allA,fit,overall,enhanced,venueOnly,sample,ranking,eh,ea,same){
  const f=n=>Number.isFinite(n)?n.toFixed(2):'—';
@@ -3002,7 +2956,6 @@ function furySharedProjectionEngine({home,away,homeLeague,awayLeague,homeGames,a
  const ea=rate('awayLambda',venueOnly?fit.a:(fit.h+fit.a)/2,ranking.awayMultiplier);
  return {eh,ea,probs:poissonProjection(eh,ea,fit.rho),homeN:homeGames.length,awayN:awayGames.length,
    ranking,enhanced,homeLeague,awayLeague,fit,
-   v4:same?furyV4(pool,home,away,homeGames,awayGames,allH,allA,fit,venueOnly):null,
    audit:()=>furyAuditModel(home,away,homeGames,awayGames,allH,allA,fit,overall,enhanced,venueOnly,sample,ranking,eh,ea,same),
    teamStats:{sot:[mxProjectedSide(homeGames,awayGames,'shots_on_target'),mxProjectedSide(awayGames,homeGames,'shots_on_target')],corners:[mxProjectedSide(homeGames,awayGames,'corners'),mxProjectedSide(awayGames,homeGames,'corners')]}};
 }
@@ -3329,10 +3282,6 @@ function furyBuildPredictionCard(e,snapshotModel){
   const game=furyBatchGame(e),key=furyBatchKey(game);const selection=document.createElement('label');selection.className='fury-batch-label';const check=document.createElement('input');check.type='checkbox';check.className='fury-batch-check';check.dataset.key=key;check.checked=furyBatchGames.has(key);check.setAttribute('aria-label','Select '+game.home+' vs '+game.away);check.onchange=()=>{if(check.checked)furyBatchGames.set(key,game);else furyBatchGames.delete(key);furyBatchSync()};selection.append(check,document.createTextNode('Select match'));card.append(selection,meta,fixture);
   if(model){
    const xg=document.createElement('div');xg.className='fury-matchai-xg';xg.textContent=`V3 · ${model.origin||"Projection"} · Expected goals: ${model.eh.toFixed(2)} – ${model.ea.toFixed(2)} · ${(model.eh+model.ea).toFixed(2)} total · ${model.venueOnly!==false?'Home/Away':'Overall'} sample ${model.homeN}/${model.awayN}`;card.append(xg);
-   const compare=document.createElement('details'),cap=document.createElement('summary'),body=document.createElement('div');
-   cap.textContent='V3 vs V4 · Experimental';cap.style.cursor='pointer';
-   body.style.cssText='white-space:pre-line;line-height:1.6;padding:6px 0';
-   body.textContent=furyCompareText(model);compare.style.cssText='font-size:12px;margin:6px 0';compare.append(cap,body);card.append(compare);
    const metrics=document.createElement('div');metrics.className='fury-matchai-metrics';
    const stats=model.teamStats||furyEstimateEvent(e)?.teamStats;
    for(const [label,icon,values] of [['Shots on target (SOT)','🎯',stats?.sot],['Corners','⚑',stats?.corners]]){
@@ -4206,42 +4155,6 @@ function accuracyClass(v){return v===null||!Number.isFinite(v)?'na':v>=80?'high'
  panel.replaceChildren();panel.hidden=locked;
  if(!locked)panel.append(el('div','','Prediction Score · 100% exact · 90% same goal difference · 80% same scoreline outcome · 70% only the 1X2 pick was correct. If both miss, add the absolute goal errors for both teams. 1, 2, 3 or 4+ goals off earns 60%, 40%, 20% or 0%.'));
  if(!locked){
- const v4Comparison=el('details',''),opened=window.furyCompareOpen;
- v4Comparison.open=!!opened;
- v4Comparison.addEventListener('toggle',()=>{if(v4Comparison.isConnected)window.furyCompareOpen=v4Comparison.open});
- const pairs=[],results=[],errors={sot:[],corners:[]};
- const fmt=x=>(100*x).toFixed(1)+'%';
- const prediction=(p,score)=>{
-  const values=[p.home,p.draw,p.away],max=Math.max(...values),idx=values.indexOf(max);
-  return {text:['Home','Draw','Away'][idx]+' '+fmt(max)+' · '+score,values,idx,max,score,p}
- };
- for(const g of daily){
-  const m=pred[g.event.id];if(!m?.v4?.probs||!m.probs)continue;
-  const q=m.v4.probs,ab=[prediction(m.probs,m.score),prediction(q,q.best.h+'–'+q.best.a)];
-  const names=[g.event.home_team||g.h?.team?.displayName,g.event.away_team||g.a?.team?.displayName];
-  pairs.push([names.join(' vs '),...ab.map(x=>x.text),m.origin]);
-  const match=String(g.score).match(/(\d+)\s*[–—:-]\s*(\d+)/);
-  if(!g.final||!match||!['Saved','Replay'].includes(m.origin))continue;
-  const a=+match[1],b=+match[2],win=a>b?0:a===b?1:2;
-  results.push({type:m.origin,values:ab.map(x=>[+(x.idx===win),+(x.score===a+'–'+b),+((x.p.over>=.5)===(a+b>2)),+((x.p.btts>=.5)===(a*b>0)),x.values.reduce((s,v,i)=>s+(v-Number(i===win))**2,0),x.max])});
-  if(m.origin==='Saved')for(const k of ['sot','corners'])if(g[k]!=null&&Number.isFinite(+g[k])&&m[k]?.length===2&&m[k].every(Number.isFinite))errors[k].push(Math.abs(m[k][0]+m[k][1]-Number(g[k])))
- }
- const cap=el('summary','','V3 vs V4 · '+pairs.length+' of '+daily.length+' matches');cap.style.cssText='cursor:pointer;font-weight:800;font-size:14px;padding:6px 0';
- v4Comparison.append(cap,el('div','','V3 is active. V4 is experimental. Each column shows the most likely outcome and the most likely exact score. Both models need a forecast for comparison.'));
- for(const type of ['Saved','Replay']){
-  const group=results.filter(x=>x.type===type);if(!group.length)continue;
-  v4Comparison.append(el('strong','',(type==='Saved'?'Saved before kickoff':'Historical replays')+' · '+group.length+' finals'));
-  for(let i=0;i<2;i++){
-   const avg=j=>group.reduce((s,x)=>s+x.values[i][j],0)/group.length;
-   v4Comparison.append(el('div','','V'+(3+i)+' · '+['1X2','Exact','O/U 2.5','BTTS'].map((k,j)=>k+' '+fmt(avg(j))).join(' · ')+' · Brier '+avg(4).toFixed(3)+' · Mean confidence '+fmt(avg(5))));
-  }
- }
- for(const [k,a] of Object.entries(errors))if(a.length)v4Comparison.append(el('div','','Shared '+(k==='sot'?'SOT':'corners')+' mean absolute error '+(a.reduce((s,x)=>s+x,0)/a.length).toFixed(2)+' ('+a.length+' saved finals)'));
- const grid=el('div','');grid.style.cssText='display:grid;grid-template-columns:minmax(0,1.12fr) repeat(2,minmax(0,1fr));gap:7px;padding:8px 0;overflow-wrap:anywhere;line-height:1.4';
- for(const name of ['Match','V3','V4'])grid.append(el('strong','',name));
- for(const [name,a,b,origin] of pairs){const team=el('div','',name);team.append(document.createElement('br'),el('small','',origin));grid.append(team,el('div','',a),el('div','',b))}
- if(pairs.length)v4Comparison.append(grid);else v4Comparison.append(el('div','','Waiting for eligible domestic fixtures. Older locked predictions have no V4 snapshot.'));
- panel.prepend(v4Comparison);
 
  const records=[];
  for(const g of finals){

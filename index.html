@@ -295,42 +295,6 @@ function accuracyClass(v){return v===null||!Number.isFinite(v)?'na':v>=80?'high'
  panel.replaceChildren();panel.hidden=locked;
  if(!locked)panel.append(el('div','','Prediction Score · 100% exact · 90% same goal difference · 80% same scoreline outcome · 70% only the 1X2 pick was correct. If both miss, add the absolute goal errors for both teams. 1, 2, 3 or 4+ goals off earns 60%, 40%, 20% or 0%.'));
  if(!locked){
- const v4Comparison=el('details',''),opened=window.furyCompareOpen;
- v4Comparison.open=!!opened;
- v4Comparison.addEventListener('toggle',()=>{if(v4Comparison.isConnected)window.furyCompareOpen=v4Comparison.open});
- const pairs=[],results=[],errors={sot:[],corners:[]};
- const fmt=x=>(100*x).toFixed(1)+'%';
- const prediction=(p,score)=>{
-  const values=[p.home,p.draw,p.away],max=Math.max(...values),idx=values.indexOf(max);
-  return {text:['Home','Draw','Away'][idx]+' '+fmt(max)+' · '+score,values,idx,max,score,p}
- };
- for(const g of daily){
-  const m=pred[g.event.id];if(!m?.v4?.probs||!m.probs)continue;
-  const q=m.v4.probs,ab=[prediction(m.probs,m.score),prediction(q,q.best.h+'–'+q.best.a)];
-  const names=[g.event.home_team||g.h?.team?.displayName,g.event.away_team||g.a?.team?.displayName];
-  pairs.push([names.join(' vs '),...ab.map(x=>x.text),m.origin]);
-  const match=String(g.score).match(/(\d+)\s*[–—:-]\s*(\d+)/);
-  if(!g.final||!match||!['Saved','Replay'].includes(m.origin))continue;
-  const a=+match[1],b=+match[2],win=a>b?0:a===b?1:2;
-  results.push({type:m.origin,values:ab.map(x=>[+(x.idx===win),+(x.score===a+'–'+b),+((x.p.over>=.5)===(a+b>2)),+((x.p.btts>=.5)===(a*b>0)),x.values.reduce((s,v,i)=>s+(v-Number(i===win))**2,0),x.max])});
-  if(m.origin==='Saved')for(const k of ['sot','corners'])if(g[k]!=null&&Number.isFinite(+g[k])&&m[k]?.length===2&&m[k].every(Number.isFinite))errors[k].push(Math.abs(m[k][0]+m[k][1]-Number(g[k])))
- }
- const cap=el('summary','','V3 vs V4 · '+pairs.length+' of '+daily.length+' matches');cap.style.cssText='cursor:pointer;font-weight:800;font-size:14px;padding:6px 0';
- v4Comparison.append(cap,el('div','','V3 is active. V4 is experimental. Each column shows the most likely outcome and the most likely exact score. Both models need a forecast for comparison.'));
- for(const type of ['Saved','Replay']){
-  const group=results.filter(x=>x.type===type);if(!group.length)continue;
-  v4Comparison.append(el('strong','',(type==='Saved'?'Saved before kickoff':'Historical replays')+' · '+group.length+' finals'));
-  for(let i=0;i<2;i++){
-   const avg=j=>group.reduce((s,x)=>s+x.values[i][j],0)/group.length;
-   v4Comparison.append(el('div','','V'+(3+i)+' · '+['1X2','Exact','O/U 2.5','BTTS'].map((k,j)=>k+' '+fmt(avg(j))).join(' · ')+' · Brier '+avg(4).toFixed(3)+' · Mean confidence '+fmt(avg(5))));
-  }
- }
- for(const [k,a] of Object.entries(errors))if(a.length)v4Comparison.append(el('div','','Shared '+(k==='sot'?'SOT':'corners')+' mean absolute error '+(a.reduce((s,x)=>s+x,0)/a.length).toFixed(2)+' ('+a.length+' saved finals)'));
- const grid=el('div','');grid.style.cssText='display:grid;grid-template-columns:minmax(0,1.12fr) repeat(2,minmax(0,1fr));gap:7px;padding:8px 0;overflow-wrap:anywhere;line-height:1.4';
- for(const name of ['Match','V3','V4'])grid.append(el('strong','',name));
- for(const [name,a,b,origin] of pairs){const team=el('div','',name);team.append(document.createElement('br'),el('small','',origin));grid.append(team,el('div','',a),el('div','',b))}
- if(pairs.length)v4Comparison.append(grid);else v4Comparison.append(el('div','','Waiting for eligible domestic fixtures. Older locked predictions have no V4 snapshot.'));
- panel.prepend(v4Comparison);
 
  const records=[];
  for(const g of finals){
