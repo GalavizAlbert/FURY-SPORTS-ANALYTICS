@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>FURY Sports Analytics</title>
-<link href="fury-portal-mark.svg?v=6" rel="icon" type="image/svg+xml"/>
-<link href="favicon.ico?v=6" rel="icon" sizes="any"/>
-<link href="fury-portal-mark.png?v=6" rel="icon" type="image/png"/>
-<link href="apple-touch-icon.png?v=6" rel="apple-touch-icon" sizes="180x180"/>
+
+
+
+
 <meta content="FURY Sports AI" name="apple-mobile-web-app-title"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
@@ -1246,7 +1246,7 @@ html[data-fury-theme="light"] :is(.error,.bad){color:#aa293a!important}
 #matchTab .venue-switch input:checked+.venue-switch-track:before{transform:translateX(17px)}
 #matchTab .venue-switch input:focus-visible+.venue-switch-track{outline:3px solid #a995ff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){#matchTab .venue-switch-track,#matchTab .venue-switch-track:before{transition:none}}
-</style><link href="./favicon.ico?v=2" rel="icon" sizes="any"/><link href="./manifest.webmanifest" rel="manifest"/><meta content="#080f1c" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="yes" name="mobile-web-app-capable"/><link href="./icons/icon-180.png" rel="apple-touch-icon"/><style id="fury-pwa-mobile">@media(max-width:760px){body{padding-bottom:env(safe-area-inset-bottom,0px)!important} .fury-pwa-nav{position:fixed;bottom:0;left:0;right:0;z-index:2147482900;display:flex;justify-content:space-around;align-items:stretch;background:#121520f5;border-top:1px solid #37394e;box-shadow:0 -8px 25px #0006;padding:7px 4px calc(7px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(14px)}.fury-pwa-nav a{color:#b6b9d1;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1;min-width:0;font:700 10px system-ui,sans-serif;padding:5px 1px;border-radius:10px}.fury-pwa-nav a.active{color:#a995ff;background:#222635}.fury-pwa-nav svg{height:21px;width:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#fury-theme-toggle{bottom:calc(12px + env(safe-area-inset-bottom,0px))}}@media(min-width:761px){.fury-pwa-nav{display:none}}html[data-fury-theme="light"] .fury-pwa-nav{background:#f5f5fbee;border-color:#d5d6e8}html[data-fury-theme="light"] .fury-pwa-nav a{color:#605097}html[data-fury-theme="light"] .fury-pwa-nav a.active{color:#282b39;background:#f5f5fb}</style><style id="fury-projections-sample-controls">
+</style><meta content="#090b12" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="yes" name="mobile-web-app-capable"/><style id="fury-pwa-mobile">@media(max-width:760px){body{padding-bottom:env(safe-area-inset-bottom,0px)!important} .fury-pwa-nav{position:fixed;bottom:0;left:0;right:0;z-index:2147482900;display:flex;justify-content:space-around;align-items:stretch;background:#121520f5;border-top:1px solid #37394e;box-shadow:0 -8px 25px #0006;padding:7px 4px calc(7px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(14px)}.fury-pwa-nav a{color:#b6b9d1;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1;min-width:0;font:700 10px system-ui,sans-serif;padding:5px 1px;border-radius:10px}.fury-pwa-nav a.active{color:#a995ff;background:#222635}.fury-pwa-nav svg{height:21px;width:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#fury-theme-toggle{bottom:calc(12px + env(safe-area-inset-bottom,0px))}}@media(min-width:761px){.fury-pwa-nav{display:none}}html[data-fury-theme="light"] .fury-pwa-nav{background:#f5f5fbee;border-color:#d5d6e8}html[data-fury-theme="light"] .fury-pwa-nav a{color:#605097}html[data-fury-theme="light"] .fury-pwa-nav a.active{color:#282b39;background:#f5f5fb}</style><style id="fury-projections-sample-controls">
 #matchaiTab .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
 #matchaiTab .controls label{min-width:0}
 #matchaiTab .controls select,#matchaiTab .controls input,#matchaiTab .controls button{width:100%;min-width:0}
@@ -1607,8 +1607,56 @@ function modelGoal(m,sim=null){
 html #matchTab #matchActions #launchMatchSimulation{display:block!important;background:#087766!important;color:white!important;border:1px solid #41cbb0!important;font-weight:800}
 #montecarloTab #matchActions #launchMatchSimulation{display:none!important}
 #montecarloTab #matchActions #analyzeButton{grid-column:1/-1}
-</style></head>
-<body class="fury-side-closed"><div class="fury-side-backdrop" id="furySideBackdrop"></div>
+</style><style id="fury-brand-intro">
+html body .fury-portal-header .fury-portal-logo .fury-portal-mark,html body #fsLaunch .fsBadge{
+ display:inline-grid!important;place-items:center!important;box-sizing:border-box!important;flex:none!important;padding:0!important;
+ color:white!important;-webkit-text-fill-color:white!important;background:linear-gradient(140deg,#a180ff,#764df3 55%,#5436d6)!important;
+ border:1px solid #b7a4ff88!important;font:italic 900 21px/1 Arial,sans-serif!important;letter-spacing:-1.5px!important;text-indent:-2px!important;text-shadow:0 2px 3px #35108d55!important}
+html body .fury-portal-header .fury-portal-mark::after{border-color:#9875ff66}
+@media(max-width:640px){html body .fury-portal-header .fury-portal-logo .fury-portal-mark{font-size:18px!important;width:35px!important;height:35px!important}}
+#fsLaunch[hidden]{display:none!important}
+#fsLaunch{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;isolation:isolate;overflow:hidden;pointer-events:none;
+background:radial-gradient(ellipse at 50% 44%,#281c55 0%,#131328 38%,#090b12 75%);animation:fsExit 1.95s ease-in-out forwards}
+#fsLaunch .fsCenter{display:grid;justify-items:center;gap:25px;text-align:center}
+#fsLaunch .fsOrbit{position:relative;width:88px;height:88px;animation:fsPop .64s cubic-bezier(.2,.8,.22,1.2) both}
+html body #fsLaunch .fsBadge{position:relative;width:100%;height:100%;border-radius:25px;font-size:46px!important;letter-spacing:-4px!important;text-indent:-5px!important;box-shadow:0 0 58px #8456ff70,inset 0 1px 3px #ffffff50;overflow:hidden}
+#fsLaunch .fsBadge::after{content:"";position:absolute;inset:-35%;background:linear-gradient(112deg,transparent 39%,#ffffff77 50%,transparent 61%);animation:fsSweep .85s .46s ease both}
+#fsLaunch .fsOrbit::before{content:"";position:absolute;inset:-8px;border:1px solid #b092ff85;border-radius:31px;animation:fsRipple 1.15s .38s ease-out both}
+#fsLaunch .fsTitle{font:italic 900 clamp(23px,7.5vw,46px)/1.12 Arial,sans-serif;letter-spacing:-.045em;color:#fafaff;white-space:nowrap;animation:fsRise .55s .22s both}
+#fsLaunch .fsTitle span{color:#b39aff}
+#fsLaunch .fsLine{width:72%;height:3px;border-radius:9px;background:linear-gradient(90deg,#835aff,#beacff,#56adff);box-shadow:0 0 15px #9d7aff88;animation:fsExpand 1s .38s both}
+@keyframes fsExit{0%,78%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes fsRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fsPop{from{opacity:0;transform:scale(.68)}to{opacity:1;transform:none}}
+@keyframes fsRipple{from{opacity:.85;transform:scale(.9)}to{opacity:0;transform:scale(1.65)}}
+@keyframes fsSweep{from{transform:translateX(-90%)}to{transform:translateX(90%)}}
+@keyframes fsExpand{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#fsLaunch{animation:fsExit .65s steps(1,end) forwards}#fsLaunch *,#fsLaunch *::before,#fsLaunch *::after{animation:none!important}#fsLaunch .fsBadge::after,#fsLaunch .fsOrbit::before{display:none}}
+</style><style id="fury-folded-c">
+html body .fury-portal-header .fury-portal-logo .fury-portal-mark,html body #fsLaunch .fsOrbit .fsBadge{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;text-indent:0!important}
+html body .fury-portal-header .fury-portal-logo .fury-portal-mark{width:52px!important;height:42px!important;animation:none!important}
+html body .fury-portal-header .fury-portal-mark::after{display:none!important}
+html body .furyFold{width:100%!important;height:100%!important;display:block;overflow:visible;filter:drop-shadow(0 2px 6px #674afa44)}
+html body #fsLaunch .fsOrbit{width:clamp(120px,34vw,162px);height:auto;aspect-ratio:111/80}
+html body #fsLaunch .fsBadge::after{display:none}
+html body #fsLaunch .fsOrbit::before{border:none;background:radial-gradient(ellipse,#734bff55,transparent 70%)}
+html body #fsLaunch .fsTitle span{color:#ad8aff}
+html body #fsLaunch .fsLine{background:linear-gradient(90deg,#923cff,#526bff,#72e6ff)}
+html[data-fury-theme="light"] body .fury-portal-header .fury-portal-logo .fury-portal-mark{background:#0b0d19!important;border-radius:8px!important;padding:4px!important}
+@media(max-width:640px){html body .fury-portal-header .fury-portal-logo .fury-portal-mark{width:40px!important;height:34px!important}}
+</style><link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=fs3"><link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=fs3"><link rel="manifest" href="./manifest-fs.webmanifest"></head>
+<body class="fury-side-closed"><div id="fsLaunch" hidden aria-hidden="true"><div class="fsCenter"><div class="fsOrbit"><div class="fsBadge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111 80" role="img" aria-label="FS" class="furyFold"><defs><linearGradient id="fsIntroC0" x2="100%" y2="50%"><stop stop-color="#853cff"/><stop offset="1" stop-color="#c45bff"/></linearGradient><linearGradient id="fsIntroC1" x2="100%" y2="50%"><stop stop-color="#5122cd"/><stop offset="1" stop-color="#893aff"/></linearGradient><linearGradient id="fsIntroC2" x2="100%" y2="50%"><stop stop-color="#803bff"/><stop offset="1" stop-color="#b854ff"/></linearGradient><linearGradient id="fsIntroC3" x2="100%" y2="50%"><stop stop-color="#5316d9"/><stop offset="1" stop-color="#873bff"/></linearGradient><linearGradient id="fsIntroC4" x2="100%" y2="50%"><stop stop-color="#65cbff"/><stop offset="1" stop-color="#85f5ff"/></linearGradient><linearGradient id="fsIntroC5" x2="100%" y2="50%"><stop stop-color="#374aff"/><stop offset="1" stop-color="#6d8bff"/></linearGradient><linearGradient id="fsIntroC6" x2="100%" y2="50%"><stop stop-color="#5fc6ff"/><stop offset="1" stop-color="#94fbff"/></linearGradient></defs><path d="M5 16 30 0H88L61 16Z" fill="url(#fsIntroC0)"/><path d="M5 16H23L22 28 4 41Z" fill="url(#fsIntroC1)"/><path d="M4 41 22 28H54L35 41Z" fill="url(#fsIntroC2)"/><path d="M4 41H22L21 58 2 73Z" fill="url(#fsIntroC3)"/><path d="M49 35 72 19H109L87 35Z" fill="url(#fsIntroC4)"/><path d="M42 40 49 35H59L95 49 76 61 42 48Z" fill="url(#fsIntroC5)"/><path d="M76 61 95 49 94 65 70 78H20L42 61Z" fill="url(#fsIntroC6)"/></svg></div></div><div class="fsTitle">FURY <span>SPORTS AI</span></div><div class="fsLine"></div></div></div>
+<script id="fsLaunchScript">
+(()=>{
+ const splash=document.getElementById('fsLaunch'),key='fury.dashboard.intro.v1';
+ if(window.self!==window.top){splash.remove();return}
+ try{if(sessionStorage.getItem(key)){splash.remove();return}sessionStorage.setItem(key,'1')}catch{}
+ function finish(){splash.remove();window.removeEventListener('keydown',finish);window.removeEventListener('pointerdown',finish,true);window.removeEventListener('pagehide',finish)}
+ splash.addEventListener('animationend',e=>{if(e.target===splash)finish()});
+ window.addEventListener('keydown',finish);window.addEventListener('pointerdown',finish,true);window.addEventListener('pagehide',finish);
+ splash.hidden=false;setTimeout(finish,2300);
+})();
+</script><div class="fury-side-backdrop" id="furySideBackdrop"></div>
 <aside aria-label="Sports analytics navigation" class="fury-side-panel" id="furySidePanel">
 <div class="fury-side-scroll">
 <div class="fury-side-label">Dashboard</div>
@@ -1641,7 +1689,7 @@ html #matchTab #matchActions #launchMatchSimulation{display:block!important;back
 <button class="fury-menu-logout" id="furyLogout" type="button">Log out</button>
 </div>
 <div aria-label="Quick navigation" class="fury-quick-menu"><div class="fury-quick-title">NAVIGATION</div><a data-fury-nav="dashboard" href="./index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v11H3z M9 21v-7h6v7"/></svg>Dashboard</a><a data-fury-nav="schedule" href="./analytics.html?tab=schedule"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4"/></svg>Schedule</a><a data-fury-nav="matchai" href="./analytics.html?tab=matchai"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l6-7 4 4 8-11 M15 5h6v6"/></svg>Projections</a><a data-fury-nav="match" href="./analytics.html?tab=match"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18 M3 12h18 M5 5l14 14 M19 5 5 19"/></svg>Match AI</a><a data-fury-nav="montecarlo" href="./analytics.html?tab=montecarlo">Match Simulator</a><a data-fury-nav="players" href="./analytics.html?tab=players"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Player Props</a><a data-fury-nav="teams" href="./analytics.html?tab=teams"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6h4v6 M10 20V9h4v11 M16 20V4h4v16"/></svg>Team Stats</a><a data-fury-nav="parlay" href="./analytics.html?tab=parlay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z M8 9h8 M8 15h8"/></svg>Parlay Builder</a><a data-fury-nav="odds" href="./analytics.html?tab=odds"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5 M7 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4 M17 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg>Odds</a><a data-fury-nav="rankings" href="./league_rankings.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v7a4 4 0 0 1-8 0z M8 6H4v3a4 4 0 0 0 4 4 M16 6h4v3a4 4 0 0 1-4 4 M12 15v5 M8 20h8"/></svg>Rankings</a></div><div style="padding:8px"><a href="#furyGlossary" data-fury-glossary style="color:inherit">▤ Glossary / Glosario</a></div><div class="fury-quick-account"><button class="fury-login-shortcut" onclick="document.getElementById('furyQuickMenu').open=false;document.getElementById('furyAccountMenu').open=true;document.getElementById('furyAccountMenu').querySelector('summary').focus()" type="button">♙   Login / Account</button></div><div class="fury-quick-appearance"><div class="fury-quick-title">APPEARANCE</div><button aria-label="Switch appearance" id="fury-theme-toggle" type="button">☀ Light mode</button></div></div></details>
-<header aria-label="FURY SPORTS AI site header" class="fury-portal-header"><a aria-label="FURY SPORTS AI Dashboard" class="fury-portal-logo" href="./index.html"><span class="fury-portal-mark">FS</span><span class="fury-portal-brand">FURY <span>SPORTS AI</span></span></a><nav aria-label="Main navigation" class="fury-portal-links"><a data-fury-nav="dashboard" href="./index.html">Dashboard</a><a data-fury-nav="schedule" href="./analytics.html?tab=schedule">Schedule</a><a data-fury-nav="matchai" href="./analytics.html?tab=matchai">Projections</a><a data-fury-nav="match" href="./analytics.html?tab=match">Match AI</a><a data-fury-nav="montecarlo" href="./analytics.html?tab=montecarlo">Match Simulator</a><a data-fury-nav="players" href="./analytics.html?tab=players">Player Props</a><a data-fury-nav="teams" href="./analytics.html?tab=teams">Team Stats</a><a data-fury-nav="parlay" href="./analytics.html?tab=parlay">Parlay Builder</a><a data-fury-nav="odds" href="./analytics.html?tab=odds">Odds</a><a data-fury-nav="rankings" href="./league_rankings.html">Rankings</a><a data-fury-glossary="" href="#furyGlossary">Glossary / Glosario</a></nav></header><select aria-label="Current league (internal)" class="visually-hidden" id="leagueSelect"><option value="laliga">La Liga</option><option value="premier_league">Premier League</option><option value="bundesliga">Bundesliga</option><option value="serie_a">Serie A</option><option value="ligue_1">Ligue 1</option><option value="liga_mx">🇲🇽 Liga MX</option></select>
+<header aria-label="FURY SPORTS AI site header" class="fury-portal-header"><a aria-label="FURY SPORTS AI Dashboard" class="fury-portal-logo" href="./index.html"><span class="fury-portal-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111 80" role="img" aria-label="FS" class="furyFold"><defs><linearGradient id="fsNavC0" x2="100%" y2="50%"><stop stop-color="#853cff"/><stop offset="1" stop-color="#c45bff"/></linearGradient><linearGradient id="fsNavC1" x2="100%" y2="50%"><stop stop-color="#5122cd"/><stop offset="1" stop-color="#893aff"/></linearGradient><linearGradient id="fsNavC2" x2="100%" y2="50%"><stop stop-color="#803bff"/><stop offset="1" stop-color="#b854ff"/></linearGradient><linearGradient id="fsNavC3" x2="100%" y2="50%"><stop stop-color="#5316d9"/><stop offset="1" stop-color="#873bff"/></linearGradient><linearGradient id="fsNavC4" x2="100%" y2="50%"><stop stop-color="#65cbff"/><stop offset="1" stop-color="#85f5ff"/></linearGradient><linearGradient id="fsNavC5" x2="100%" y2="50%"><stop stop-color="#374aff"/><stop offset="1" stop-color="#6d8bff"/></linearGradient><linearGradient id="fsNavC6" x2="100%" y2="50%"><stop stop-color="#5fc6ff"/><stop offset="1" stop-color="#94fbff"/></linearGradient></defs><path d="M5 16 30 0H88L61 16Z" fill="url(#fsNavC0)"/><path d="M5 16H23L22 28 4 41Z" fill="url(#fsNavC1)"/><path d="M4 41 22 28H54L35 41Z" fill="url(#fsNavC2)"/><path d="M4 41H22L21 58 2 73Z" fill="url(#fsNavC3)"/><path d="M49 35 72 19H109L87 35Z" fill="url(#fsNavC4)"/><path d="M42 40 49 35H59L95 49 76 61 42 48Z" fill="url(#fsNavC5)"/><path d="M76 61 95 49 94 65 70 78H20L42 61Z" fill="url(#fsNavC6)"/></svg></span><span class="fury-portal-brand">FURY <span>SPORTS AI</span></span></a><nav aria-label="Main navigation" class="fury-portal-links"><a data-fury-nav="dashboard" href="./index.html">Dashboard</a><a data-fury-nav="schedule" href="./analytics.html?tab=schedule">Schedule</a><a data-fury-nav="matchai" href="./analytics.html?tab=matchai">Projections</a><a data-fury-nav="match" href="./analytics.html?tab=match">Match AI</a><a data-fury-nav="montecarlo" href="./analytics.html?tab=montecarlo">Match Simulator</a><a data-fury-nav="players" href="./analytics.html?tab=players">Player Props</a><a data-fury-nav="teams" href="./analytics.html?tab=teams">Team Stats</a><a data-fury-nav="parlay" href="./analytics.html?tab=parlay">Parlay Builder</a><a data-fury-nav="odds" href="./analytics.html?tab=odds">Odds</a><a data-fury-nav="rankings" href="./league_rankings.html">Rankings</a><a data-fury-glossary="" href="#furyGlossary">Glossary / Glosario</a></nav></header><select aria-label="Current league (internal)" class="visually-hidden" id="leagueSelect"><option value="laliga">La Liga</option><option value="premier_league">Premier League</option><option value="bundesliga">Bundesliga</option><option value="serie_a">Serie A</option><option value="ligue_1">Ligue 1</option><option value="liga_mx">🇲🇽 Liga MX</option></select>
 <main class="app-shell">
 <div class="app-content"><div class="status" id="loadStatus" role="status">Loading your private Supabase statistics...</div>
 <div class="fury-legacy-back-link" style="margin:8px 0 16px"><a href="./index.html" style="color:#66cfff;text-decoration:none;font-weight:750">← All tools</a></div><nav aria-label="Dashboard sections" class="tabs"><button data-tab="dashboard">Dashboard</button><button data-tab="schedule">Schedule</button><button data-tab="matchai">Projections</button><button data-tab="match">Match AI</button><button data-tab="montecarlo">Match Simulator</button><button data-tab="players">Player Props</button><button class="active" data-tab="teams">Team Stats</button><button data-tab="parlay" type="button">Parlay Builder <span id="furyParlayBadge">0</span></button><button data-tab="odds">Odds</button><a href="./league_rankings.html" style="display:inline-flex;align-items:center;padding:10px 14px;color:#43baf6;font-weight:800;text-decoration:none">Rankings</a></nav>
@@ -1692,7 +1740,34 @@ const el=id=>document.getElementById(id), btn=el('furyMCRun'), out=el('furyMCRes
 function stop(){if(worker)worker.terminate();if(url)URL.revokeObjectURL(url);worker=null;url=null;}
 window.furyMCReset=()=>{stop();data=null;btn.disabled=true;out.replaceChildren();info.textContent='Select a game from the schedule above.';el('mcMatchCard').hidden=true;};
 window.furyMCSet=d=>{if(!el('montecarloTab').classList.contains('hidden')&&!window.furyMCSelected)return;window.furyMCReset();data=d;btn.disabled=false;drawCard();info.textContent=d.home+' vs '+d.away+' · '+(d.preview?'Preview · ':'')+(d.venue?'Home/Away blend':'Overall')+' · '+(d.sample?'Last '+d.sample:'All matches')+' · '+['Goals','Corners'].map((k,i)=>k+': '+d.means.slice(i*2,i*2+2).map(v=>Number.isFinite(v)?v.toFixed(2):'N/A').join(' – ')).join(' · ');};
-function drawCard(r,prices){const c=el('mcMatchCard');c.replaceChildren();c.hidden=false;const add=(parent,tag,t,cls)=>{const e=document.createElement(tag);e.textContent=t;if(cls)e.className=cls;parent.append(e);return e;};const head=add(c,'div','','mc-head');for(const [i,name] of [data.home,data.away].entries()){const side=add(head,'div','','mc-side');const league=el(i?'awayLeague':'homeLeague')?.value;const src=typeof furyFindCrest==='function'?furyFindCrest(name,league):null;if(src){const img=document.createElement('img');img.src=src;img.alt='';img.onerror=()=>img.remove();side.append(img);}add(side,'strong',name);}const score=add(c,'div',r&&r.valid[0]?r.scores[0][0]:'—','mc-score');add(c,'div',r?'Most likely simulated score':'Run simulation to generate score','hint');const probs=add(c,'div','','mc-grid');['Home','Draw','Away'].forEach((k,i)=>{const v=add(probs,'div','','mc-cell');add(v,'small',k);add(v,'strong',r&&r.valid[0]?(r.wins[0][i]*100/r.N).toFixed(1)+'%':Number.isFinite(data.baseline[i])?(data.baseline[i]*100).toFixed(1)+'%':'N/A');});add(c,'div',r?'Monte Carlo probabilities':'Baseline Poisson probabilities','hint');const metrics=add(c,'div','','mc-grid');['Goals','Corners'].forEach((k,i)=>{const v=add(metrics,'div','','mc-cell');add(v,'small',k);add(v,'strong',(r?r.sums:data.means).slice(i*2,i*2+2).map(x=>Number.isFinite(x)?x.toFixed(2):'N/A').join(' – '));});const pick=add(metrics,'div','','mc-cell');add(pick,'small','Total Goals');showGoalPick(add(pick,'strong',''),modelGoal(data.goalsModel||{eh:data.means[0],ea:data.means[1]},r),null,window.furyMCSelected||(v3Time()?v3Fixture.event:null));add(c,'div',(data.venue?'Home/Away':'All matches')+' · '+(r?'100,000 simulations':'Projected averages'),'hint');}
+function drawCard(r,prices){
+ const c=el('mcMatchCard');c.replaceChildren();c.hidden=false;
+ const add=(parent,tag,t,cls)=>{const e=document.createElement(tag);e.textContent=t;if(cls)e.className=cls;parent.append(e);return e};
+ const card=add(c,'article','','fury-matchai-card'),hero=add(card,'div','','fs-hero'),meta=add(hero,'div','','fury-matchai-meta');
+ const event=window.furyMCSelected,done=!!r?.valid?.[0],values=r?r.sums:data.means;
+ add(meta,'span','MATCH SIMULATOR');add(meta,'span',r?r.N.toLocaleString('en-US')+' trials':'Pre-simulation');
+ const row=add(hero,'div','','fury-matchai-fixture');
+ function team(name,i){
+ const side=add(row,'div','','fury-matchai-team');
+ furyCardCrest(side,name,el(i?'awayLeague':'homeLeague')?.value||event?.league||'');
+ add(side,'span',name)}
+ team(data.home,0);
+ const mid=add(row,'div','','fury-matchai-score');
+ add(mid,'small',done?'Simulated score':'Projected score');
+ const score=done?r.scores[0][0]:data.means.slice(0,2).every(Number.isFinite)?furyCompactScore(...data.means.slice(0,2)).join(' – '):'—';
+ add(mid,'strong',score);team(data.away,1);
+ const probs=done?r.wins[0].map(v=>v/r.N):data.baseline;
+ if(probs?.length===3&&probs.every(Number.isFinite))hero.append(furyCompactMarket('1X2',['Home','Draw','Away'],probs));
+ else add(hero,'small','Probabilities unavailable');
+ add(card,'div',(data.venue?'Home/Away':'Overall')+' · '+(data.sample?'Last '+data.sample:'All matches')+' · '+(done?'Simulation averages':'Baseline Poisson estimates'),'fury-matchai-xg');
+ const grid=add(card,'div','','fury-matchai-metrics');
+ for(const [title,j] of [['Goals',0],['Corners',2]]){
+ const tile=add(grid,'div','','fury-matchai-metric fury-team-stat');add(tile,'small',title);
+ const sides=add(tile,'div','','fury-team-stat-sides');
+ ['Home','Away'].forEach((label,i)=>{const cell=add(sides,'div','');add(cell,'small',label);const x=values[j+i];add(cell,'strong',Number.isFinite(x)?x.toFixed(2):'N/A')})}
+ const pick=add(grid,'div','','fury-matchai-metric fs-total');add(pick,'small','Total Goals');
+ showGoalPick(add(pick,'strong',''),modelGoal(data.goalsModel||{eh:data.means[0],ea:data.means[1]},r),null,window.furyMCSelected||(v3Time()?v3Fixture.event:null));
+}
 function simulate(d){const N=100000,m=d.means.map(v=>Number.isFinite(v)&&v>=0?v:null),z=()=>Math.sqrt(-2*Math.log(Math.max(Math.random(),1e-12)))*Math.cos(2*Math.PI*Math.random()),factor=s=>Math.exp(s*z()-s*s/2),p=l=>{let k=0,t=1;do{k++;t*=Math.random()}while(t>Math.exp(-l));return k-1};const lines=[6,16,16], markets=lines.map(n=>Array.from({length:3},()=>Array(n).fill(0))), sums=Array(6).fill(0),wins=Array.from({length:3},()=>[0,0,0]),scores={},valid=lines.map((_,i)=>m[i*2]!=null&&m[i*2+1]!=null);let btts=0;for(let i=0;i<N;i++){const tempo=factor(.18),f=[tempo*factor(.15),tempo*factor(.15)],v=m.map((x,j)=>x===null?null:p(x*f[j%2]));for(let j=0;j<2;j++){if(m[j]!==null&&m[j+4]!==null&&m[j+4]>=m[j]&&m[j+4]>0){v[j]=0;for(let k=0;k<v[j+4];k++)if(Math.random()<m[j]/m[j+4])v[j]++;}}v.forEach((x,j)=>{if(x!==null)sums[j]+=x});for(let k=0;k<3;k++){if(!valid[k])continue;let a=v[k*2],b=v[k*2+1];wins[k][a>b?0:a===b?1:2]++;[a,b,a+b].forEach((x,j)=>markets[k][j].forEach((_,l)=>{if(x>l+.5)markets[k][j][l]++}));}if(v[0]>0&&v[1]>0)btts++;let key=v[0]+'–'+v[1];scores[key]=(scores[key]||0)+1;}return {N,valid,sums:sums.map((x,j)=>m[j]===null?null:x/N),wins,markets,btts,scores:Object.entries(scores).sort((a,b)=>b[1]-a[1]).slice(0,10)};}
 async function mcLoadPrices(f){
  const quotes={...(f?.mcQuotes||{})}; if(f?.manual)return {quotes,note:'Manual matchup · enter odds below.'};if(!f)return {quotes,note:'No selected fixture.'};
@@ -2849,27 +2924,20 @@ function furyFixtureElement(home,away,league){
  const vs=document.createElement('span');vs.className='fury-fixture-vs';vs.textContent='VS';
  wrapper.append(furyTeamElement(home,league),vs,furyTeamElement(away,league));return wrapper;
 }
-function furySetProjectionCrest(id,team){
- const el=document.getElementById(id);if(!el)return;
- const league=document.getElementById('matchLeague')?.value||document.getElementById('leagueSelect')?.value||'';
- const logo=furyFindCrest(team,league);
- const fallback=String(team||'?').trim().charAt(0).toUpperCase();
- el.replaceChildren();
- if(!logo){el.textContent=fallback;return}
- const img=document.createElement('img');img.src=logo;img.alt=team+' crest';img.loading='eager';
- // GitHub Pages paths can be missing after deployment; try the catalog's public crest URL.
- const key=furyLogoTeamKey(team);
- let remote='';
- for(const [lg,clubs] of Object.entries(furyLogoCatalog||{})){
-  const aliases=furyLogoAliases?.[lg]||{};
-  const raw=furyLogoNormalize(team);const alias=aliases[key]||aliases[key.replace(/ /g,'')]||aliases[raw]||aliases[raw.replace(/ /g,'')];
-  const record=alias?clubs[String(alias)]:Object.values(clubs).find(r=>[r.name,r.shortName,r.tla].some(n=>furyLogoNormalize(n)===key));
-  if(record?.logo===logo&&record.crest_source){remote=record.crest_source;break}
- }
- img.onerror=()=>{if(remote&&img.src!==remote){img.src=remote}else{img.remove();el.textContent=fallback}};
- el.appendChild(img);
+function furyCardCrest(box,team,league){
+ const urls=furyProjectionCrestCandidates(team,league);
+ const backup=document.createElement('span');backup.className='fury-matchai-logo-fallback';
+ backup.textContent=String(team||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+ if(!urls.length){box.replaceChildren(backup);return}
+ let i=0;const img=document.createElement('img');img.alt=team+' logo';img.loading='eager';
+ img.onerror=()=>{if(++i<urls.length)img.src=urls[i];else img.replaceWith(backup)};
+ box.replaceChildren(img);img.src=urls[0];
 }
-
+function furySetProjectionCrest(id,team){
+ const box=document.getElementById(id);if(!box)return;
+ const side=document.getElementById(id==='projectionHomeIcon'?'homeLeague':'awayLeague');
+ furyCardCrest(box,team,side?.value||document.getElementById('matchLeague')?.value||document.getElementById('leagueSelect')?.value||'');
+}
 void furyLoadLogos();
 
 const oddsLeagueLabels={laliga:'La Liga',premier_league:'Premier League',bundesliga:'Bundesliga',serie_a:'Serie A',ligue_1:'Ligue 1',liga_mx:'Liga MX',champions_league:'Champions League',nations_league:'UEFA Nations League',eredivisie:'Eredivisie',portugal_primeira_liga:'Liga Portugal'};
@@ -4457,4 +4525,19 @@ html:not([data-fury-theme="light"]) .todayRow:not(.todayHead):not(:hover){backgr
 html:not([data-fury-theme="light"]) body :is(.mc-side,.fury-team-stat-sides>div,.projection-market,.projection-odds-grid>div,.match-team-stat,.pd-kpis>div,.odds-summary>div,.fury-strength-grid>div){background:#1b1e2b!important;border-color:#303444!important}
 html:not([data-fury-theme="light"]) body :is(.mc-side,.projection-market,.fury-strength-grid>div){color:#ecebf9!important}
 html:not([data-fury-theme="light"]) ::selection{background:#6544cd;color:#fff}
+</style><style id="fs-card-alignment">
+html body #matchTab #projectionPanel .projection-side .projection-team-icon,
+html body #matchTab #projectionPanel .projection-team-icon img,
+html body #mcMatchCard article .fury-matchai-team img,
+html body #mcMatchCard article .fury-matchai-logo-fallback{
+ width:clamp(42px,5vw,60px)!important;height:clamp(42px,5vw,60px)!important;object-fit:contain!important;object-position:center!important;aspect-ratio:1!important;
+ background:transparent!important;box-shadow:none!important;border:none!important;border-radius:0!important;padding:0!important;overflow:visible!important;margin:0 auto!important;flex:none!important}
+html body #matchTab #projectionPanel .projection-team-icon img,html body #mcMatchCard article .fury-matchai-team img{display:block!important;filter:drop-shadow(0 4px 6px #08091a77)!important}
+html body #matchTab #projectionPanel .projection-team-icon .fury-matchai-logo-fallback,html body #mcMatchCard article .fury-matchai-team .fury-matchai-logo-fallback{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;max-width:60px!important;min-height:42px!important;background:#272343!important;color:white!important;border-radius:50%!important;font-size:15px!important}
+html body #montecarloTab #furyMC #mcMatchCard{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;width:100%!important;max-width:760px!important;margin:12px auto!important;box-sizing:border-box!important}
+html body #mcMatchCard .fs-total{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:15px}
+html body #mcMatchCard .fury-matchai-market-values{display:flex;justify-content:space-between;gap:3px}
+html body #mcMatchCard .fury-matchai-team{align-items:center!important}
+html body #mcMatchCard .fury-matchai-score strong{font-variant-numeric:tabular-nums}
+html body #matchTab #projectionPanel .projection-side{min-width:0;overflow-wrap:anywhere}
 </style></body></html>
