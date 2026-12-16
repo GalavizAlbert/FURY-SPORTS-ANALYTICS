@@ -1709,7 +1709,71 @@ html body .fury-portal-header #fsAnalyticsMark{display:flex!important;align-item
 </div>
 <div hidden="" id="teamRankTitle"></div><div hidden="" id="teamRanking"></div><div class="panel team-center-panel"><div class="team-section-head"><h2>Team statistics</h2><span class="hint" id="teamTableCount"></span></div><div class="scroll player-table-wrap"><table><thead><tr><th>Team</th><th>Matches</th><th>Corners for</th><th>Corners against</th><th>Shots for</th><th>Shots against</th><th>SOT for</th><th>SOT against</th><th>Goals for</th><th>Goals against</th><th>Over 9.5 corners (season)</th><th>xG / game</th><th>xGA / game</th><th>xG diff / game</th></tr></thead><tbody id="teamRows"></tbody></table></div></div><div class="fury-note">xG metrics are calculated from recorded player-match xG; missing matches are not estimated.</div>
 <div class="panel team-center-panel" id="teamHistoryPanel"><div class="team-section-head"><div><h2>Last 15 Matches · Historical Results</h2><p class="hint" id="teamHistoryDescription">Select a club to review its latest recorded results, corners and shooting data.</p></div><label class="team-history-selector">Team<select aria-label="Select team for last 15 matches" id="teamHistoryTeam"></select></label></div><div class="scroll player-table-wrap"><table><thead><tr><th>Date</th><th>Venue</th><th>Opponent</th><th>Score</th><th>Result</th><th>Corners For</th><th>Corners Against</th><th>Shots For</th><th>Shots Against</th><th>SOT For</th><th>SOT Against</th></tr></thead><tbody id="teamHistoryRows"></tbody></table></div><p class="hint" id="teamHistoryCount"></p></div></section>
-<section class="hidden" id="playersTab">
+<section class="hidden ppNew" id="playersTab"><style>
+body:not(.fury-player-detail-page) #playersTab.ppNew>:not(#pitchProps):not(style):not(script){display:none!important}
+#playersTab:not(.ppNew) #pitchProps>:not(.ppSwitch){display:none!important}
+#pitchProps{--pp:#121520;--sub:#1b1e2b;--edge:#30344a;--ink:#f5f5fb;--dim:#afb4cf;--yes:#50e4b2;--no:#ff899d;--vio:#bba6ff;color:var(--ink);font-size:15px;min-width:0}
+html[data-fury-theme=light] #pitchProps{--pp:white;--sub:#f2f3fb;--edge:#d6d8eb;--ink:#141629;--dim:#52566c;--vio:#6744bf;--yes:#067855;--no:#b42149}
+#pitchProps [hidden]{display:none!important}
+#pitchProps :is(button,select,input){min-width:0;max-width:100%;font-weight:600;font-family:inherit;font-size:14px;cursor:pointer;min-height:39px;background:var(--sub)!important;border:1px solid var(--edge)!important;color:var(--ink)!important;border-radius:9px!important;padding:8px 10px;margin:0}
+#pitchProps button:hover,#pitchProps button:focus-visible{border-color:#9672ff!important}
+#pitchProps button[aria-pressed=true],#pitchProps #ppOpen{background:#764cf0!important;color:white!important;border-color:#966eff!important}
+#pitchProps .ppSwitch,#pitchProps .ppRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+#pitchProps .ppRow{justify-content:space-between}
+#pitchProps .ppPanel,#pitchProps article{background:var(--pp);border:1px solid var(--edge);border-radius:16px;min-width:0;padding:15px}
+#pitchProps .ppTitle{background:linear-gradient(110deg,#30205d,#11142c 65%,#162f58);padding:17px;border-radius:14px;margin:0 0 14px;color:white}
+#pitchProps h2{color:white!important;font-size:24px;margin:0}
+#pitchProps .ppTitle small{color:#ddd6ff}
+#pitchProps .ppFilters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#pitchProps label{color:var(--dim);display:grid;gap:4px;font-size:13px;min-width:0;margin:0}
+#pitchProps label>*{width:100%}
+#pitchProps small,#pitchProps .ppHint{font-size:13px;line-height:1.5;color:var(--dim)}
+#pitchProps #ppBoard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start}
+#pitchProps article{border-top:2px solid #8161dc}
+#pitchProps .ppWho{display:flex;align-items:center;gap:10px;min-height:56px}
+#pitchProps .ppFace{flex:none;position:relative;width:52px;height:52px;display:grid;place-items:center;background:#2e2752;color:#cfbeff;border-radius:14px;overflow:hidden;font-weight:800}
+#pitchProps .ppFace img{position:absolute;width:100%;height:100%;object-fit:contain;background:#2e2752}
+#pitchProps .ppName{flex:1;min-width:0;overflow-wrap:anywhere;font-size:17px;line-height:1.2}
+#pitchProps .ppName small{display:block;margin-top:4px}
+#pitchProps .ppBadge{width:29px;height:29px;object-fit:contain}
+#pitchProps .ppRate{font-weight:800;font-size:23px;color:var(--vio)}
+#pitchProps .ppMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#pitchProps .ppMetrics div{background:var(--sub);padding:9px 5px;border-radius:9px;text-align:center}
+#pitchProps .ppMetrics b{display:block;font-size:16px}
+#pitchProps .ppBars{display:flex;gap:4px;align-items:stretch;margin:10px 0 3px;height:76px;overflow-x:auto}
+#pitchProps .ppBar{min-width:20px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:3px;font-size:12px;font-weight:bold}
+#pitchProps .ppBar i{width:86%;border-radius:4px;background:currentColor;opacity:.8}
+#pitchProps .ppHit{color:var(--yes)}#pitchProps .ppMiss{color:var(--no)}
+#pitchProps summary{cursor:pointer;color:var(--vio);font-weight:bold;padding:11px 0 2px}
+#pitchProps .ppLog{max-height:300px;overflow:auto}
+#pitchProps .ppLog>div{padding:8px 0;border-top:1px solid var(--edge);font-size:14px}
+#pitchProps .ppHint{margin:8px 0}
+@media(max-width:900px){#pitchProps .ppFilters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:580px){#pitchProps .ppFilters{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#pitchProps .ppPanel,#pitchProps article{padding:11px}#pitchProps label :is(input,select){font-size:16px;padding:7px 4px}#pitchProps .ppSwitch button{font-size:13px}}
+</style>
+<div id="pitchProps">
+<div class="ppSwitch"><button type="button" id="ppNew" aria-pressed="true">Player Props</button><button type="button" id="ppOld" aria-pressed="false">Legacy stats &amp; shot maps</button></div>
+<div class="ppPanel">
+<div class="ppTitle ppRow"><div><small>PITCHAPI · 2026/27</small><h2>Player Props</h2></div><div class="ppRow"><button type="button" id="ppRefresh">Refresh league</button><button type="button" id="ppOpen">Load JSON files</button></div><input type="file" id="ppFile" accept=".json,application/json" multiple hidden></div>
+<div class="ppFilters">
+<label>Competition<select id="ppLeague"></select></label>
+<label>Team<select id="ppTeam"></select></label>
+<label>Player<input type="search" placeholder="Search name" id="ppFind"></label>
+<label>Market<select id="ppMarket"></select></label>
+<label>Line<select id="ppLine"></select></label>
+<label>Side<select id="ppSide"><option>Over</option><option>Under</option></select></label>
+<label>Appearances<select id="ppPeriod"><option value="5">Last 5</option><option value="10" selected>Last 10</option><option value="0">Season</option></select></label>
+<label>Venue<select id="ppVenue"><option value="">Overall</option><option value="home">Home</option><option value="away">Away</option></select></label>
+<label>Role<select id="ppRole"><option value="">All roles</option><option value="starter">Starter</option><option value="bench">Substitute</option></select></label>
+<label>Minimum games<select id="ppMin"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></label>
+</div>
+<div class="ppRow"><small id="ppStatus" role="status"></small><button id="ppReset" type="button">Reset filters</button></div>
+<div class="ppHint" id="ppInfo"></div><div class="ppHint" id="ppImport"></div>
+</div>
+<div class="ppRow"><b id="ppCount"></b><select id="ppSort" aria-label="Sort players"><option value="rate">Hit rate</option><option value="avg">Highest average</option><option value="minutes">Most minutes / game</option><option value="name">Player name</option></select></div>
+<div id="ppBoard"></div><div class="ppRow"><button id="ppMore" type="button" hidden>Show more players</button></div>
+</div>
+
 <div class="player-hero"><div class="player-eyebrow">FURYSPORTS AI / PLAYER INTELLIGENCE</div><h2>Player Performance Center</h2><p>Compare season leaders, explore shooting trends, and select a player to inspect individual match results, hit rates and recent form.</p><span class="player-hero-tag">● Five leagues · Season 2026–27</span></div>
 <div class="panel player-filter-panel"><div class="filter-heading"><div><span class="filter-eyebrow">PLAYER INTELLIGENCE</span><h3>Explore player data</h3></div><span class="filter-chip">FILTERS</span></div><div class="controls fury-filter-group" data-fury-mode="stats"><label class="fury-context-league">League<select id="furyPlayerLeague"><option value="laliga">🇪🇸 La Liga</option><option value="premier_league">🇬🇧 Premier League</option><option value="bundesliga">🇩🇪 Bundesliga</option><option value="serie_a">🇮🇹 Serie A</option><option value="ligue_1">🇫🇷 Ligue 1</option><option value="liga_mx">🇲🇽 Liga MX</option></select></label><label>Team<select id="playerTeam"><option value="">All teams</option></select></label><label>Search player<input id="playerSearch" placeholder="Player name"/></label><label>Sort by<select id="playerSort"><option value="shots">Shots</option><option value="goals">Goals</option><option value="xg">xG</option><option value="minutes">Minutes</option><option value="assists">Assists</option><option value="sot">Shots on target</option><option value="xa">Expected assists (xA)</option><option value="key_passes">Key passes</option><option value="np_xg">Non-penalty xG</option></select></label><label>Recent period<select id="playerPeriod"><option value="L5">Last 5</option><option value="L10">Last 10</option></select></label><label>Hit-rate stat<select id="furyHitStat"><option value="sot">Shots on target</option><option value="shots">Shots</option><option value="goals">Goals</option><option value="key_passes">Key passes</option></select></label><label>Over line<select id="furyHitLine"><option value="0.5">0.5</option><option selected="" value="1.5">1.5</option><option value="2.5">2.5</option><option value="3.5">3.5</option></select></label></div></div>
 <div class="player-detail hidden" id="playerDetail">
@@ -4546,4 +4610,148 @@ html body #mcMatchCard .fury-matchai-market-values{display:flex;justify-content:
 html body #mcMatchCard .fury-matchai-team{align-items:center!important}
 html body #mcMatchCard .fury-matchai-score strong{font-variant-numeric:tabular-nums}
 html body #matchTab #projectionPanel .projection-side{min-width:0;overflow-wrap:anywhere}
-</style></body></html>
+</style><script id="furyPitchProps">
+(()=>{
+const leagues={laliga:'La Liga',premier_league:'Premier League',bundesliga:'Bundesliga',serie_a:'Serie A',ligue_1:'Ligue 1',liga_mx:'Liga MX',champions_league:'Champions League'};
+const markets={sot:['Shots on target',3,.5],shots:['Shots',5,1.5],goals:['Goals',2,.5],assists:['Assists',2,.5],tackles:['Tackles',5,1.5],fouls:['Fouls committed',4,1.5],saves:['Saves',7,2.5],chances:['Chances created',5,1.5]};
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function prepare(d){
+ if(!Object.hasOwn(leagues,d.league)||d.season!=='2026/2027'||!Array.isArray(d.history)||!d.history.length)throw Error('Expected a 2026/27 FURY player export');
+ const groups=new Map(),teams=new Set(),seen=new Set(),matches=new Set(),bad=new Set(d.missing_matches||[]);
+ let last='';
+ for(const r of d.history){
+ if(![r.minutes,...Object.keys(markets).map(k=>r[k])].every(x=>x==null||Number.isFinite(x)))throw Error('Non-numeric stat');
+ if(!r.player_id||!r.match_id||!r.team||!r.player||!r.date||r.league!==d.league)throw Error('Incomplete game record');
+ const key=r.match_id+'|'+r.player_id;
+ if(seen.has(key))throw Error('Duplicate match record');
+ seen.add(key);matches.add(r.match_id);teams.add(r.team);if(r.date>last)last=String(r.date).slice(0,10);
+ const issues=d.issues?.[r.match_id]||[];
+ if(issues.some(v=>/minutes|lineup missing/i.test(v))){bad.add(r.match_id);continue}
+ if(!(r.minutes>0))continue;
+ for(const k of ['shots','sot'])if(issues.some(v=>v.startsWith(r.venue+':')&&v.includes(k)))r[k]=null;
+ if(!groups.has(r.player_id))groups.set(r.player_id,[]);
+ groups.get(r.player_id).push(r)
+ }
+ for(const games of groups.values())games.sort((a,b)=>String(b.time_utc||b.date).localeCompare(String(a.time_utc||a.date)));
+ return {groups,teams:[...teams].sort(),last,matches:matches.size,flags:new Set([...Object.keys(d.issues||{}),...bad]).size,excluded:bad.size}
+}
+function rank(data,f){
+ const list=[];
+ for(const group of data.groups.values()){
+ const all=group.filter(x=>(!f.team||x.team===f.team)&&(!f.role||x.lineup_role===f.role)&&(!f.venue||x.venue===f.venue));
+ const games=all.slice(0,f.period||undefined),who=games[0];
+ if(!who||games.length<f.min||!norm(who.player).includes(norm(f.search)))continue;
+ const valid=games.filter(x=>Number.isFinite(x[f.market]));
+ if(!valid.length&&!f.search)continue;
+ const hits=valid.filter(x=>f.over?x[f.market]>f.line:x[f.market]<f.line).length;
+ const n=games.length,known=valid.length,avg=known?valid.reduce((s,x)=>s+x[f.market],0)/known:null;
+ list.push({who,games,hits,n,known,avg,rate:known===n?hits/n:null,minutes:games.reduce((s,x)=>s+x.minutes,0)/n})
+ }
+ return list.sort((a,b)=>(f.sort==='name'?0:(b[f.sort]??-1)-(a[f.sort]??-1)||b.n-a.n||b.minutes-a.minutes)||a.who.player.localeCompare(b.who.player))
+}
+const q=id=>document.getElementById('pp'+id),val=id=>q(id).value,tab=document.getElementById('playersTab'),cache=new Map();
+let dataset,limit=18,token=0,started=false,events=[],filesLoaded=false;
+const options=(id,arr)=>q(id).replaceChildren(...arr.map(([v,t])=>new Option(t,v)));
+options('League',Object.entries(leagues));options('Market',Object.entries(markets).map(([k,v])=>[k,v[0]]));
+function lines(){const [,n,v]=markets[val('Market')];options('Line',Array.from({length:n},(_,i)=>[i+.5,i+.5]));q('Line').value=v}
+lines();
+const active=()=>document.body.classList.contains('fury-authorized')&&!tab.classList.contains('hidden')&&tab.classList.contains('ppNew')&&!document.body.classList.contains('fury-player-detail-page');
+function filters(){return {market:val('Market'),line:+val('Line'),over:val('Side')==='Over',period:+val('Period'),venue:val('Venue'),role:val('Role'),min:+val('Min'),team:val('Team'),search:val('Find'),sort:val('Sort')}}
+function nextGame(team){
+ const key=x=>typeof furyTeamKey==='function'?furyTeamKey(x):norm(x);
+ const e=events.find(x=>Date.parse(x.commence_time)>Date.now()&&[x.home_team,x.away_team].some(t=>key(t)===key(team)));
+ if(!e)return '';
+ const home=key(e.home_team)===key(team);
+ return '<div class="ppHint">Next · '+(home?'vs ':'@ ')+esc(home?e.away_team:e.home_team)+' · '+esc(new Date(e.commence_time).toLocaleDateString())+'</div>'
+}
+function card(r,f){
+ const {who:w,games,hits,n,known,rate,avg,minutes}=r,k=f.market;
+ const face=/^https:\/\/cdn\.pitchapi\.dev\//.test(w.image_url||'')?w.image_url:'';
+ const img=(url,cls='')=>url?'<img loading="lazy" class="'+cls+'" alt="" src="'+esc(url)+'" onerror="this.remove()">':'';
+ let crest='';try{crest=furyProjectionCrestCandidates(w.team,val('League'))[0]}catch{}
+ const peak=Math.max(1,...games.map(x=>x[k]||0)),style=x=>!Number.isFinite(x[k])?'':(f.over?x[k]>f.line:x[k]<f.line)?'ppHit':'ppMiss';
+ const bars=games.slice().reverse().map(x=>'<span class="ppBar '+style(x)+'" title="'+esc(x.date+' · '+x.opponent)+'">'+(x[k]??'–')+'<i style="height:'+Math.max(3,51*(x[k]||0)/peak)+'px"></i></span>').join('');
+ const initials=w.player.split(/\s+/).slice(0,2).map(x=>x[0]).join('');
+ return '<article><div class="ppWho"><div class="ppFace">'+esc(initials)+img(face)+'</div><div class="ppName"><b>'+esc(w.player)+'</b><small>'+esc(w.team)+'</small></div>'+img(crest,'ppBadge')+'</div>'+nextGame(w.team)+
+ '<div class="ppRow"><b>'+markets[k][0]+' · '+val('Side')+' '+f.line+'</b><span class="ppRate">'+(rate==null?'—':+(rate*100).toFixed(1)+'%')+'</span></div>'+
+ '<div class="ppMetrics"><div><small>Hits / known</small><b>'+hits+' / '+known+'</b></div><div><small>Avg · '+known+' games</small><b>'+(avg==null?'—':avg.toFixed(2))+'</b></div><div><small>Min / game</small><b>'+minutes.toFixed(1)+'</b></div></div>'+
+ '<div class="ppBars">'+bars+'</div><div class="ppRow"><small>'+n+' appearances</small><small>Latest on right</small></div>'+
+ (known<n?'<small class="ppMiss">'+(n-known)+' missing · hit rate withheld</small>':'')+
+ '<details><summary>Game log · '+n+'</summary><div class="ppLog">'+games.map(x=>'<div><div class="ppRow"><b>'+esc((x.venue==='home'?'vs ':'@ ')+x.opponent)+'</b><b class="'+style(x)+'">'+(x[k]??'—')+(x.inferred_zero?.includes(k)?'*':'')+'</b></div><small>'+esc(x.date)+' · '+(x.lineup_role==='starter'?'Starter':x.lineup_role==='bench'?'Sub':'Unknown')+' · '+x.minutes+' min · '+(x.shots??'—')+' shots · '+(x.sot??'—')+' SOT</small></div>').join('')+'</div></details></article>'
+}
+function render(reset=true){
+ if(!dataset)return;
+ if(reset)limit=18;
+ const f=filters(),list=rank(dataset,f);
+ q('Count').textContent=list.length+' players · '+(f.period?'Last '+f.period:'Season')+' · '+val('Side')+' '+f.line;
+ q('Board').innerHTML=list.slice(0,limit).map(r=>card(r,f)).join('')||'<p class="ppHint">No matches for these filters. Lower minimum games or reset filters.</p>';
+ q('More').hidden=limit>=list.length;
+}
+function use(d){
+ dataset=d;options('Team',[['','All teams'],...d.teams.map(x=>[x,x])]);
+ q('Status').textContent=d.source+' · '+d.matches+' matches · '+d.teams.length+' teams · through '+d.last;
+ q('Info').textContent=(d.flags?d.flags+' flagged fixtures · '+d.excluded+' excluded. ':'')+'Positive minutes only. Green = hit, red = miss. Gaps suppress hit rates. * Zero inferred from team totals. Next opponents appear when a schedule match is available.';
+ render()
+}
+async function loadLeague(){
+ if(!active())return;
+ const l=val('League'),seq=++token,file=l+'_players_2026-2027.json';
+ events=[];dataset=null;q('Board').replaceChildren();q('More').hidden=true;q('Info').textContent=q('Count').textContent='';q('Status').textContent='Loading '+leagues[l]+'…';options('Team',[['','All teams']]);
+ async function schedule(){
+ try{
+ const items=typeof oddsScheduleData!=='undefined'?oddsScheduleData.filter(x=>x.league===l&&Date.parse(x.commence_time)>Date.now()):[];
+ const result=items.length?items:(await window.furyOddsRequest?.(l,false))?.events;
+ if(seq!==token||!Array.isArray(result))return;
+ events=result.filter(e=>e.home_team&&e.away_team&&(!e.league||e.league===l)).sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time));
+ if(dataset&&active()&&!q('Board').querySelector('details[open]'))render(false)
+ }catch{}
+ }
+ if(cache.get(l)?.source==='Local file'){use(cache.get(l));void schedule();return}
+ const sources=[...['./','./data/'].map(dir=>[dir+file,async()=>{
+ const response=await fetch(dir+file,{cache:'no-store'});
+ if(!response.ok)throw Error('Unavailable');
+ return response.json()
+ }]),['Private data',()=>window.furyPrivateLoad(file)]];
+ for(const [source,get] of sources){
+ if(seq!==token||!active())return;
+ try{
+ const raw=await get();if(seq!==token||!active())return;
+ if(raw?.league!==l)continue;
+ const item=prepare(raw);item.source=source;use(item);void schedule();return
+ }catch{}
+ }
+ if(seq===token)q('Status').textContent='Unable to load '+file+'. Choose Load JSON files to select your export.'
+}
+q('Refresh').onclick=()=>{cache.delete(val('League'));q('Import').textContent='';loadLeague()};
+q('Open').onclick=()=>q('File').click();
+q('File').onchange=async()=>{
+ const files=Array.from(q('File').files);if(!files.length)return;
+ ++token;const ok=[],bad=[];
+ for(const file of files){
+ try{const raw=JSON.parse(await file.text());const item=prepare(raw);item.source="Local file";cache.set(raw.league,item);ok.push(raw.league)}catch{bad.push(file.name)}
+ }
+ q('File').value='';q('Import').textContent=ok.length+' competitions imported for this session.'+(bad.length?' Invalid: '+bad.join(', '):'');
+ if(ok.length){filesLoaded=true;if(!ok.includes(val('League')))q('League').value=ok[0]}
+ loadLeague()
+};
+q('League').onchange=()=>{q('Find').value='';loadLeague()};
+q('Market').onchange=()=>{lines();render()};
+for(const id of ['Team','Venue','Period','Min','Sort','Side','Line','Role'])q(id).onchange=()=>render();
+q('Find').oninput=()=>render();q('More').onclick=()=>{limit+=18;render(false)};
+q('Reset').onclick=()=>{for(const id of ['Team','Market','Venue','Side','Role','Sort'])q(id).selectedIndex=0;q('Find').value='';q('Min').value=5;q('Period').value=10;lines();render()};
+function toggle(on){tab.classList.toggle('ppNew',on);q('New').setAttribute('aria-pressed',String(on));q('Old').setAttribute('aria-pressed',String(!on))}
+q('Old').onclick=()=>toggle(false);q('New').onclick=()=>toggle(true);
+function watch(){
+ if(!active()){if(started)++token;started=false;return}
+ if(started)return;started=true;
+ const current=document.getElementById('leagueSelect')?.value;
+ if(!filesLoaded&&!dataset&&Object.hasOwn(leagues,current))q('League').value=current;
+ loadLeague()
+}
+const observer=new MutationObserver(watch);
+for(const el of [tab,document.body])observer.observe(el,{attributes:true,attributeFilter:['class']});
+document.getElementById('leagueSelect')?.addEventListener('change',e=>{if(active()&&Object.hasOwn(leagues,e.target.value)){q('League').value=e.target.value;q('League').onchange()}});
+watch()
+})();
+</script></body></html>
