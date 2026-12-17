@@ -1752,9 +1752,10 @@ html[data-fury-theme=light] #pitchProps{--pp:white;--sub:#f2f3fb;--edge:#d6d8eb;
 @media(max-width:580px){#pitchProps .ppFilters{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#pitchProps .ppPanel,#pitchProps article{padding:11px}#pitchProps label :is(input,select){font-size:16px;padding:7px 4px}#pitchProps .ppSwitch button{font-size:13px}}
 </style>
 <div id="pitchProps">
-<div class="ppSwitch"><button type="button" id="ppNew" aria-pressed="true">Player Props</button><button type="button" id="ppOld" aria-pressed="false">Legacy stats &amp; shot maps</button></div>
 <div class="ppPanel">
-<div class="ppTitle ppRow"><div><small>PITCHAPI · 2026/27</small><h2>Player Props</h2></div><div class="ppRow"><button type="button" id="ppRefresh">Refresh league</button><button type="button" id="ppOpen">Load JSON files</button></div><input type="file" id="ppFile" accept=".json,application/json" multiple hidden></div>
+<div class="ppTitle ppRow"><h2>Player Props</h2>
+<svg aria-hidden="true" width="76" height="72" viewBox="0 0 80 76"><defs><linearGradient id="ppKit" x2="1" y2="1"><stop stop-color="#b399ff"/><stop offset=".6" stop-color="#7547e9"/><stop offset="1" stop-color="#49208a"/></linearGradient></defs><g transform="rotate(10 40 38)" stroke-linejoin="round"><path d="M29 7Q40 16 51 7L64 12 77 29 64 38 58 31V69H22V31L16 38 3 29 16 12Z" fill="url(#ppKit)" stroke="#c5aeff" stroke-width="1.5"/><path d="M29 7Q40 30 51 7M6 26L18 34M74 26L62 34" fill="none" stroke="#95ebff" stroke-width="3"/><text x="40" y="52" text-anchor="middle" fill="white" font-family="system-ui" font-weight="900" font-size="26">10</text></g></svg>
+<button type="button" aria-label="Refresh league" title="Refresh league" id="ppRefresh">↻</button></div>
 <div class="ppFilters">
 <label>Competition<select id="ppLeague"></select></label>
 <label>Team<select id="ppTeam"></select></label>
@@ -1767,8 +1768,7 @@ html[data-fury-theme=light] #pitchProps{--pp:white;--sub:#f2f3fb;--edge:#d6d8eb;
 <label>Role<select id="ppRole"><option value="">All roles</option><option value="starter">Starter</option><option value="bench">Substitute</option></select></label>
 <label>Minimum games<select id="ppMin"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></label>
 </div>
-<div class="ppRow"><small id="ppStatus" role="status"></small><button id="ppReset" type="button">Reset filters</button></div>
-<div class="ppHint" id="ppInfo"></div><div class="ppHint" id="ppImport"></div>
+<small id="ppStatus" role="status"></small>
 </div>
 <div class="ppRow"><b id="ppCount"></b><select id="ppSort" aria-label="Sort players"><option value="rate">Hit rate</option><option value="avg">Highest average</option><option value="minutes">Most minutes / game</option><option value="name">Player name</option></select></div>
 <div id="ppBoard"></div><div class="ppRow"><button id="ppMore" type="button" hidden>Show more players</button></div>
@@ -4663,8 +4663,8 @@ function rank(data,f){
  }
  return list.sort((a,b)=>(f.sort==='name'?0:(b[f.sort]??-1)-(a[f.sort]??-1)||b.n-a.n||b.minutes-a.minutes)||a.who.player.localeCompare(b.who.player))
 }
-const q=id=>document.getElementById('pp'+id),val=id=>q(id).value,tab=document.getElementById('playersTab'),cache=new Map();
-let dataset,limit=18,token=0,started=false,events=[],filesLoaded=false;
+const q=id=>document.getElementById('pp'+id),val=id=>q(id).value,tab=document.getElementById('playersTab');
+let dataset,limit=18,token=0,started=false,events=[];
 const options=(id,arr)=>q(id).replaceChildren(...arr.map(([v,t])=>new Option(t,v)));
 options('League',Object.entries(leagues));options('Market',Object.entries(markets).map(([k,v])=>[k,v[0]]));
 function lines(){const [,n,v]=markets[val('Market')];options('Line',Array.from({length:n},(_,i)=>[i+.5,i+.5]));q('Line').value=v}
@@ -4684,12 +4684,12 @@ function card(r,f){
  const img=(url,cls='')=>url?'<img loading="lazy" class="'+cls+'" alt="" src="'+esc(url)+'" onerror="this.remove()">':'';
  let crest='';try{crest=furyProjectionCrestCandidates(w.team,val('League'))[0]}catch{}
  const peak=Math.max(1,...games.map(x=>x[k]||0)),style=x=>!Number.isFinite(x[k])?'':(f.over?x[k]>f.line:x[k]<f.line)?'ppHit':'ppMiss';
- const bars=games.slice().reverse().map(x=>'<span class="ppBar '+style(x)+'" title="'+esc(x.date+' · '+x.opponent)+'">'+(x[k]??'–')+'<i style="height:'+Math.max(3,51*(x[k]||0)/peak)+'px"></i></span>').join('');
+ const bars=games.slice().reverse().map(x=>'<span class="ppBar '+style(x)+'" title="'+esc(x.date+' · '+x.opponent)+'">'+(x[k]??'–')+'<i style="height:'+Math.max(3,31*(x[k]||0)/peak)+'px"></i></span>').join('');
  const initials=w.player.split(/\s+/).slice(0,2).map(x=>x[0]).join('');
  return '<article><div class="ppWho"><div class="ppFace">'+esc(initials)+img(face)+'</div><div class="ppName"><b>'+esc(w.player)+'</b><small>'+esc(w.team)+'</small></div>'+img(crest,'ppBadge')+'</div>'+nextGame(w.team)+
  '<div class="ppRow"><b>'+markets[k][0]+' · '+val('Side')+' '+f.line+'</b><span class="ppRate">'+(rate==null?'—':+(rate*100).toFixed(1)+'%')+'</span></div>'+
- '<div class="ppMetrics"><div><small>Hits / known</small><b>'+hits+' / '+known+'</b></div><div><small>Avg · '+known+' games</small><b>'+(avg==null?'—':avg.toFixed(2))+'</b></div><div><small>Min / game</small><b>'+minutes.toFixed(1)+'</b></div></div>'+
- '<div class="ppBars">'+bars+'</div><div class="ppRow"><small>'+n+' appearances</small><small>Latest on right</small></div>'+
+ '<div class="ppMetrics"><div><small>Hits</small><b>'+hits+' / '+known+'</b></div><div><small>Average</small><b>'+(avg==null?'—':avg.toFixed(2))+'</b></div><div><small>Min / game</small><b>'+minutes.toFixed(1)+'</b></div></div>'+
+ '<div class="ppBars">'+bars+'</div><div class="ppRow"><small>'+n+' appearances</small><small>Latest →</small></div>'+
  (known<n?'<small class="ppMiss">'+(n-known)+' missing · hit rate withheld</small>':'')+
  '<details><summary>Game log · '+n+'</summary><div class="ppLog">'+games.map(x=>'<div><div class="ppRow"><b>'+esc((x.venue==='home'?'vs ':'@ ')+x.opponent)+'</b><b class="'+style(x)+'">'+(x[k]??'—')+(x.inferred_zero?.includes(k)?'*':'')+'</b></div><small>'+esc(x.date)+' · '+(x.lineup_role==='starter'?'Starter':x.lineup_role==='bench'?'Sub':'Unknown')+' · '+x.minutes+' min · '+(x.shots??'—')+' shots · '+(x.sot??'—')+' SOT</small></div>').join('')+'</div></details></article>'
 }
@@ -4698,19 +4698,18 @@ function render(reset=true){
  if(reset)limit=18;
  const f=filters(),list=rank(dataset,f);
  q('Count').textContent=list.length+' players · '+(f.period?'Last '+f.period:'Season')+' · '+val('Side')+' '+f.line;
- q('Board').innerHTML=list.slice(0,limit).map(r=>card(r,f)).join('')||'<p class="ppHint">No matches for these filters. Lower minimum games or reset filters.</p>';
+ q('Board').innerHTML=list.slice(0,limit).map(r=>card(r,f)).join('')||'<p class="ppHint">No matches for these filters. Try fewer games or another market.</p>';
  q('More').hidden=limit>=list.length;
 }
 function use(d){
  dataset=d;options('Team',[['','All teams'],...d.teams.map(x=>[x,x])]);
- q('Status').textContent=d.source+' · '+d.matches+' matches · '+d.teams.length+' teams · through '+d.last;
- q('Info').textContent=(d.flags?d.flags+' flagged fixtures · '+d.excluded+' excluded. ':'')+'Positive minutes only. Green = hit, red = miss. Gaps suppress hit rates. * Zero inferred from team totals. Next opponents appear when a schedule match is available.';
+ q('Status').textContent='';
  render()
 }
 async function loadLeague(){
  if(!active())return;
  const l=val('League'),seq=++token,file=l+'_players_2026-2027.json';
- events=[];dataset=null;q('Board').replaceChildren();q('More').hidden=true;q('Info').textContent=q('Count').textContent='';q('Status').textContent='Loading '+leagues[l]+'…';options('Team',[['','All teams']]);
+ events=[];dataset=null;q('Board').replaceChildren();q('More').hidden=true;q('Count').textContent='';q('Status').textContent='Loading '+leagues[l]+'…';options('Team',[['','All teams']]);
  async function schedule(){
  try{
  const items=typeof oddsScheduleData!=='undefined'?oddsScheduleData.filter(x=>x.league===l&&Date.parse(x.commence_time)>Date.now()):[];
@@ -4720,8 +4719,7 @@ async function loadLeague(){
  if(dataset&&active()&&!q('Board').querySelector('details[open]'))render(false)
  }catch{}
  }
- if(cache.get(l)?.source==='Local file'){use(cache.get(l));void schedule();return}
- const sources=[...['./','./data/'].map(dir=>[dir+file,async()=>{
+ const sources=[...['./data/','./'].map(dir=>[dir+file,async()=>{
  const response=await fetch(dir+file,{cache:'no-store'});
  if(!response.ok)throw Error('Unavailable');
  return response.json()
@@ -4734,32 +4732,18 @@ async function loadLeague(){
  const item=prepare(raw);item.source=source;use(item);void schedule();return
  }catch{}
  }
- if(seq===token)q('Status').textContent='Unable to load '+file+'. Choose Load JSON files to select your export.'
+ if(seq===token)q('Status').textContent='Player data unavailable. Tap ↻ to retry.'
 }
-q('Refresh').onclick=()=>{cache.delete(val('League'));q('Import').textContent='';loadLeague()};
-q('Open').onclick=()=>q('File').click();
-q('File').onchange=async()=>{
- const files=Array.from(q('File').files);if(!files.length)return;
- ++token;const ok=[],bad=[];
- for(const file of files){
- try{const raw=JSON.parse(await file.text());const item=prepare(raw);item.source="Local file";cache.set(raw.league,item);ok.push(raw.league)}catch{bad.push(file.name)}
- }
- q('File').value='';q('Import').textContent=ok.length+' competitions imported for this session.'+(bad.length?' Invalid: '+bad.join(', '):'');
- if(ok.length){filesLoaded=true;if(!ok.includes(val('League')))q('League').value=ok[0]}
- loadLeague()
-};
+q('Refresh').onclick=()=>loadLeague();
 q('League').onchange=()=>{q('Find').value='';loadLeague()};
 q('Market').onchange=()=>{lines();render()};
 for(const id of ['Team','Venue','Period','Min','Sort','Side','Line','Role'])q(id).onchange=()=>render();
 q('Find').oninput=()=>render();q('More').onclick=()=>{limit+=18;render(false)};
-q('Reset').onclick=()=>{for(const id of ['Team','Market','Venue','Side','Role','Sort'])q(id).selectedIndex=0;q('Find').value='';q('Min').value=5;q('Period').value=10;lines();render()};
-function toggle(on){tab.classList.toggle('ppNew',on);q('New').setAttribute('aria-pressed',String(on));q('Old').setAttribute('aria-pressed',String(!on))}
-q('Old').onclick=()=>toggle(false);q('New').onclick=()=>toggle(true);
 function watch(){
  if(!active()){if(started)++token;started=false;return}
  if(started)return;started=true;
  const current=document.getElementById('leagueSelect')?.value;
- if(!filesLoaded&&!dataset&&Object.hasOwn(leagues,current))q('League').value=current;
+ if(!dataset&&Object.hasOwn(leagues,current))q('League').value=current;
  loadLeague()
 }
 const observer=new MutationObserver(watch);
@@ -4977,4 +4961,42 @@ const observer=new MutationObserver(sync);for(const node of [panel,document.body
 sync();window.addEventListener('load',()=>window.fsMark(document.querySelector('.tabs .active')?.dataset.tab||'teams'))
 })();
 </script>
-</body></html>
+<style id="compactProps">
+#pitchProps .ppPanel,#pitchProps article{padding:10px;border-radius:13px}
+#pitchProps .ppTitle{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(95deg,#120d32df,transparent 75%),url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMjMwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48ZGVmcz48cGF0dGVybiBpZD0icCIgd2lkdGg9IjI5IiBoZWlnaHQ9IjEwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBzdHJva2U9IiNjNWNjZmYiIG9wYWNpdHk9Ii40IiBkPSJNMSAzaDJtMyA2aDFtNi00aDJtNCAzaDJtNS02aDEiLz48L3BhdHRlcm4+PHJhZGlhbEdyYWRpZW50IGlkPSJnIj48c3RvcCBzdG9wLWNvbG9yPSIjYzljM2ZmIiBzdG9wLW9wYWNpdHk9Ii45Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjI2M2ZhIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSJNMCA3NVEzMDAgMTk4IDYwMCA3NVYyMTRIMCIgZmlsbD0idXJsKCNwKSIvPjxnIGlkPSJzaWRlIj48ZWxsaXBzZSBjeD0iMTAiIGN5PSI4NCIgcng9IjEwOCIgcnk9Ijk1IiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZD0iTTAgNzRRODUgMTE0IDIyMCAxMjciIHN0cm9rZT0iI2RmZGRmZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtZGFzaGFycmF5PSI0IDMiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMCA5OVExMTMgMTQwIDMwMCAxNDJNMCAxMzJRMTIwIDE2MSAzMDAgMTYxIiBzdHJva2U9IiNhNGEwZmYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjwvZz48dXNlIGhyZWY9IiNzaWRlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MDAgMCkgc2NhbGUoLTEgMSkiLz48cGF0aCBmaWxsPSIjMzU0NTZkIiBkPSJNMCAxOTBRMzAwIDE1MCA2MDAgMTkwVjIzMEgwIi8+PHBhdGggZD0iTTQwIDIzMEwyMDAgMTgwSDQwMEw1NjAgMjMwTTMwMCAxODBWMjMwIiBzdHJva2U9IiNhN2I0ZmYiIGZpbGw9Im5vbmUiLz48L3N2Zz4=) center 55%/cover no-repeat,linear-gradient(110deg,#412471,#121530 55%,#19406e);padding:0 12px;height:72px;margin:0 0 9px;border-radius:10px;flex-wrap:nowrap}
+#pitchProps .ppTitle svg{position:absolute;right:19%;bottom:-6px;filter:drop-shadow(0 4px 9px #0d0528);z-index:-1}
+#pitchProps h2{font:800 23px Outfit,system-ui!important;letter-spacing:-.6px;text-shadow:0 2px 8px #0c0b27}
+#pitchProps #ppRefresh{font:24px/1 system-ui;width:37px;height:37px;background:#211940cf!important;color:white!important;border-color:#a789ff88!important;padding:0}
+#pitchProps #ppStatus:empty{display:none}
+#pitchProps .ppFilters{gap:6px}
+#pitchProps label{font-size:11px;gap:2px;line-height:1.25}
+#pitchProps :is(select,input){height:34px;min-height:34px;font-size:13px;padding:3px 5px;text-overflow:ellipsis}
+#pitchProps>.ppRow{font-size:12px;margin:7px 0;gap:4px}
+#pitchProps #ppSort{width:35%;max-width:165px;font-size:12px}
+#pitchProps #ppBoard{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
+#pitchProps article{font-size:13px;border-top:1px solid #7656c9}
+#pitchProps .ppWho{gap:7px;min-height:38px}
+#pitchProps .ppFace{width:39px;height:39px;border-radius:10px}
+#pitchProps .ppName{font-size:15px}
+#pitchProps .ppName small{margin:1px 0 0}
+#pitchProps .ppBadge{width:24px;height:24px}
+#pitchProps article .ppRow,#pitchProps .ppHint{margin:4px 0;gap:4px}
+#pitchProps .ppRate{font-size:19px}
+#pitchProps small,#pitchProps .ppHint{font-size:11.5px;line-height:1.3}
+#pitchProps .ppMetrics{gap:4px}
+#pitchProps .ppMetrics div{padding:4px 2px}
+#pitchProps .ppMetrics b{font-size:14px}
+#pitchProps .ppBars{height:52px;margin:5px 0 0;gap:3px}
+#pitchProps .ppBar{min-width:18px;font-size:11px;gap:2px}
+#pitchProps summary{border-top:1px solid var(--edge);padding:7px 0 1px;font-size:12px}
+@media(max-width:760px){
+#pitchProps .ppFilters{grid-template-columns:repeat(6,minmax(0,1fr))}
+#pitchProps label{grid-column:span 2}
+#pitchProps label:nth-child(-n+4){grid-column:span 3}
+#pitchProps #ppFind{font-size:16px}
+#pitchProps .ppPanel{padding:8px}
+#pitchProps .ppTitle{height:64px}
+#pitchProps .ppTitle svg{width:60px;height:60px;right:18%}
+}
+@media(max-width:370px){#pitchProps h2{font-size:19px!important}#pitchProps .ppTitle svg{width:46px}}
+</style></body></html>
