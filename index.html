@@ -371,7 +371,50 @@ html body #fsLaunch .fsTitle span{color:#ad8aff}
 html body #fsLaunch .fsLine{background:linear-gradient(90deg,#923cff,#526bff,#72e6ff)}
 html[data-fury-theme="light"] body .fury-portal-header .fury-portal-logo .fury-portal-mark{background:#0b0d19!important;border-radius:8px!important;padding:4px!important}
 @media(max-width:640px){html body .fury-portal-header .fury-portal-logo .fury-portal-mark{width:40px!important;height:34px!important}}
-</style><link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=fs3"><link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=fs3"><link rel="manifest" href="./manifest-fs.webmanifest"></head><body><div id="fsLaunch" hidden aria-hidden="true"><div class="fsCenter"><div class="fsOrbit"><div class="fsBadge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111 80" role="img" aria-label="FS" class="furyFold"><defs><linearGradient id="fsIntroC0" x2="100%" y2="50%"><stop stop-color="#853cff"/><stop offset="1" stop-color="#c45bff"/></linearGradient><linearGradient id="fsIntroC1" x2="100%" y2="50%"><stop stop-color="#5122cd"/><stop offset="1" stop-color="#893aff"/></linearGradient><linearGradient id="fsIntroC2" x2="100%" y2="50%"><stop stop-color="#803bff"/><stop offset="1" stop-color="#b854ff"/></linearGradient><linearGradient id="fsIntroC3" x2="100%" y2="50%"><stop stop-color="#5316d9"/><stop offset="1" stop-color="#873bff"/></linearGradient><linearGradient id="fsIntroC4" x2="100%" y2="50%"><stop stop-color="#65cbff"/><stop offset="1" stop-color="#85f5ff"/></linearGradient><linearGradient id="fsIntroC5" x2="100%" y2="50%"><stop stop-color="#374aff"/><stop offset="1" stop-color="#6d8bff"/></linearGradient><linearGradient id="fsIntroC6" x2="100%" y2="50%"><stop stop-color="#5fc6ff"/><stop offset="1" stop-color="#94fbff"/></linearGradient></defs><path d="M5 16 30 0H88L61 16Z" fill="url(#fsIntroC0)"/><path d="M5 16H23L22 28 4 41Z" fill="url(#fsIntroC1)"/><path d="M4 41 22 28H54L35 41Z" fill="url(#fsIntroC2)"/><path d="M4 41H22L21 58 2 73Z" fill="url(#fsIntroC3)"/><path d="M49 35 72 19H109L87 35Z" fill="url(#fsIntroC4)"/><path d="M42 40 49 35H59L95 49 76 61 42 48Z" fill="url(#fsIntroC5)"/><path d="M76 61 95 49 94 65 70 78H20L42 61Z" fill="url(#fsIntroC6)"/></svg></div></div><div class="fsTitle">FURY <span>SPORTS AI</span></div><div class="fsLine"></div></div></div>
+</style><link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=fs3"><link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=fs3"><link rel="manifest" href="./manifest-fs.webmanifest"><style id="fury-espn-match-center">
+/* Compact ESPN match details: open in place, preserve the fixture link. */
+.fury-live-fixture{margin:4px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel2)}
+:is(#todayPred,#tomorrowPred) .fury-live-fixture>.todayRow{margin:0;border:0;border-radius:0}
+.fury-match-center-toggle{display:flex;gap:7px;align-items:center;width:100%;padding:5px 9px;min-height:27px;border:0;border-top:1px solid var(--line);background:var(--panel);color:var(--blue);font:700 11px Outfit,system-ui,sans-serif;cursor:pointer;text-align:left}
+.fury-match-center-toggle:hover,.fury-match-center-toggle[aria-expanded=true]{background:color-mix(in srgb,var(--blue) 9%,var(--panel))}
+.fury-match-center-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.fury-match-center-toggle>small{margin-left:auto;color:var(--muted);font:600 9px Outfit,system-ui,sans-serif}
+.fury-match-center-dot{width:6px;height:6px;flex:none;border:1px solid var(--muted);border-radius:50%}
+.fury-match-center-dot.is-live{background:var(--teal);border-color:var(--teal);box-shadow:0 0 8px var(--teal);animation:furyLivePulse 1.7s ease-in-out infinite}
+.fury-match-center-chevron{display:inline-block;font-size:17px;line-height:11px;transition:transform .18s}
+.fury-match-center-toggle[aria-expanded=true] .fury-match-center-chevron{transform:rotate(180deg)}
+.fury-match-center{--home-stat:#a995ff;--away-stat:#42d6bd;padding:14px clamp(10px,2vw,24px);background:var(--panel);border-top:1px solid var(--line);color:var(--text)}
+.fury-match-center[hidden]{display:none!important}
+.fury-match-center-top{max-width:680px;margin:0 auto 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(77px,auto) minmax(0,1fr);gap:9px;align-items:center;text-align:center}
+.fury-match-center-team{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.fury-match-center-team img{width:37px;height:37px;object-fit:contain}
+.fury-match-center-team strong{font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.fury-match-center-team small{font-size:9px;letter-spacing:.8px;color:var(--muted)}
+.fury-match-center-result{display:grid;gap:3px;justify-items:center}
+.fury-match-center-result strong{font-size:clamp(23px,4vw,30px);font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}
+.fury-match-center-status{font-weight:800;font-size:10px;color:var(--muted);white-space:nowrap}
+.fury-match-center-status.is-live{color:var(--teal)}
+.fury-match-center-goals{max-width:680px;margin:0 auto 12px;display:grid;gap:4px;border-block:1px solid var(--line);padding:7px 0}
+.fury-match-center-goal{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:11px}
+.fury-match-center-goal>span:first-child{font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+.fury-match-center-goal small{color:var(--muted);font-size:10px;max-width:100px;text-align:right}
+.fury-match-center-metrics{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:11px}
+.fury-match-center-metric{min-width:0;display:grid;gap:5px}
+.fury-match-center-numbers{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;text-align:center;gap:3px;font-size:11px;line-height:1.25}
+.fury-match-center-numbers span{color:var(--muted);font-size:11px}
+.fury-match-center-numbers strong{font-size:13px;font-variant-numeric:tabular-nums}
+.fury-match-center-numbers .home{text-align:left;color:var(--home-stat)}
+.fury-match-center-numbers .away{text-align:right;color:var(--away-stat)}
+.fury-match-center-bar{display:flex;overflow:hidden;height:5px;border-radius:4px;background:var(--line)}
+.fury-match-center-bar .home{background:var(--home-stat)}
+.fury-match-center-bar .away{background:var(--away-stat)}
+.fury-match-center-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;max-width:680px;margin:13px auto 0;padding-top:8px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+html[data-fury-theme=light] .fury-match-center{--home-stat:#6744c9;--away-stat:#087d65}
+html[data-fury-theme=light] .fury-match-center-status.is-live,html[data-fury-theme=light] .fury-match-center-goal>span:first-child{color:#087d65}
+@keyframes furyLivePulse{50%{opacity:.4;box-shadow:none}}
+@media(max-width:650px){.fury-match-center-metrics{grid-template-columns:1fr;gap:10px}.fury-match-center-team img{width:31px;height:31px}.fury-match-center-toggle{padding:5px 6px}.fury-match-center-numbers{grid-template-columns:52px minmax(0,1fr) 52px}.fury-match-center-team strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.fury-match-center-dot.is-live{animation:none}.fury-match-center-chevron{transition:none}}
+</style></head><body><div id="fsLaunch" hidden aria-hidden="true"><div class="fsCenter"><div class="fsOrbit"><div class="fsBadge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111 80" role="img" aria-label="FS" class="furyFold"><defs><linearGradient id="fsIntroC0" x2="100%" y2="50%"><stop stop-color="#853cff"/><stop offset="1" stop-color="#c45bff"/></linearGradient><linearGradient id="fsIntroC1" x2="100%" y2="50%"><stop stop-color="#5122cd"/><stop offset="1" stop-color="#893aff"/></linearGradient><linearGradient id="fsIntroC2" x2="100%" y2="50%"><stop stop-color="#803bff"/><stop offset="1" stop-color="#b854ff"/></linearGradient><linearGradient id="fsIntroC3" x2="100%" y2="50%"><stop stop-color="#5316d9"/><stop offset="1" stop-color="#873bff"/></linearGradient><linearGradient id="fsIntroC4" x2="100%" y2="50%"><stop stop-color="#65cbff"/><stop offset="1" stop-color="#85f5ff"/></linearGradient><linearGradient id="fsIntroC5" x2="100%" y2="50%"><stop stop-color="#374aff"/><stop offset="1" stop-color="#6d8bff"/></linearGradient><linearGradient id="fsIntroC6" x2="100%" y2="50%"><stop stop-color="#5fc6ff"/><stop offset="1" stop-color="#94fbff"/></linearGradient></defs><path d="M5 16 30 0H88L61 16Z" fill="url(#fsIntroC0)"/><path d="M5 16H23L22 28 4 41Z" fill="url(#fsIntroC1)"/><path d="M4 41 22 28H54L35 41Z" fill="url(#fsIntroC2)"/><path d="M4 41H22L21 58 2 73Z" fill="url(#fsIntroC3)"/><path d="M49 35 72 19H109L87 35Z" fill="url(#fsIntroC4)"/><path d="M42 40 49 35H59L95 49 76 61 42 48Z" fill="url(#fsIntroC5)"/><path d="M76 61 95 49 94 65 70 78H20L42 61Z" fill="url(#fsIntroC6)"/></svg></div></div><div class="fsTitle">FURY <span>SPORTS AI</span></div><div class="fsLine"></div></div></div>
 <script id="fsLaunchScript">
 (()=>{
  const splash=document.getElementById('fsLaunch'),key='fury.dashboard.intro.v1';
@@ -418,7 +461,267 @@ function mode(){try{return localStorage.getItem(key)==='light'?'light':'dark'}ca
 function apply(v){document.documentElement.setAttribute('data-fury-theme',v);document.documentElement.style.colorScheme=v;document.querySelectorAll('#fury-theme-toggle').forEach(b=>{b.textContent=v==='light'?'☾ Dark mode':'☀ Light mode';b.setAttribute('aria-label','Switch to '+(v==='light'?'dark':'light')+' mode');b.setAttribute('aria-pressed',String(v==='light'))});const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=v==='light'?'#f3f7fc':'#080f1c'}
 function mount(){document.querySelectorAll('#fury-theme-toggle').forEach(b=>b.addEventListener('click',()=>{const v=document.documentElement.getAttribute('data-fury-theme')==='light'?'dark':'light';try{localStorage.setItem(key,v)}catch(e){}apply(v)}));apply(mode());}
 apply(mode());if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();window.addEventListener('storage',e=>{if(e.key===key)apply(mode())});
-})();</script><script defer="" src="./pwa-register.js"></script><script>(()=>{const leagues={premier_league:'eng.1',laliga:'esp.1',bundesliga:'ger.1',serie_a:'ita.1',ligue_1:'fra.1',liga_mx:'mex.1',champions_league:'uefa.champions'};const host=document.getElementById('todayRows'),status=document.getElementById('todayStatus');const tomorrowHost=document.getElementById('tomorrowRows'),tomorrowStatus=document.getElementById('tomorrowStatus');const venueToggle=document.getElementById("dashVenueToggle");furySettings.sync();const venueHint=document.getElementById("dashVenueHint");const updateVenueHint=()=>venueHint.textContent=(venueToggle.checked?"60% venue + 40% overall":"Overall")+" · "+(furySettings.current.sample?"Last "+furySettings.current.sample:"All matches");updateVenueHint();const filters={today:'all',tomorrow:'all'};const labels={premier_league:'Premier League',laliga:'La Liga',bundesliga:'Bundesliga',serie_a:'Serie A',ligue_1:'Ligue 1',liga_mx:'Liga MX',champions_league:'Champions League'};let games=[],pred={},locked=true,busy=false,seq=0,day='';const feedCache=new Map(),feedState={today:'loading',tomorrow:'loading'},feedIssues={today:[],tomorrow:[]};try{for(const [k,v] of JSON.parse(localStorage.getItem('furyDashboardFeedV2')||'[]'))if(Array.isArray(v))feedCache.set(k,v)}catch{}const local=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const frame=document.createElement('iframe');frame.hidden=true;frame.title='FURY prediction engine';frame.src='./analytics.html?dashboardBridge=1&v=modelgoals315';document.body.append(frame);function ask(){if(games.length)frame.contentWindow.postMessage({type:'FURY_TODAY_REQUEST',seq,sample:furySettings.current.sample,venueOnly:venueToggle.checked,events:games.map(g=>({...g.event,v3Started:!!g.final||!!g.live}))},location.origin)}frame.addEventListener('load',ask);window.addEventListener('furysettings',()=>{updateVenueHint();pred={};seq++;render();if(games.length){status.textContent='Updating projections…';tomorrowStatus.textContent='Updating projections…';ask()}});function el(tag,cls,txt){const n=document.createElement(tag);n.className=cls;if(txt!=null)n.textContent=txt;return n}const cornerCache=new Map();function cornerValue(t){const v=(t?.statistics||[]).find(z=>/^(cornerkicks|corners|wonCorners)$/i.test(z.name||z.abbreviation||'')||/^(corner kicks|corners)$/i.test(z.label||z.displayName||''));const n=v?.displayValue??v?.value;return n!=null&&String(n).trim()!==''&&Number.isFinite(Number(n))?Number(n):null}function cornerTotal(h,a){const x=cornerValue(h),y=cornerValue(a);return x!==null&&y!==null?x+y:null}function sotTotal(h,a){const read=t=>{const v=(t?.statistics||[]).find(z=>[z.name,z.abbreviation,z.label,z.displayName].some(k=>/^(shotsontarget|shotsongoal|sot|shots on target|shots on goal)$/i.test(k||'')));const n=v?.displayValue??v?.value;return n!=null&&String(n).trim()!==''&&Number.isFinite(Number(n))?Number(n):null};const x=read(h),y=read(a);return x!==null&&y!==null?x+y:null}const sotCache=new Map();const finalStatsAttempted=new Set();async function loadCorners(g){if(!g.live&&!g.final)return;if(g.final&&finalStatsAttempted.has(g.event.id))return;if(g.final)finalStatsAttempted.add(g.event.id);const key=g.event.id;if(g.final){if(cornerCache.has(key))g.corners=cornerCache.get(key);if(sotCache.has(key))g.sot=sotCache.get(key)}if(g.corners==null||g.sot==null){try{const res=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+g.slug+'/summary?event='+encodeURIComponent(g.espnId),{cache:'no-store'});if(res.ok){const j=await res.json();const teams=j.boxscore?.teams||[];const h=teams.find(t=>String(t.team?.id)===String(g.h.team.id)),a=teams.find(t=>String(t.team?.id)===String(g.a.team.id));g.corners=cornerTotal(h,a)??g.corners;g.sot=sotTotal(h,a)??g.sot}}catch{}}if(g.final){if(g.corners!=null)cornerCache.set(key,g.corners);if(g.sot!=null)sotCache.set(key,g.sot)}}function v3Label(p){
+})();</script><script defer="" src="./pwa-register.js"></script><script>(()=>{const leagues={premier_league:'eng.1',laliga:'esp.1',bundesliga:'ger.1',serie_a:'ita.1',ligue_1:'fra.1',liga_mx:'mex.1',champions_league:'uefa.champions'};const host=document.getElementById('todayRows'),status=document.getElementById('todayStatus');const tomorrowHost=document.getElementById('tomorrowRows'),tomorrowStatus=document.getElementById('tomorrowStatus');const venueToggle=document.getElementById("dashVenueToggle");furySettings.sync();const venueHint=document.getElementById("dashVenueHint");const updateVenueHint=()=>venueHint.textContent=(venueToggle.checked?"60% venue + 40% overall":"Overall")+" · "+(furySettings.current.sample?"Last "+furySettings.current.sample:"All matches");updateVenueHint();const filters={today:'all',tomorrow:'all'};const labels={premier_league:'Premier League',laliga:'La Liga',bundesliga:'Bundesliga',serie_a:'Serie A',ligue_1:'Ligue 1',liga_mx:'Liga MX',champions_league:'Champions League'};let games=[],pred={},locked=true,busy=false,seq=0,day='';const feedCache=new Map(),feedState={today:'loading',tomorrow:'loading'},feedIssues={today:[],tomorrow:[]};try{for(const [k,v] of JSON.parse(localStorage.getItem('furyDashboardFeedV2')||'[]'))if(Array.isArray(v))feedCache.set(k,v)}catch{}const local=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const frame=document.createElement('iframe');frame.hidden=true;frame.title='FURY prediction engine';frame.src='./analytics.html?dashboardBridge=1&v=modelgoals315';document.body.append(frame);function ask(){if(games.length)frame.contentWindow.postMessage({type:'FURY_TODAY_REQUEST',seq,sample:furySettings.current.sample,venueOnly:venueToggle.checked,events:games.map(g=>({...g.event,v3Started:!!g.final||!!g.live}))},location.origin)}frame.addEventListener('load',ask);window.addEventListener('furysettings',()=>{updateVenueHint();pred={};seq++;render();if(games.length){status.textContent='Updating projections…';tomorrowStatus.textContent='Updating projections…';ask()}});function el(tag,cls,txt){const n=document.createElement(tag);n.className=cls;if(txt!=null)n.textContent=txt;return n}function cornerValue(t){const v=(t?.statistics||[]).find(z=>/^(cornerkicks|corners|wonCorners)$/i.test(z.name||z.abbreviation||'')||/^(corner kicks|corners)$/i.test(z.label||z.displayName||''));const n=v?.displayValue??v?.value;return n!=null&&String(n).trim()!==''&&Number.isFinite(Number(n))?Number(n):null}function cornerTotal(h,a){const x=cornerValue(h),y=cornerValue(a);return x!==null&&y!==null?x+y:null}function sotTotal(h,a){const read=t=>{const v=(t?.statistics||[]).find(z=>[z.name,z.abbreviation,z.label,z.displayName].some(k=>/^(shotsontarget|shotsongoal|sot|shots on target|shots on goal)$/i.test(k||'')));const n=v?.displayValue??v?.value;return n!=null&&String(n).trim()!==''&&Number.isFinite(Number(n))?Number(n):null};const x=read(h),y=read(a);return x!==null&&y!==null?x+y:null}/* FURY Dashboard Match Center — uses the existing ESPN event IDs.
+   Actual ESPN stats are independent of FURY's prediction engine. */
+const summaryCache=new Map(),summaryPending=new Map(),summaryAttempts=new Map(),openMatchCenters=new Set();
+const SUMMARY_TTL=30000,ERROR_TTL=30000;
+const statKey=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const metrics=[
+ {label:'Expected goals (xG)',keys:['expectedGoals','xGoals','xG'],format:'decimal',advanced:true},
+ {label:'Possession',keys:['possessionPct','possession','ballPossession'],format:'pct'},
+ {label:'Total shots',keys:['totalShots','shots']},
+ {label:'Shots on target',keys:['shotsOnTarget','shotsOnGoal','onGoal','SOT']},
+ {label:'Corners',keys:['wonCorners','cornerKicks','corners']},
+ {label:'Big chances created',keys:['bigChanceCreated','bigChancesCreated','bigChances'],advanced:true},
+ {label:'Accurate passes',keys:['accuratePasses','passesCompleted','completedPasses']},
+ {label:'Duels won',keys:['duelsWon','totalDuelsWon'],advanced:true},
+ {label:'Goalkeeper saves',keys:['saves','goalkeeperSaves']},
+ {label:'Fouls',keys:['foulsCommitted','fouls']},
+ {label:'Yellow cards',keys:['yellowCards']},
+ {label:'Red cards',keys:['redCards']}
+];
+function actualMetric(team,metric){
+ const list=Array.isArray(team?.statistics)?team.statistics:[];
+ const aliases=metric.keys.map(statKey);
+ const item=list.find(s=>[s?.name,s?.label,s?.displayName,s?.abbreviation].some(k=>aliases.includes(statKey(k))));
+ if(!item)return null;
+ for(const raw of [item.displayValue,item.value]){
+  if(raw===null||raw===undefined||typeof raw==='boolean')continue;
+  const str=String(raw).trim();
+  if(!/^\d+(?:\.\d+)?%?$/.test(str))continue;
+  const n=Number(str.replace('%',''));
+  if(Number.isFinite(n)&&n>=0&&(metric.format==='pct'?n<=100:!metric.format?Number.isInteger(n):true))return n;
+ }
+ return null;
+}
+function formatActual(value,metric){
+ if(value===null)return '—';
+ if(metric.format==='decimal')return value.toFixed(2);
+ if(metric.format==='pct')return Number(value.toFixed(1))+'%';
+ return String(value);
+}
+/* ESPN core competitor statistics provide actual team xG and other advanced metrics.
+   Fetch only for expanded matches; all requests are keyed by event AND team ID. */
+const advancedCache=new Map(),advancedPending=new Map(),advancedAttempts=new Map();
+function advancedKey(g,t){return g.event.id+':'+String(t.team.id)}
+function parseAdvancedStats(data,g,t){
+ const teamRef=String(data?.team?.$ref||'').split('?')[0].replace(/\/$/,'');
+ const compRef=String(data?.competition?.$ref||'').split('?')[0].replace(/\/$/,'');
+ if(!teamRef.endsWith('/teams/'+String(t.team.id))||!compRef.endsWith('/events/'+String(g.espnId)+'/competitions/'+String(g.espnId)))throw Error('Mismatched ESPN competitor statistics');
+ const categories=data?.splits?.categories;
+ if(!Array.isArray(categories))throw Error('Missing ESPN statistics categories');
+ const statistics=categories.flatMap(c=>Array.isArray(c?.stats)?c.stats:[]);
+ if(!statistics.length)throw Error('Empty ESPN statistics');
+ return {statistics};
+}
+async function fetchAdvancedSide(g,t){
+ if(t?.team?.id==null)return null;
+ const key=advancedKey(g,t),now=Date.now(),cached=advancedCache.get(key),attempt=advancedAttempts.get(key);
+ if(cached&&(g.final?cached.final:now-cached.at<SUMMARY_TTL))return cached;
+ if(advancedPending.has(key))return advancedPending.get(key);
+ if(attempt?.error&&now-attempt.at<ERROR_TTL&&(!g.final||attempt.final))return cached||null;
+ const wasFinal=!!g.final;
+ const task=(async()=>{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8500);
+  try{
+   const league=encodeURIComponent(g.slug),event=encodeURIComponent(g.espnId),team=encodeURIComponent(t.team.id);
+   const url='https://sports.core.api.espn.com/v2/sports/soccer/leagues/'+league+'/events/'+event+'/competitions/'+event+'/competitors/'+team+'/statistics';
+   const res=await fetch(url,{cache:'no-store',signal:controller.signal});
+   if(!res.ok)throw Error('HTTP '+res.status);
+   const data=parseAdvancedStats(await res.json(),g,t);
+   // Do not overwrite known advanced values with an empty/partial response.
+   if(cached&&metrics.filter(m=>m.advanced).some(m=>actualMetric(cached.data,m)!==null&&actualMetric(data,m)===null))throw Error('Incomplete advanced stats');
+   const snapshot={data,at:Date.now(),final:wasFinal};
+   advancedCache.set(key,snapshot);advancedAttempts.set(key,{at:snapshot.at,error:false,final:wasFinal});
+   return snapshot;
+  }catch{
+   advancedAttempts.set(key,{at:Date.now(),error:true,final:wasFinal});
+   return advancedCache.get(key)||null;
+  }finally{clearTimeout(timer)}
+ })();
+ advancedPending.set(key,task);
+ try{return await task}finally{advancedPending.delete(key)}
+}
+function fetchAdvancedMatchStats(g){return Promise.all([g.h,g.a].map(t=>fetchAdvancedSide(g,t)))}
+function advancedStatus(g){
+ const keys=[g.h,g.a].map(t=>advancedKey(g,t));
+ const cached=keys.map(k=>advancedCache.get(k));
+ const errors=keys.filter(k=>advancedAttempts.get(k)?.error).length;
+ if(errors)return 'Advanced stats: '+(cached.some(Boolean)?'last available / partial feed':'unavailable');
+ if(keys.some(k=>advancedPending.has(k)))return 'Advanced stats: updating…';
+ const available=cached.map(s=>!!s&&metrics.filter(m=>m.advanced).some(m=>actualMetric(s.data,m)!==null));
+ if(available.every(Boolean)){
+  const at=Math.min(...cached.map(s=>s.at));
+  return 'Advanced stats · '+new Date(at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})+(g.live&&Date.now()-at>90000?' · may be stale':'');
+ }
+ if(available.some(Boolean))return 'Advanced stats: partial coverage';
+ return 'Advanced stats: not reported';
+}
+
+function summaryTeams(data,g){
+ const teams=Array.isArray(data?.boxscore?.teams)?data.boxscore.teams:[];
+ // Do not guess team order: match both sides by ESPN team ID.
+ return [g.h,g.a].map(t=>teams.find(x=>t.team?.id!=null&&String(x?.team?.id)===String(t.team.id)));
+}
+function goalEvents(data,g){
+ const events=Array.isArray(data?.keyEvents)?data.keyEvents:[];
+ const seen=new Set();
+ return events.filter(e=>{
+  if(!e||e.scoringPlay!==true||e.shootout===true||e.period?.number===5||!/goal|penalty.?scored/i.test([e.type?.text,e.type?.type].join(' ')))return false;
+  if(![g.h,g.a].some(t=>String(t.team.id)===String(e.team?.id)))return false;
+  const id=e.id??[e.clock?.displayValue,e.team?.id,e.shortText].join('|');
+  if(seen.has(id))return false;seen.add(id);return true;
+ }).sort((a,b)=>(Number(a.clock?.value)||0)-(Number(b.clock?.value)||0));
+}
+async function fetchMatchSummary(g){
+ const key=g.event.id,now=Date.now(),cached=summaryCache.get(key),lastAttempt=summaryAttempts.get(key);
+ if(cached&&((g.final&&cached.final)||(!g.final&&now-cached.at<SUMMARY_TTL)))return cached;
+ if(summaryPending.has(key))return summaryPending.get(key);
+ if(lastAttempt?.error&&now-lastAttempt.at<ERROR_TTL&&(!g.final||lastAttempt.final))return cached||null;
+ const wasFinal=!!g.final;
+ const task=(async()=>{
+  for(const base of ['https://site.api.espn.com','https://site.web.api.espn.com']){
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8500);
+   try{
+    const url=base+'/apis/site/v2/sports/soccer/'+encodeURIComponent(g.slug)+'/summary?event='+encodeURIComponent(g.espnId);
+    const res=await fetch(url,{cache:'no-store',signal:controller.signal});
+    if(!res.ok)throw Error('HTTP '+res.status);
+    const data=await res.json();
+    if(!data||(!data.boxscore&&!data.header&&!data.keyEvents))throw Error('Invalid summary');
+    const summaryId=data.header?.competitions?.[0]?.id??data.header?.id;
+    if(summaryId!=null&&String(summaryId)!==String(g.espnId))throw Error('Mismatched event');
+    const teams=summaryTeams(data,g);
+    const snapshot={teams,goals:goalEvents(data,g),at:Date.now(),final:wasFinal};
+    // Keep a successful previous sample if the live feed temporarily drops all stats.
+    const hasStats=teams.some(t=>Array.isArray(t?.statistics)&&t.statistics.length>0);
+    if(!hasStats&&cached?.teams?.some(t=>t?.statistics?.length))throw Error('Statistics temporarily missing');
+    summaryCache.set(key,snapshot);summaryAttempts.set(key,{at:snapshot.at,error:false,final:wasFinal});
+    return snapshot;
+   }catch{}finally{clearTimeout(timeout)}
+  }
+  summaryAttempts.set(key,{at:Date.now(),error:true,final:wasFinal});
+  return summaryCache.get(key)||null;
+ })();
+ summaryPending.set(key,task);
+ try{return await task}finally{summaryPending.delete(key)}
+}
+function applySummaryTotals(g,snapshot){
+ if(!snapshot)return;
+ const [h,a]=snapshot.teams;
+ const corners=cornerTotal(h,a),sot=sotTotal(h,a);
+ if(corners!==null)g.corners=corners;
+ if(sot!==null)g.sot=sot;
+}
+async function loadCorners(g){
+ if(!g.live&&!g.final)return;
+ const snapshot=summaryCache.get(g.event.id);
+ if(snapshot&&((g.final&&snapshot.final)||(!g.final&&Date.now()-snapshot.at<SUMMARY_TTL)))applySummaryTotals(g,snapshot);
+ if(g.corners!=null&&g.sot!=null)return;
+ applySummaryTotals(g,await fetchMatchSummary(g));
+}
+function statPanelId(g){return 'fury-match-stats-'+g.event.id.replace(/[^a-z0-9_-]/gi,'-')}
+function renderMatchStats(g,panel){
+ const key=g.event.id,snapshot=summaryCache.get(key),attempt=summaryAttempts.get(key),pending=summaryPending.has(key);
+ panel.replaceChildren();
+ const top=el('div','fury-match-center-top');
+ const teamBox=(team,side)=>{
+  const box=el('div','fury-match-center-team '+side);
+  const logo=team.team.logo;
+  if(logo){const img=el('img','');img.src=logo;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();box.append(img)}
+  box.append(el('strong','',team.team.shortDisplayName||team.team.displayName),el('small','',side==='home'?'HOME':'AWAY'));
+  return box;
+ };
+ const result=el('div','fury-match-center-result');
+ result.append(el('span','fury-match-center-status'+(g.live?' is-live':''),g.live?'LIVE · '+g.caption:'FULL TIME'),el('strong','',g.score));
+ top.append(teamBox(g.h,'home'),result,teamBox(g.a,'away'));
+ panel.append(top);
+ if(snapshot?.goals.length){
+  const goals=el('div','fury-match-center-goals');
+  for(const ev of snapshot.goals){
+   const item=el('div','fury-match-center-goal');
+   const clock=ev.clock?.displayValue||'';
+   const player=ev.shortText||ev.participants?.[0]?.athlete?.displayName||'Goal';
+   item.append(el('span','',clock),el('span','','⚽ '+player),el('small','',ev.team?.displayName||''));
+   goals.append(item);
+  }
+  panel.append(goals);
+ }
+ const stats=el('div','fury-match-center-metrics');
+ const values=metrics.map(metric=>{
+  const sides=[g.h,g.a].map((t,i)=>{
+   const fromAdvanced=metric.advanced?actualMetric(advancedCache.get(advancedKey(g,t))?.data,metric):null;
+   if(fromAdvanced!==null)return fromAdvanced;
+   const fromSummary=actualMetric(snapshot?.teams?.[i],metric);
+   return fromSummary!==null?fromSummary:actualMetric(t,metric);
+  });
+  return {metric,sides};
+ });
+ for(const {metric,sides:[h,a]} of values){
+  const row=el('div','fury-match-center-metric');
+  const numbers=el('div','fury-match-center-numbers');
+  numbers.append(el('strong','home',formatActual(h,metric)),el('span','',metric.label),el('strong','away',formatActual(a,metric)));
+  const bar=el('div','fury-match-center-bar');
+  bar.setAttribute('aria-hidden','true');
+  if(h!==null&&a!==null&&h+a>0){
+   const left=el('span','home'),right=el('span','away');
+   left.style.width=(h/(h+a)*100)+'%';right.style.width=(a/(h+a)*100)+'%';
+   bar.append(left,right);
+  }
+  row.append(numbers,bar);stats.append(row);
+ }
+ panel.append(stats);
+ const available=values.some(({sides})=>sides.some(v=>v!==null));
+ let note='ESPN · ';
+ if(attempt?.error){note+=snapshot?'Last successful data · update unavailable':'Detailed stats unavailable · scoreboard data only'}
+ else if(snapshot){note+=(available?'Updated ':'No statistics supplied · checked ')+new Date(snapshot.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'});}
+ else note+=pending?'Loading match statistics…':available?'Scoreboard data':'Waiting for match statistics…';
+ if(g.live&&snapshot&&Date.now()-snapshot.at>90000&&!attempt?.error)note+=' · may be stale';
+ const foot=el('div','fury-match-center-foot');
+ foot.append(el('span','',note),el('span','',advancedStatus(g)),el('span','','— = not reported'));
+ panel.append(foot);
+}
+async function updateMatchPanel(g,panel){
+ const summaryRequest=fetchMatchSummary(g);
+ const advancedRequest=fetchAdvancedMatchStats(g);
+ renderMatchStats(g,panel);
+ // Render independently: slower advanced requests cannot delay basic team stats.
+ await Promise.allSettled([
+  summaryRequest.then(snapshot=>{if(!panel.isConnected||panel.hidden)return;applySummaryTotals(g,snapshot);renderMatchStats(g,panel)}),
+  advancedRequest.then(()=>{if(panel.isConnected&&!panel.hidden)renderMatchStats(g,panel)})
+ ]);
+}
+function mountMatchCenter(g,row,target){
+ if(!g.live&&!g.final){target.append(row);return;}
+ const key=g.event.id,wrap=el('div','fury-live-fixture'),control=el('button','fury-match-center-toggle');
+ control.type='button';
+ const id=statPanelId(g),panel=el('section','fury-match-center');
+ panel.id=id;panel.setAttribute('aria-label','ESPN match statistics for '+g.event.home_team+' vs '+g.event.away_team);
+ control.setAttribute('aria-controls',id);
+ const icon=el('span','fury-match-center-dot'+(g.live?' is-live':''));
+ icon.setAttribute('aria-hidden','true');
+ const label=el('span','',g.live?'Live stats':'Match stats');
+ const arrow=el('span','fury-match-center-chevron','⌄');arrow.setAttribute('aria-hidden','true');
+ control.append(icon,label,el('small','','ESPN'),arrow);
+ wrap.append(row,control,panel);target.append(wrap);
+ const sync=()=>{
+  const open=openMatchCenters.has(key);panel.hidden=!open;
+  control.setAttribute('aria-expanded',String(open));
+  if(open)void updateMatchPanel(g,panel);
+ };
+ control.addEventListener('click',()=>{if(openMatchCenters.has(key))openMatchCenters.delete(key);else openMatchCenters.add(key);sync()});
+ sync();
+}
+function refreshOpenMatchCenters(){
+ if(document.hidden)return;
+ for(const g of games){
+  if(!g.live||!openMatchCenters.has(g.event.id))continue;
+  const panel=document.getElementById(statPanelId(g));
+  if(panel&&!panel.hidden)void updateMatchPanel(g,panel);
+ }
+}
+setInterval(refreshOpenMatchCenters,SUMMARY_TTL);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshOpenMatchCenters()});
+function v3Label(p){
  const v=[p.home,p.draw,p.away],m=Math.max(...v);
  return ['Home','Draw','Away'][v.indexOf(m)]+' '+Math.round(m*100)+'% · '+(m>=.75?'Elite':m>=.65?'Strong':m>=.55?'Moderate':m>=.45?'Risky':'Avoid');
 }
@@ -431,7 +734,7 @@ function predictedOutcome(model,expected){let h=model?.probs?.home,a=model?.prob
  return {points,outcome,exact,margin};
 }
 function dailyMatchAccuracy(model,score){return matchGrade(model,score)?.points??null}
-function accuracyClass(v){return v===null||!Number.isFinite(v)?'na':v>=80?'high':v>=50?'mid':'low';}function updateDailyAccuracy(daily){const box=document.getElementById('dailyAccuracy');const value=box.querySelector('strong'),detail=box.querySelector('small');const finals=daily.filter(g=>g.final);const scores=locked?[]:finals.map(g=>dailyMatchAccuracy(pred[g.event.id],g.score)).filter(v=>v!==null);const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;value.textContent=avg===null?'—':avg+'%';value.className=accuracyClass(avg);detail.textContent=locked?'Sign in to view':scores.length+' / '+finals.length+' completed matches scored'+(feedState.today!=='ok'?' · Partial feed':'');}function render(){for(const key of ['today','tomorrow']){const target=key==='today'?host:tomorrowHost;const date=new Date();if(key==='tomorrow')date.setDate(date.getDate()+1);const daily=games.filter(g=>local(new Date(g.event.commence_time))===local(date)&&(locked||hasPrediction(g)));const bar=document.getElementById(key+'Filters');const available=[...new Set(daily.map(g=>g.event.league))];if(filters[key]!=='all'&&!available.includes(filters[key]))filters[key]='all';bar.replaceChildren();for(const league of ['all',...available]){const b=el('button','',league==='all'?'All ('+daily.length+')':labels[league]+' ('+daily.filter(g=>g.event.league===league).length+')');b.type='button';b.setAttribute('aria-pressed',String(filters[key]===league));const logo=daily.find(g=>g.event.league===league)?.leagueLogo;if(logo){const im=el('img','');im.src=logo;im.alt='';im.onerror=()=>im.remove();b.prepend(im)}b.onclick=()=>{filters[key]=league;render()};bar.append(b)}target.replaceChildren();const visible=daily.filter(g=>filters[key]==='all'||g.event.league===filters[key]);if(key==='today')updateDailyAccuracy(visible);for(const g of visible){const r=el('a','todayRow');r.href='./analytics.html?tab=match&fixture='+encodeURIComponent(JSON.stringify(g.event));const model=locked?null:pred[g.event.id];const teams=el('div','todayFixture');const leagueNames={premier_league:'EPL',laliga:'La Liga',bundesliga:'Bundesliga',serie_a:'Serie A',ligue_1:'Ligue 1',liga_mx:'Liga MX',champions_league:'Champions League'};const leagueLabel=leagueNames[g.event.league]||g.event.league;const league=el('span','todayLeague');league.title=g.event.league==='premier_league'?'Premier League':leagueLabel;league.setAttribute('aria-label',league.title);const fallback=()=>{league.textContent=leagueLabel;league.classList.add('leagueFallback')};if(g.leagueLogo){const badge=el('img','todayLeagueLogo');badge.alt=league.title;badge.src=g.leagueLogo;badge.addEventListener('error',fallback,{once:true});league.append(badge)}else fallback();teams.append(league);const names=el('div','todayNames');teams.append(names);for(const t of [g.h,g.a]){const line=el('div','todayTeam');if(t.team.logo){const im=el('img','');im.src=t.team.logo;im.alt='';line.append(im)}const name=el('span','todayName',t.team.shortDisplayName||t.team.displayName);name.title=t.team.displayName||name.textContent;line.append(name);const side=t===g.h?'home':'away';let prob=model?.probs?.[side];if(!Number.isFinite(prob)&&Array.isArray(model?.xg)&&model.xg.length===2&&model.xg.every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100)){const [h,a]=model.xg;let ph=Math.exp(-h),pa0=Math.exp(-a),hw=0,aw=0,total=0;for(let i=0;i<=Math.max(20,Math.ceil(h+10*Math.sqrt(h)));i++){let pa=pa0;for(let j=0;j<=Math.max(20,Math.ceil(a+10*Math.sqrt(a)));j++){const w=ph*pa;total+=w;if(i>j)hw+=w;if(j>i)aw+=w;pa*=a/(j+1)}ph*=h/(i+1)}if(total>0)prob=(side==='home'?hw:aw)/total;}{const valid=!locked&&typeof prob==='number'&&Number.isFinite(prob)&&prob>=0&&prob<=1;const win=el('span','todayWin '+(valid?'neutral':'unavailable'),valid?Math.round(prob*100)+'%':'—');win.title=locked?'Sign in to unlock FURY win probability':valid?'Poisson win probability':'Win probability unavailable: model data missing';if(locked){win.classList.add('locked');win.setAttribute('aria-label','Win probability locked — sign in');win.innerHTML='<span class="todayLockIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10" width="13" height="10" rx="2.5"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3M12 14v2.5"/></svg></span>';}line.append(win)}const quote=g.bookOdds?.[t===g.h?'home':'away'];const odds=el('span','todayBookOdds',quote?quote.value.toFixed(2):'—');odds.title=quote?'Bookmaker decimal moneyline'+(quote.provider?' · '+quote.provider:''):'Bookmaker odds unavailable';if(!quote)odds.classList.add('unavailable');else{const other=g.bookOdds?.[t===g.h?'away':'home'];if(other&&quote.value!==other.value)odds.classList.add(quote.value<other.value?'favorite':'underdog');}const winBadge=line.querySelector('.todayWin');if(winBadge)winBadge.before(odds);else line.append(odds);names.append(line)}const badges=Array.from(names.querySelectorAll('.todayWin.neutral'));if(badges.length===2){const values=badges.map(b=>parseInt(b.textContent,10));if(values[0]!==values[1]){badges[0].classList.add(values[0]>values[1]?'high':'low');badges[1].classList.add(values[1]>values[0]?'high':'low')}}const p=el('div','todayNum todayPrediction',locked?'':(typeof model==='string'?model:model?.score)||'—');if(locked){p.classList.add('todayLockCell');p.setAttribute('aria-label','Prediction locked — sign in');p.title='Sign in to unlock prediction';p.innerHTML='<span class="todayLockIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10" width="13" height="10" rx="2.5"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3M12 14v2.5"/></svg></span>';}if(!locked&&g.final&&model){const expected=String(typeof model==='string'?model:model.score||'').match(/^\s*(\d+)\s*[–—:-]\s*(\d+)\s*$/),actual=String(g.score).match(/^\s*(\d+)\s*[–—:-]\s*(\d+)\s*$/);if(expected&&actual){const exact=Number(expected[1])===Number(actual[1])&&Number(expected[2])===Number(actual[2]);const win=dailyMatchAccuracy(model,g.score)>=70;const mark=el('span','todayOutcome '+(win?'win':'loss'));mark.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/>'+ (win?'<path d="m8 12 2.7 2.7L16 9.5"/>':'<path d="m9 9 6 6m0-6-6 6"/>')+'</svg>';mark.title=exact?'Exact score correct':win?'Scoreline outcome or 1X2 correct':'Both outcomes missed';mark.setAttribute('aria-label',mark.title);p.prepend(mark);if(Number(expected[1])===Number(actual[1])&&Number(expected[2])===Number(actual[2])){const exact=el('small','todayExact','EXACT');exact.title='Exact score correct';p.prepend(exact)}}}const score=el('div','todayNum '+(g.live?'todayLive':''),g.score);score.append(el('small','',g.caption));r.append(teams,p,score);const accuracy=el('div','todayAccuracy na','—');if(!locked&&(g.live||g.final)){const parseScore=v=>String(v??'').match(/^\s*(\d+)\s*[–—:-]\s*(\d+)\s*$/)?.slice(1).map(Number);const expected=parseScore(typeof model==='string'?model:model?.score),actual=parseScore(g.score);if(expected&&actual){const grade=matchGrade(model,g.score),value=grade.points;accuracy.textContent=value+'%';accuracy.className='todayAccuracy '+accuracyClass(value);accuracy.title=(g.final?'Final':'Live')+' Prediction Score '+value+'% · 1X2 '+(grade.outcome?'correct':'miss')+' · Exact '+(grade.exact?'yes':'no')+' · '+v3Label(model.probs)+' · '+model.origin+' · Actual '+actual.join('–');}}if(locked)accuracy.title='Sign in to unlock prediction accuracy';else if(!accuracy.title)accuracy.title='Accuracy available when live score and prediction are available';const pair=v=>[0,1].map(i=>Number.isFinite(v?.[i])?v[i].toFixed(1):'—').join(' / ');const pct=v=>Number.isFinite(v)?Math.round(v*100)+'%':'—';const projected=Array.isArray(model?.corners)&&model.corners.length>=2&&model.corners.slice(0,2).every(Number.isFinite)?Math.floor(model.corners[0]+model.corners[1]):'—';for(const [i,value] of ['—',projected].entries()){const cell=el('div','todayNum todayCompact todayCountCompact',locked?'':String(value));if(locked){cell.classList.add('todayLockCell');cell.innerHTML=p.innerHTML;cell.setAttribute('aria-label','Sign in to unlock statistic')}if(i===0&&!locked)showGoalPick(cell,model?.goalPick,g);if(i===1&&!locked){const actual=el('span','todayActualCorners',g.corners==null?'—':String(g.corners));if(g.corners!=null&&Number.isFinite(Number(projected))&&(g.live||g.final)){if(g.corners>=Number(projected)){actual.classList.add('met');actual.title='Corner target met'}else if(g.final){actual.classList.add('missed');actual.title='Corner target missed'}}cell.append(document.createTextNode('/'),actual);cell.title='Projected total / actual total corners'}r.append(cell)}r.append(accuracy);target.append(r);
+function accuracyClass(v){return v===null||!Number.isFinite(v)?'na':v>=80?'high':v>=50?'mid':'low';}function updateDailyAccuracy(daily){const box=document.getElementById('dailyAccuracy');const value=box.querySelector('strong'),detail=box.querySelector('small');const finals=daily.filter(g=>g.final);const scores=locked?[]:finals.map(g=>dailyMatchAccuracy(pred[g.event.id],g.score)).filter(v=>v!==null);const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;value.textContent=avg===null?'—':avg+'%';value.className=accuracyClass(avg);detail.textContent=locked?'Sign in to view':scores.length+' / '+finals.length+' completed matches scored'+(feedState.today!=='ok'?' · Partial feed':'');}function render(){for(const key of ['today','tomorrow']){const target=key==='today'?host:tomorrowHost;const date=new Date();if(key==='tomorrow')date.setDate(date.getDate()+1);const daily=games.filter(g=>local(new Date(g.event.commence_time))===local(date)&&(locked||g.live||hasPrediction(g)));const bar=document.getElementById(key+'Filters');const available=[...new Set(daily.map(g=>g.event.league))];if(filters[key]!=='all'&&!available.includes(filters[key]))filters[key]='all';bar.replaceChildren();for(const league of ['all',...available]){const b=el('button','',league==='all'?'All ('+daily.length+')':labels[league]+' ('+daily.filter(g=>g.event.league===league).length+')');b.type='button';b.setAttribute('aria-pressed',String(filters[key]===league));const logo=daily.find(g=>g.event.league===league)?.leagueLogo;if(logo){const im=el('img','');im.src=logo;im.alt='';im.onerror=()=>im.remove();b.prepend(im)}b.onclick=()=>{filters[key]=league;render()};bar.append(b)}target.replaceChildren();const visible=daily.filter(g=>filters[key]==='all'||g.event.league===filters[key]);if(key==='today')updateDailyAccuracy(visible);for(const g of visible){const r=el('a','todayRow');r.href='./analytics.html?tab=match&fixture='+encodeURIComponent(JSON.stringify(g.event));const model=locked?null:pred[g.event.id];const teams=el('div','todayFixture');const leagueNames={premier_league:'EPL',laliga:'La Liga',bundesliga:'Bundesliga',serie_a:'Serie A',ligue_1:'Ligue 1',liga_mx:'Liga MX',champions_league:'Champions League'};const leagueLabel=leagueNames[g.event.league]||g.event.league;const league=el('span','todayLeague');league.title=g.event.league==='premier_league'?'Premier League':leagueLabel;league.setAttribute('aria-label',league.title);const fallback=()=>{league.textContent=leagueLabel;league.classList.add('leagueFallback')};if(g.leagueLogo){const badge=el('img','todayLeagueLogo');badge.alt=league.title;badge.src=g.leagueLogo;badge.addEventListener('error',fallback,{once:true});league.append(badge)}else fallback();teams.append(league);const names=el('div','todayNames');teams.append(names);for(const t of [g.h,g.a]){const line=el('div','todayTeam');if(t.team.logo){const im=el('img','');im.src=t.team.logo;im.alt='';line.append(im)}const name=el('span','todayName',t.team.shortDisplayName||t.team.displayName);name.title=t.team.displayName||name.textContent;line.append(name);const side=t===g.h?'home':'away';let prob=model?.probs?.[side];if(!Number.isFinite(prob)&&Array.isArray(model?.xg)&&model.xg.length===2&&model.xg.every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100)){const [h,a]=model.xg;let ph=Math.exp(-h),pa0=Math.exp(-a),hw=0,aw=0,total=0;for(let i=0;i<=Math.max(20,Math.ceil(h+10*Math.sqrt(h)));i++){let pa=pa0;for(let j=0;j<=Math.max(20,Math.ceil(a+10*Math.sqrt(a)));j++){const w=ph*pa;total+=w;if(i>j)hw+=w;if(j>i)aw+=w;pa*=a/(j+1)}ph*=h/(i+1)}if(total>0)prob=(side==='home'?hw:aw)/total;}{const valid=!locked&&typeof prob==='number'&&Number.isFinite(prob)&&prob>=0&&prob<=1;const win=el('span','todayWin '+(valid?'neutral':'unavailable'),valid?Math.round(prob*100)+'%':'—');win.title=locked?'Sign in to unlock FURY win probability':valid?'Poisson win probability':'Win probability unavailable: model data missing';if(locked){win.classList.add('locked');win.setAttribute('aria-label','Win probability locked — sign in');win.innerHTML='<span class="todayLockIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10" width="13" height="10" rx="2.5"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3M12 14v2.5"/></svg></span>';}line.append(win)}const quote=g.bookOdds?.[t===g.h?'home':'away'];const odds=el('span','todayBookOdds',quote?quote.value.toFixed(2):'—');odds.title=quote?'Bookmaker decimal moneyline'+(quote.provider?' · '+quote.provider:''):'Bookmaker odds unavailable';if(!quote)odds.classList.add('unavailable');else{const other=g.bookOdds?.[t===g.h?'away':'home'];if(other&&quote.value!==other.value)odds.classList.add(quote.value<other.value?'favorite':'underdog');}const winBadge=line.querySelector('.todayWin');if(winBadge)winBadge.before(odds);else line.append(odds);names.append(line)}const badges=Array.from(names.querySelectorAll('.todayWin.neutral'));if(badges.length===2){const values=badges.map(b=>parseInt(b.textContent,10));if(values[0]!==values[1]){badges[0].classList.add(values[0]>values[1]?'high':'low');badges[1].classList.add(values[1]>values[0]?'high':'low')}}const p=el('div','todayNum todayPrediction',locked?'':(typeof model==='string'?model:model?.score)||'—');if(locked){p.classList.add('todayLockCell');p.setAttribute('aria-label','Prediction locked — sign in');p.title='Sign in to unlock prediction';p.innerHTML='<span class="todayLockIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10" width="13" height="10" rx="2.5"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3M12 14v2.5"/></svg></span>';}if(!locked&&g.final&&model){const expected=String(typeof model==='string'?model:model.score||'').match(/^\s*(\d+)\s*[–—:-]\s*(\d+)\s*$/),actual=String(g.score).match(/^\s*(\d+)\s*[–—:-]\s*(\d+)\s*$/);if(expected&&actual){const exact=Number(expected[1])===Number(actual[1])&&Number(expected[2])===Number(actual[2]);const win=dailyMatchAccuracy(model,g.score)>=70;const mark=el('span','todayOutcome '+(win?'win':'loss'));mark.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/>'+ (win?'<path d="m8 12 2.7 2.7L16 9.5"/>':'<path d="m9 9 6 6m0-6-6 6"/>')+'</svg>';mark.title=exact?'Exact score correct':win?'Scoreline outcome or 1X2 correct':'Both outcomes missed';mark.setAttribute('aria-label',mark.title);p.prepend(mark);if(Number(expected[1])===Number(actual[1])&&Number(expected[2])===Number(actual[2])){const exact=el('small','todayExact','EXACT');exact.title='Exact score correct';p.prepend(exact)}}}const score=el('div','todayNum '+(g.live?'todayLive':''),g.score);score.append(el('small','',g.caption));r.append(teams,p,score);const accuracy=el('div','todayAccuracy na','—');if(!locked&&(g.live||g.final)){const parseScore=v=>String(v??'').match(/^\s*(\d+)\s*[–—:-]\s*(\d+)\s*$/)?.slice(1).map(Number);const expected=parseScore(typeof model==='string'?model:model?.score),actual=parseScore(g.score);if(expected&&actual){const grade=matchGrade(model,g.score),value=grade.points;accuracy.textContent=value+'%';accuracy.className='todayAccuracy '+accuracyClass(value);accuracy.title=(g.final?'Final':'Live')+' Prediction Score '+value+'% · 1X2 '+(grade.outcome?'correct':'miss')+' · Exact '+(grade.exact?'yes':'no')+' · '+v3Label(model.probs)+' · '+model.origin+' · Actual '+actual.join('–');}}if(locked)accuracy.title='Sign in to unlock prediction accuracy';else if(!accuracy.title)accuracy.title='Accuracy available when live score and prediction are available';const pair=v=>[0,1].map(i=>Number.isFinite(v?.[i])?v[i].toFixed(1):'—').join(' / ');const pct=v=>Number.isFinite(v)?Math.round(v*100)+'%':'—';const projected=Array.isArray(model?.corners)&&model.corners.length>=2&&model.corners.slice(0,2).every(Number.isFinite)?Math.floor(model.corners[0]+model.corners[1]):'—';for(const [i,value] of ['—',projected].entries()){const cell=el('div','todayNum todayCompact todayCountCompact',locked?'':String(value));if(locked){cell.classList.add('todayLockCell');cell.innerHTML=p.innerHTML;cell.setAttribute('aria-label','Sign in to unlock statistic')}if(i===0&&!locked)showGoalPick(cell,model?.goalPick,g);if(i===1&&!locked){const actual=el('span','todayActualCorners',g.corners==null?'—':String(g.corners));if(g.corners!=null&&Number.isFinite(Number(projected))&&(g.live||g.final)){if(g.corners>=Number(projected)){actual.classList.add('met');actual.title='Corner target met'}else if(g.final){actual.classList.add('missed');actual.title='Corner target missed'}}cell.append(document.createTextNode('/'),actual);cell.title='Projected total / actual total corners'}r.append(cell)}r.append(accuracy);mountMatchCenter(g,r,target);
  }if(!daily.length)target.append(el('p','',feedState[key]==='unavailable'?'Unable to load '+key+'’s matches. Retrying automatically.':feedState[key]==='partial'?'No matches from available feeds. Some leagues are unavailable.':'No matches returned for '+key+'.'))}}window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.type!=='FURY_TODAY_RESULT'||e.data.seq!==seq)return;locked=!!e.data.locked;pred=locked?{}:Object.fromEntries(Object.entries(e.data.pred||{}).map(([id,m])=>[id,m?.unavailable?null:m?.preview?{...m.preview,origin:'Filtered'}:m]));render();if(locked){status.replaceChildren();const link=el('a','','Sign in for AI predictions');link.href='./analytics.html?login=1';status.append(link)}else status.textContent='Auto refresh · 60s';tomorrowStatus.replaceChildren(...Array.from(status.childNodes,n=>n.cloneNode(true)));for(const key of ['today','tomorrow']){if(feedState[key]!=='ok')document.getElementById(key+'Status').textContent=feedMessage(key)}});function bookmakerPrice(offers,side){for(const offer of (Array.isArray(offers)?offers:[])){if(!offer||typeof offer!=='object')continue;const team=offer[side+'TeamOdds'];const close=offer.moneyline?.[side]?.close;const raw=team?.moneyLine??team?.moneyline??close?.odds??close?.american;const str=String(raw??'').trim();if(/^(even|evens)$/i.test(str))return {value:2,provider:offer.provider?.name};const n=Number(str.replace('−','-'));if(!str||!Number.isFinite(n)||Math.abs(n)<100)continue;return {value:n>0?1+n/100:1+100/Math.abs(n),provider:offer.provider?.name}}return null}function feedMessage(key){const names=feedIssues[key].map(l=>labels[l]||l).join(', ');return (feedState[key]==='unavailable'?'Score feed unavailable':'Partial feed')+' · retrying'+(names?' · '+names:'')}const feedTimes=new Map();const pollCache=new Map();try{for(const [k,v] of JSON.parse(localStorage.getItem('furyScorePollV1')||'[]'))if(v&&Array.isArray(v.rows)&&Date.now()-v.at<7*86400000)pollCache.set(k,v)}catch{}function due(date,rows,at){if(!at)return true;const age=Date.now()-at;if(rows.some(g=>g.live))return age>=55000;if(rows.some(g=>!g.final&&Date.parse(g.event.commence_time)<=Date.now()&&Date.now()-Date.parse(g.event.commence_time)<4*3600000))return age>=55000;if(rows.length&&rows.every(g=>g.final))return false;return age>=900000}function savePoll(){try{localStorage.setItem('furyScorePollV1',JSON.stringify([...pollCache].filter(([,v])=>Date.now()-v.at<7*86400000).slice(-250)))}catch{}}async function scoreboard(slug,date){const start=new Date(date+'T00:00:00'),end=new Date(start);end.setDate(end.getDate()+1);const utc=d=>d.toISOString().slice(0,10).replaceAll('-','');const range=utc(start)+'-'+utc(new Date(end.getTime()-1));const query=range.slice(0,8)===range.slice(9)?range.slice(0,8):range;let last;for(const [base,dates] of [['https://site.api.espn.com',query],['https://site.api.espn.com',date.replaceAll('-','')],['https://site.web.api.espn.com',query]]){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);try{const res=await fetch(base+'/apis/site/v2/sports/soccer/'+slug+'/scoreboard?dates='+dates+'&limit=100',{cache:'no-store',signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);const j=await res.json();if(!Array.isArray(j.events))throw Error('Invalid scoreboard');if(dates!==query&&query.includes('-')){const extra=query.slice(9);if(extra!==dates){const r=await fetch(base+'/apis/site/v2/sports/soccer/'+slug+'/scoreboard?dates='+extra+'&limit=100',{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('Incomplete date range');const x=await r.json();if(!Array.isArray(x.events))throw Error('Invalid scoreboard');j.events=[...new Map([...j.events,...x.events].map(e=>[e.id,e])).values()]}}return j}catch(e){last=e}finally{clearTimeout(timer)}}throw last}async function refresh(force=false){if(document.hidden&&!force)return;if(busy)return;busy=true;const now=new Date(),today=local(now),next=new Date(now);next.setDate(next.getDate()+1);const tomorrow=local(next);if(day!==today){games=[];pred={};host.replaceChildren();tomorrowHost.replaceChildren();day=today;games=[...feedCache.entries()].filter(([k])=>k.startsWith(today+':')||k.startsWith(tomorrow+':')).flatMap(([,v])=>v).sort((a,b)=>Date.parse(a.event.commence_time)-Date.parse(b.event.commence_time)||a.event.id.localeCompare(b.event.id));if(games.length){render();ask()}}try{const tasks=[today,tomorrow].flatMap(date=>Object.entries(leagues).map(([league,slug])=>[date,league,slug]));const results=[];for(let i=0;i<tasks.length;i+=3){results.push(...await Promise.allSettled(tasks.slice(i,i+3).map(async ([date,league,slug])=>{const key=date+":"+league, cached=pollCache.get(key);if(!force&&cached&&!due(date,cached.rows,cached.at)){feedCache.set(key,cached.rows);return cached.rows}let j;try{j=await scoreboard(slug,date)}catch(e){console.warn("ESPN scoreboard",slug,date,e);throw e}const rows=(j.events||[]).flatMap(x=>{const c=x.competitions?.[0],h=c?.competitors?.find(t=>t.homeAway==='home'),a=c?.competitors?.find(t=>t.homeAway==='away');if(!h||!a||local(new Date(x.date))!==date)return [];const st=c.status||x.status||{},type=st.type||{},live=type.state==='in',pre=type.state==='pre';return [{event:{id:league+':'+x.id,league,home_team:h.team.displayName,away_team:a.team.displayName,commence_time:x.date},h,a,slug,bookOdds:{home:bookmakerPrice(c.odds,"home"),away:bookmakerPrice(c.odds,"away")},leagueLogo:(j.leagues?.[0]?.logos||[]).find(l=>l.rel?.includes('default'))?.href||j.leagues?.[0]?.logos?.[0]?.href||'',espnId:x.id,corners:pre?null:cornerTotal(h,a),sot:pre?null:sotTotal(h,a),live,final:type.completed===true&&type.state==='post'&&!/cancel|postpon|abandon|suspend|forfeit/i.test([type.name,type.description,type.detail,type.shortDetail].join(' ')),score:pre?'—':h.score!=null&&a.score!=null?h.score+'–'+a.score:'—',caption:pre?new Date(x.date).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):/half[\s_-]*time|^HT$/i.test([type.name,type.description,type.detail,type.shortDetail].filter(Boolean).join(' '))||[type.name,type.description,type.detail,type.shortDetail].some(v=>/^HT$/i.test(String(v||'').trim()))?'HT':type.completed?'FT':st.displayClock||type.shortDetail||'—'}]});feedCache.set(key,rows);pollCache.set(key,{at:Date.now(),rows});return rows})));}savePoll();const count=Object.keys(leagues).length;for(const [i,key] of ['today','tomorrow'].entries()){feedIssues[key]=Object.keys(leagues).filter((l,n)=>results[i*count+n].status==='rejected');const failures=feedIssues[key].length;feedState[key]=failures===count?'unavailable':failures?'partial':'ok';document.getElementById(key+'Status').textContent=failures?feedMessage(key):'Auto refresh · 60s'}for(const key of feedCache.keys())if(!key.startsWith(today+':')&&!key.startsWith(tomorrow+':'))feedCache.delete(key);games=[...feedCache.values()].flat().sort((a,b)=>Date.parse(a.event.commence_time)-Date.parse(b.event.commence_time)||a.event.id.localeCompare(b.event.id));try{localStorage.setItem('furyDashboardFeedV2',JSON.stringify([...feedCache]))}catch{}seq++;render();if(games.some(g=>!pred[g.event.id]))ask();for(let i=0;i<games.length;i+=3)await Promise.allSettled(games.slice(i,i+3).map(loadCorners));savePoll();render()}catch(e){status.textContent='Score feed unavailable · retrying';tomorrowStatus.textContent=status.textContent;if(!games.length){host.textContent='Unable to load today’s matches.';tomorrowHost.textContent='Unable to load tomorrow’s matches.'}}finally{busy=false}}window.addEventListener('storage',ev=>{if(ev.key?.startsWith('fury.v3.'))return;pred={};locked=true;seq++;render();ask()});refresh();setInterval(()=>refresh(),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});})();</script><script id="fury-nav-active">(()=>{function sync(){const tab=document.querySelector('.tabs button.active')?.dataset.tab||new URLSearchParams(location.search).get('tab')||'dashboard';document.querySelectorAll('[data-fury-nav]').forEach(a=>{const active=location.pathname.endsWith('analytics.html')?a.dataset.furyNav===tab:a.dataset.furyNav==='dashboard';if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}sync();window.addEventListener('load',sync);window.addEventListener('popstate',sync);const tabs=document.querySelector('.tabs');if(tabs)new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class']});})();</script><style id="fury-midnight-dashboard">
 html:not([data-fury-theme="light"]){--bg:#090b12!important;--panel:#121520!important;--panel2:#1b1e2b!important;--line:#282b39!important;--text:#f5f5fb!important;--muted:#a4a9bf!important;--blue:#a995ff!important;--teal:#50e4b2!important;background:#090b12!important;color-scheme:dark!important}
 html:not([data-fury-theme="light"]) body .shell{color:#f5f5fb!important}
