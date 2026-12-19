@@ -1461,8 +1461,8 @@ window.furySettings=(()=>{
  let p=read();
  function apply(next){
   p={sample:[0,5,10].includes(+next.sample)?+next.sample:10,venue:next.venue!==false};
-  for(const id of ['matchAiPeriod','matchPeriod','dashSample'])if(get(id))get(id).value=String(p.sample);
-  for(const id of ['matchAiVenueOnly','matchVenueOnly','dashVenueToggle'])if(get(id))get(id).checked=p.venue;
+  for(const id of ['matchAiPeriod','matchPeriod','dashSample','oddsSample'])if(get(id))get(id).value=String(p.sample);
+  for(const id of ['matchAiVenueOnly','matchVenueOnly','dashVenueToggle','oddsVenueOnly'])if(get(id))get(id).checked=p.venue;
  }
  function update(next){
   if(+next.sample===p.sample&&next.venue===p.venue)return;
@@ -1470,8 +1470,8 @@ window.furySettings=(()=>{
   window.dispatchEvent(new Event('furysettings'));
  }
  function handle({target:t}){
-  if(['matchAiPeriod','matchPeriod','dashSample'].includes(t.id))update({...p,sample:+t.value});
-  if(['matchAiVenueOnly','matchVenueOnly','dashVenueToggle'].includes(t.id))update({...p,venue:t.checked});
+  if(['matchAiPeriod','matchPeriod','dashSample','oddsSample'].includes(t.id))update({...p,sample:+t.value});
+  if(['matchAiVenueOnly','matchVenueOnly','dashVenueToggle','oddsVenueOnly'].includes(t.id))update({...p,venue:t.checked});
  }
  for(const type of ['input','change'])document.addEventListener(type,handle,true);
  window.addEventListener('storage',e=>{if(e.key===key)update(read())});
@@ -1929,6 +1929,11 @@ worker.postMessage({means:data.means});}catch(e){stop();btn.disabled=false;out.t
 <label>Update<button id="oddsRefresh" type="button">Refresh odds</button></label>
 </div>
 <p aria-live="polite" class="hint" id="oddsScheduleStatus" role="status">Open this tab to load upcoming fixtures.</p>
+
+<div class="fo-model-settings"><label>Model sample <select id="oddsSample"><option value="5">Last 5</option><option value="10" selected>Last 10</option><option value="0">All matches</option></select></label><label><input type="checkbox" id="oddsVenueOnly" checked> Home/Away blend</label></div>
+<div class="fo-card-toolbar"><div class="odds-summary" id="oddsSummary" aria-live="polite"></div><button id="oddsExpandAll" type="button">Expand all markets</button></div>
+<div id="oddsScheduleRows" aria-label="Match odds and FURY model probabilities"></div>
+<p class="fo-feed-note">Decimal bookmaker odds and independent FURY model win probabilities. — means no quote or no applicable model. Additional markets include model-only lines and all quotes returned by the selected bookmaker. Auto prioritizes Kalshi, then DraftKings, BetMGM and FanDuel. Odds may change.</p>
 <section aria-label="High probability picks explorer" class="fury-picks-panel">
 <div class="fury-picks-head"><h3>⚡ High Probability · Best Payout</h3><span class="filter-chip">INDEPENDENT GOALS MODEL</span></div>
 <div class="fury-picks-controls">
@@ -1941,9 +1946,6 @@ worker.postMessage({means:data.means});}catch(e){stop();btn.disabled=false;out.t
 <div class="fury-pick-list" id="furyPickList"></div>
 <p class="fury-picks-note">Model probabilities are calculated independently from historical home/away goals, using a simple Poisson approximation (up to 20 goals per team). EV = model probability × decimal odds − 1. These are uncalibrated estimates, not proven profitable bets. Fixtures without reliable team matches are excluded. Odds, squads, and conditions may change.</p>
 </section>
-<div class="odds-summary" id="oddsSummary"></div>
-<div class="scroll odds-table-wrap"><table class="odds-table"><thead><tr><th>Kickoff (local)</th><th>League</th><th>Fixture</th><th>Bookmaker</th><th>1X2 Probability</th><th>Home</th><th>Draw</th><th>Away</th><th>Over 2.5</th><th>Under 2.5</th></tr></thead><tbody id="oddsScheduleRows"></tbody></table></div>
-<p class="hint">Prices are decimal. Auto prioritizes Kalshi, then DraftKings, BetMGM and FanDuel. Select a bookmaker to show only its available prices. Missing markets show —. Odds can change; this is not a historical results feed. Refreshing or switching leagues may consume API credits (the server caches results briefly).</p>
 </div>
 </section>
 <p class="hint">Data: your local files. These are descriptive statistics; betting decisions also require reliable odds, lineups, opponent strength, and backtesting.</p></div></main>
@@ -3032,7 +3034,7 @@ const oddsMinEl=document.getElementById('oddsMin');
 const oddsMaxEl=document.getElementById('oddsMax');
 const oddsMarketKeys={home:e=>e.h2h?.home,draw:e=>e.h2h?.draw,away:e=>e.h2h?.away,over:e=>e.totals?.over,under:e=>e.totals?.under};
 const oddsValidPrice=p=>{const n=Number(p);return p!=null&&p!==''&&Number.isFinite(n)&&n>1?n:null};
-const oddsAvailablePrices=e=>Object.values(oddsMarketKeys).map(fn=>oddsValidPrice(fn(e))).filter(n=>n!==null);
+const oddsAvailablePrices=e=>furyOddsQuoteEntries(e).map(q=>q.price);
 function oddsInRange(e){
  const min=oddsMinEl.value===''?null:Number(oddsMinEl.value);
  const max=oddsMaxEl.value===''?null:Number(oddsMaxEl.value);
@@ -3482,7 +3484,7 @@ window.addEventListener('furysettings',()=>{
  if(new URLSearchParams(location.search).has('dashboardBridge'))return;
  if(matchPool.length&&['montecarloTab','matchTab'].some(id=>!document.getElementById(id).classList.contains('hidden'))){analyze();renderFuryMatch()}
  for(const g of furyBatchGames.values())if(g.predictionEvent)g.predictionModel=furyEstimateEvent(g.predictionEvent);
- furyRenderMatchAiCards();furyRenderDashboard();
+ if(!document.getElementById('oddsTab').classList.contains('hidden'))renderOddsSchedule();else{furyRenderMatchAiCards();furyRenderDashboard();}
 });
 function furyCompactMarket(title,labels,values){
  const market=document.createElement('div');market.className='fury-matchai-market';
@@ -3703,43 +3705,269 @@ document.getElementById('matchAiRefresh').addEventListener('click',()=>void load
 
 function groupBookPrices(events){
  const groups={auto:new Map(),kalshi:new Map(),draftkings:new Map()};
- const aliases={'bookmaker19':'draftkings','bookmaker22':'betmgm','bookmaker23':'fanduel'};
- const priority=['kalshi','draftkings','betmgm','fanduel'];
- const ranks=new Map();
- for(const e of events){
-  const raw=String(e.bookmaker||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-  const book=aliases[raw]||raw;
-  const key=JSON.stringify([e.league,e.home_team?.trim().toLowerCase(),e.away_team?.trim().toLowerCase(),Date.parse(e.commence_time)||e.commence_time]);
+ const priority=['kalshi','draftkings','betmgm','fanduel'],ranks=new Map(),perBook=new Map();
+ for(const e of events.flatMap(event=>!event.bookmaker&&Array.isArray(event.bookmakers)?event.bookmakers.map(b=>({...event,bookmaker:b.title||b.key,markets:b.markets,bookmakers:undefined})): [event])){
+  const book=furyOddsBookKey(e.bookmaker),key=JSON.stringify([e.league,e.home_team?.trim().toLowerCase(),e.away_team?.trim().toLowerCase(),Date.parse(e.commence_time)||e.commence_time]);
+  const bookKey=key+'|'+book,prior=perBook.get(bookKey)?.row;
+  const row=book==='draftkings'?{...e,bookmaker:'DraftKings'}:book==='kalshi'?{...e,bookmaker:'Kalshi'}:{...e};
+  if(prior){
+   // Accumulate valid normalized quotes only from this bookmaker.
+   row._furyMarketQuotes=[...new Map([...furyOddsQuoteEntries(prior),...furyOddsQuoteEntries(row)].map(q=>[JSON.stringify([q.key,q.name,q.point,q.description]),q])).values()];
+   row.h2h={...prior.h2h,...row.h2h};row.totals=row.totals||prior.totals;
+  }
+  perBook.set(bookKey,{book,key,row});
+ }
+ for(const {book,key,row} of perBook.values()){
   const rank=priority.includes(book)?priority.indexOf(book):99;
-  const row=book==='draftkings'?{...e,bookmaker:'DraftKings'}:book==='kalshi'?{...e,bookmaker:'Kalshi'}:e;
   if(book==='kalshi'||book==='draftkings')groups[book].set(key,row);
-  if(!ranks.has(key)||rank<ranks.get(key)){ranks.set(key,rank);groups.auto.set(key,row)}
+  if(!ranks.has(key)||rank<ranks.get(key)){ranks.set(key,rank);groups.auto.set(key,row);}
  }
  return groups;
 }
-let oddsBooks=groupBookPrices([]);
 const oddsBookEl=document.getElementById('oddsBookmaker');
 oddsBookEl.addEventListener('change',renderOddsSchedule);
-function renderOddsSchedule(){
- const term=oddsSearchEl.value.trim().toLowerCase();const day=oddsDateEl.value;
- const bookRows=Array.from(oddsBooks[oddsBookEl.value].values());
- const filtered=bookRows.filter(e=>(day==='all'||oddsDateKey(e)===day)&&(!term||`${e.home_team} ${e.away_team} ${oddsLeagueLabels[e.league]}`.toLowerCase().includes(term))&&oddsInRange(e));
- filtered.sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time));
- renderFuryPicks(filtered);
- furyRenderMatchAiCards();
- furyRenderDashboard();
- oddsRowsEl.replaceChildren();
- for(const e of filtered){
-  const tr=document.createElement('tr');
-  const values=[oddsKickoff(e),oddsLeagueLabels[e.league]||e.league,`${e.home_team} vs ${e.away_team}`,e.bookmaker||'—',oddsPrice(e.h2h?.home),oddsPrice(e.h2h?.draw),oddsPrice(e.h2h?.away),oddsPrice(e.totals?.over),oddsPrice(e.totals?.under)];
-  values.forEach((v,i)=>{const td=document.createElement('td');td.dataset.label=['Kickoff','League','Fixture','Bookmaker','Home','Draw','Away','Over 2.5','Under 2.5'][i];if(i===2)td.appendChild(furyFixtureElement(e.home_team,e.away_team,e.league));else td.textContent=v;if(i===2)td.className='fixture';else if(i>=4)td.className='price';else if(i===1||i===3)td.className='muted';tr.appendChild(td)});
-  const probTd=document.createElement('td');probTd.dataset.label='1X2 probability';probTd.className='probability-cell';probTd.appendChild(oddsProbabilityIndicator(e.h2h));tr.insertBefore(probTd,tr.children[4]);
-  const aiTd=document.createElement('td');aiTd.dataset.label='AI analysis';aiTd.className='fury-ai-action-cell';const aiBtn=document.createElement('button');aiBtn.type='button';aiBtn.className='fury-ai-odds-btn';aiBtn.textContent='✦ Analyze with AI';aiBtn.addEventListener('click',()=>furyAiFromOdds(e));aiTd.appendChild(aiBtn);tr.appendChild(aiTd);
-  oddsRowsEl.appendChild(tr);
- }
- if(!filtered.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=11;td.className='odds-empty';td.textContent=!bookRows.length&&oddsBookEl.value!=='auto'?'No '+oddsBookEl.selectedOptions[0].textContent+' prices were returned for this league selection.':oddsScheduleData.length?'No fixtures match these filters.':'No upcoming fixtures with bookmaker odds were returned.';tr.appendChild(td);oddsRowsEl.appendChild(tr)}
- document.getElementById('oddsSummary').textContent=`${filtered.length} fixture${filtered.length===1?'':'s'} shown · ${new Set(filtered.map(e=>e.league)).size} league${new Set(filtered.map(e=>e.league)).size===1?'':'s'}`;
+/* FURY Odds cards: real bookmaker quotes + the same score distribution as Projections.
+   Missing quotes, unsupported markets and missing model data remain distinct. */
+const furyOddsExpanded=new Set();
+const furyOddsBookKey=v=>{const k=String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');return ({bookmaker19:'draftkings',bookmaker22:'betmgm',bookmaker23:'fanduel'})[k]||k;};
+const furyOddsMarketKey=v=>String(v||'').toLowerCase().trim().replace(/[\s-]+/g,'_');
+const furyOddsLine=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v))?Number(v):null;
+const furyOddsTitle=v=>String(v||'Market').replace(/[_-]+/g,' ').replace(/\b\w/g,x=>x.toUpperCase());
+function furyOddsSide(e,name){
+ const k=furyOddsMarketKey(name);
+ if(['home','1'].includes(k))return 'home';if(['away','2'].includes(k))return 'away';
+ if(['draw','tie','x'].includes(k))return 'draw';
+ if(name&&furyOddsMatch(name,e.home_team))return 'home';
+ if(name&&furyOddsMatch(name,e.away_team))return 'away';
+ return '';
 }
+function furyOddsChance(e,name){
+ const k=String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ if(['1x','homedraw','homeordraw','draworhome','drawhome'].includes(k))return '1x';
+ if(['x2','drawaway','draworaway','awayordraw','awaydraw'].includes(k))return 'x2';
+ if(['12','homeaway','homeoraway','awayorhome','awayhome'].includes(k))return '12';
+ const sides=String(name||'').split(/\s+or\s+|\s*\/\s*|\s*&\s*/i).map(s=>furyOddsSide(e,s));
+ if(sides.includes('home')&&sides.includes('draw'))return '1x';if(sides.includes('away')&&sides.includes('draw'))return 'x2';if(sides.includes('home')&&sides.includes('away'))return '12';
+ return '';
+}
+// Both the existing flattened Edge response and richer market/outcome arrays are supported.
+function furyOddsQuoteEntries(e){
+ const out=Array.isArray(e._furyMarketQuotes)?e._furyMarketQuotes.slice():[];
+ const add=(key,name,raw,point=null,description='')=>{
+  const price=oddsValidPrice(raw?.price??raw?.odds??raw);
+  if(price===null||!name)return;
+  out.push({key:furyOddsMarketKey(key),name:String(name),price,point:furyOddsLine(raw?.point??point),description:String(raw?.description??description??'')});
+ };
+ const read=(key,market)=>{
+  if(!market||typeof market!=='object')return;
+  if(Array.isArray(market)){
+   for(const m of market){if(m&&typeof m==='object'&&m.name!=null&&(m.price!=null||m.odds!=null))add(key,m.name,m,m.point,m.description);else read(m?.key||key,m);}
+   return;
+  }
+  if(Array.isArray(market.outcomes)){for(const o of market.outcomes)add(key,o.name??o.label,o,o.point??market.point,o.description??market.description);return;}
+  const supported={
+   h2h:['home','draw','away'],btts:['yes','no'],both_teams_to_score:['yes','no'],
+   double_chance:['1x','x2','12','home_draw','draw_away','home_away','homeDraw','drawAway','homeAway'],
+   draw_no_bet:['home','away'],spreads:['home','away'],alternate_spreads:['home','away']
+  };
+  const names=supported[key]||(key==='correct_score'?Object.keys(market).filter(k=>/^\d+[-:–]\d+$/.test(k)):/totals|total_goals|total_corners|shots_on_target|corners/i.test(key)?['over','under']:[]);
+  for(const name of names){
+   const raw=market[name];if(raw==null)continue;
+   // Spreads require a side-specific line; never infer a handicap from an unsigned number.
+   const point=key.includes('spreads')?(raw?.point??market[name+'_point']??market[name+'Point']??(name==='home'?market.point:null)):(raw?.point??market.point);
+   add(key,name,raw,point,market.description??market.team);
+  }
+ };
+ for(const key of ['h2h','totals','alternate_totals','btts','both_teams_to_score','double_chance','draw_no_bet','spreads','alternate_spreads','team_totals','alternate_team_totals','total_corners','corners_totals','total_shots_on_target','shots_on_target_totals','correct_score'])read(key,key==='totals'&&e.totals&&!Array.isArray(e.totals)&&!e.totals.outcomes&&e.totals.point==null?{...e.totals,point:2.5}:e[key]);
+ const readMarkets=raw=>{if(Array.isArray(raw))for(const market of raw)read(market?.key||market?.market||market?.name||'market',market);else if(raw&&typeof raw==='object')for(const [key,value] of Object.entries(raw))read(key,value);};
+ readMarkets(e.markets);
+ // Select only the named bookmaker; never combine quotes from different books.
+ if(Array.isArray(e.bookmakers)){
+  const book=e.bookmakers.find(b=>furyOddsBookKey(b?.key||b?.title)===furyOddsBookKey(e.bookmaker));
+  if(book)readMarkets(book.markets);
+ }
+ return out;
+}
+function furyOddsScoreMatrix(model){
+ const h=model?.eh,a=model?.ea;
+ if(![h,a].every(x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=100))return null;
+ // Match poissonProjection() exactly, including low-score Dixon-Coles correction.
+ const rho=Math.max(-.99/Math.max(1,h,a),Math.min(Number(model.fit?.rho)||0,.99/Math.max(1,h*a)));
+ const rows=[];let mass=0;
+ for(let x=0;x<=20;x++)for(let y=0;y<=20;y++){
+  const tau=x>1||y>1?1:x===0?(y===0?1-h*a*rho:1+h*rho):(y===0?1+a*rho:1-rho);
+  const p=poissonProbability(x,h)*poissonProbability(y,a)*tau;rows.push({h:x,a:y,p});mass+=p;
+ }
+ return mass>0?rows.map(r=>({...r,p:r.p/mass})):null;
+}
+const furyOddsProb=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1.000000001?Math.max(0,Math.min(1,v)):null;
+function furyOddsMarketGroups(e,model){
+ const matrix=furyOddsScoreMatrix(model),groups=new Map(),p=model?.probs||{};
+ const sum=fn=>matrix?furyOddsProb(matrix.reduce((a,r)=>a+(fn(r.h,r.a)?r.p:0),0)):null;
+ const modelP=(key,fn)=>furyOddsProb(p[key])??sum(fn);
+ const group=(id,title,main=false,note='')=>{
+  if(!groups.has(id))groups.set(id,{id,title,main,note,rows:new Map()});
+  return groups.get(id);
+ };
+ const put=(g,id,label,prob,price=null)=>{
+  let row=g.rows.get(id);
+  if(!row){row={id,label,prob:furyOddsProb(prob),price:null};g.rows.set(id,row);}
+  if(price!==null)row.price=price;
+ };
+ const h2h=()=>{const g=group('h2h','Match result · 1X2',true);
+  put(g,'home','Home win',modelP('home',(h,a)=>h>a));put(g,'draw','Draw',modelP('draw',(h,a)=>h===a));put(g,'away','Away win',modelP('away',(h,a)=>h<a));return g;};
+ const btts=()=>{const g=group('btts','Both teams to score',true);
+  put(g,'yes','Yes',modelP('btts',(h,a)=>h>0&&a>0));put(g,'no','No',modelP('noBtts',(h,a)=>h===0||a===0));return g;};
+ const dc=()=>{const g=group('dc','Double chance',true);
+  put(g,'1x','Home or draw · 1X',sum((h,a)=>h>=a));put(g,'x2','Draw or away · X2',sum((h,a)=>h<=a));put(g,'12','Home or away · 12',sum((h,a)=>h!==a));
+  // Prefer the exact stored 1X2 probabilities, consistent with the other FURY cards.
+  for(const [id,x,y] of [['1x','home','draw'],['x2','draw','away'],['12','home','away']])if(furyOddsProb(p[x])!==null&&furyOddsProb(p[y])!==null)g.rows.get(id).prob=furyOddsProb(p[x]+p[y]);
+  return g;};
+ const whole=v=>Number.isInteger(v),simple=v=>Number.isFinite(v)&&Number.isInteger(v*2);
+ const total=(family,line,side='')=>{
+  const labels={goals:'Total goals',team_goals:side==='home'?'Home team goals':'Away team goals',corners:'Total corners',sot:'Total shots on target'};
+  const id=[family,side,line].join(':');
+  const stat=family==='corners'?model?.teamStats?.corners:family==='sot'?model?.teamStats?.sot:null;
+  const mean=Array.isArray(stat)&&stat.length>=2&&stat.slice(0,2).every(v=>Number.isFinite(v)&&v>=0)?stat[0]+stat[1]:null;
+  const get=(h,a)=>family==='team_goals'?(side==='home'?h:a):h+a;
+  const count=(over)=>{
+   if(!simple(line)||line<0)return null;
+   if(family==='goals'&&line===2.5)return modelP(over?'over':'under',(h,a)=>over?h+a>line:h+a<line);
+   if(family==='goals'||family==='team_goals')return sum((h,a)=>over?get(h,a)>line:get(h,a)<line);
+   if(mean===null)return null;
+   // Same Poisson count approximation already used in FURY for total corners.
+   let term=Math.exp(-mean),cdf=term;const cutoff=over?Math.floor(line):Math.ceil(line)-1;
+   if(cutoff<0)return over?1:0;
+   for(let i=1;i<=cutoff;i++){term*=mean/i;cdf+=term;}
+   return furyOddsProb(Math.max(0,Math.min(1,over?1-cdf:cdf)));
+  };
+  const note=!simple(line)?'Split Asian line · model % not available':whole(line)?'Win probability; a push is possible':(family==='corners'||family==='sot')?'Poisson count estimate':'';
+  const g=group(id,labels[family]+' · '+line,(family==='goals'&&line===2.5),note);
+  put(g,'over','Over '+line,count(true));put(g,'under','Under '+line,count(false));return g;
+ };
+ h2h();total('goals',2.5);btts();dc();
+ for(const line of [.5,1.5,3.5,4.5,5.5])total('goals',line);
+ for(const side of ['home','away'])for(const line of [.5,1.5,2.5])total('team_goals',line,side);
+ for(const line of [8.5,9.5,10.5])total('corners',line);
+ for(const line of [7.5,8.5,9.5])total('sot',line);
+ const scoreGroup=()=>group('score','Correct score',false,'Exact score probability');
+ if(matrix){const top=matrix.slice().sort((a,b)=>b.p-a.p).slice(0,5);for(const r of top)put(scoreGroup(),r.h+'-'+r.a,r.h+' – '+r.a,r.p);}
+ for(const q of furyOddsQuoteEntries(e)){
+  const key=q.key,side=furyOddsSide(e,q.name),name=furyOddsMarketKey(q.name),point=q.point;
+  if(key==='h2h'&&side){const g=h2h();put(g,side,g.rows.get(side).label,g.rows.get(side).prob,q.price);continue;}
+  if(['btts','both_teams_to_score'].includes(key)&&['yes','no'].includes(name)){const g=btts();put(g,name,g.rows.get(name).label,g.rows.get(name).prob,q.price);continue;}
+  if(key==='double_chance'){const id=furyOddsChance(e,q.name);if(id){const g=dc();put(g,id,g.rows.get(id).label,g.rows.get(id).prob,q.price);continue;}}
+  if(['totals','alternate_totals','total_goals','team_totals','alternate_team_totals','total_corners','corners_totals','alternate_total_corners','total_shots_on_target','shots_on_target_totals','alternate_total_shots_on_target'].includes(key)&&['over','under'].includes(name)&&point!==null){
+   const team=key.includes('team_totals')?furyOddsSide(e,q.description):'';
+   if(!key.includes('team_totals')||['home','away'].includes(team)){
+    const family=team?'team_goals':key.includes('corners')?'corners':key.includes('shots_on_target')?'sot':'goals';
+    const g=total(family,point,team);put(g,name,g.rows.get(name).label,g.rows.get(name).prob,q.price);continue;
+   }
+  }
+  if(['spreads','alternate_spreads'].includes(key)&&['home','away'].includes(side)&&point!==null){
+   const homeLine=side==='home'?point:-point,sign=v=>(v>0?'+':'')+v;
+   const g=group('spread:'+homeLine,'Goal handicap · Home '+sign(homeLine),false,!simple(homeLine)?'Split Asian line · model % not available':whole(homeLine)?'Win probability; a push is possible':'');
+   for(const [s,line] of [['home',homeLine],['away',-homeLine]])put(g,s,(s==='home'?'Home ':'Away ')+sign(line),simple(line)?sum((h,a)=>(s==='home'?h-a:a-h)+line>0):null);
+   put(g,side,g.rows.get(side).label,g.rows.get(side).prob,q.price);continue;
+  }
+  if(key==='draw_no_bet'&&['home','away'].includes(side)){
+   const g=group('dnb','Draw no bet',false,'Win probability; draw is a push');
+   put(g,'home','Home',modelP('home',(h,a)=>h>a));put(g,'away','Away',modelP('away',(h,a)=>h<a));put(g,side,g.rows.get(side).label,g.rows.get(side).prob,q.price);continue;
+  }
+  if(key==='correct_score'){
+   const match=q.name.match(/^\s*(\d+)\s*[-:–]\s*(\d+)\s*$/);
+   if(match){const [h,a]=match.slice(1).map(Number);put(scoreGroup(),h+'-'+a,h+' – '+a,sum((x,y)=>x===h&&y===a),q.price);continue;}
+  }
+  // Display every other quoted outcome without guessing a matching model probability.
+  const suffix=q.description?' · '+q.description:'',g=group('provider:'+key+suffix,furyOddsTitle(key)+suffix,false,'FURY model unavailable for this market');
+  put(g,q.name+'|'+String(point),q.name+(point!==null?' '+point:''),null,q.price);
+ }
+ return [...groups.values()].map(g=>({...g,rows:[...g.rows.values()]}));
+}
+function furyOddsNode(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function furyOddsBuildMarket(g){
+ const section=furyOddsNode('section','fo-market');
+ const head=furyOddsNode('div','fo-market-title',g.title);
+ if(g.note)head.title=g.note;
+ section.append(head);
+ for(const row of g.rows){
+  const r=furyOddsNode('div','fo-market-row');
+  const label=furyOddsNode('span','fo-selection',row.label);
+  const price=furyOddsNode('strong','fo-price'+(row.price===null?' fo-na':''),oddsPrice(row.price));
+  price.title=row.price===null?'No quote from the selected bookmaker':'Decimal bookmaker odds';
+  const prob=furyOddsNode('span','fo-prob'+(row.prob===null?' fo-na':''));
+  if(row.prob===null){prob.textContent='—';prob.title='FURY model probability unavailable';}
+  else{
+   const track=furyOddsNode('span','fo-prob-track');const fill=furyOddsNode('span','fo-prob-fill');
+   fill.style.width=(row.prob*100)+'%';track.append(fill);
+   prob.append(furyOddsNode('strong','',(row.prob*100).toFixed(1)+'%'),track);
+   prob.title='FURY model win probability: '+(row.prob*100).toFixed(1)+'%'+(g.note?' · '+g.note:'');
+  }
+  r.append(label,price,prob);section.append(r);
+ }
+ if(g.note&&(/push|Split Asian/.test(g.note)))section.append(furyOddsNode('small','fo-market-note',g.note));
+ return section;
+}
+function furyOddsCardKey(e){return JSON.stringify([e.league,e.home_team,e.away_team,e.commence_time,e.bookmaker])}
+function furyBuildOddsMatchCard(e,model){
+ const card=furyOddsNode('article','fury-matchai-card fury-odds-match-card');
+ const hero=furyOddsNode('div','fs-hero'),meta=furyOddsNode('div','fury-matchai-meta');
+ meta.append(furyOddsNode('span','',oddsLeagueLabels[e.league]||e.league),furyOddsNode('span','',oddsKickoff(e)));
+ const fixture=furyOddsNode('div','fury-matchai-fixture');
+ const team=(name,side)=>{
+  const t=furyOddsNode('div','fury-matchai-team');const logo=furyOddsNode('div','fo-crest');
+  furyCardCrest(logo,name,e.league);t.append(logo,furyOddsNode('span','',name||side));return t;
+ };
+ const score=furyOddsNode('div','fury-matchai-score');
+ score.append(furyOddsNode('small','','FURY projection'));
+ const best=model?.probs?.best;
+ score.append(furyOddsNode('strong','',best&&Number.isFinite(best.h)&&Number.isFinite(best.a)?best.h+' – '+best.a:'— : —'));
+ if(Number.isFinite(model?.eh)&&Number.isFinite(model?.ea))score.append(furyOddsNode('small','','xG '+model.eh.toFixed(2)+' / '+model.ea.toFixed(2)));
+ else score.append(furyOddsNode('small','','Model unavailable'));
+ fixture.append(team(e.home_team,'Home'),score,team(e.away_team,'Away'));
+ const detail=furyOddsNode('div','fo-card-info');
+ detail.append(furyOddsNode('span','fo-book',e.bookmaker||'Bookmaker unavailable'),furyOddsNode('span','fo-model-meta',model?[model.version||'FURY',model.venueOnly!==false?'Home/Away':'Overall',model.sample?'L'+model.sample:'All',model.origin==='Preview'?'Filtered preview':model.locked?'Pre-match locked':null].filter(Boolean).join(' · '):'Historical model unavailable'));
+ hero.append(meta,fixture,detail);card.append(hero);
+ const groups=furyOddsMarketGroups(e,model);
+ const columns=furyOddsNode('div','fo-market-columns');columns.append(furyOddsNode('span','','Market'),furyOddsNode('span','','Odds'),furyOddsNode('span','','FURY model %'));
+ card.append(columns);
+ const main=furyOddsNode('div','fo-main-markets');for(const g of groups.filter(g=>g.main))main.append(furyOddsBuildMarket(g));card.append(main);
+ const extras=groups.filter(g=>!g.main);
+ const details=furyOddsNode('details','fo-extra-markets');const key=furyOddsCardKey(e);
+ details.dataset.cardKey=key;details.open=furyOddsExpanded.has(key);
+ const quoted=extras.reduce((n,g)=>n+g.rows.filter(r=>r.price!==null).length,0);
+ details.append(furyOddsNode('summary','', 'All additional markets ('+extras.length+')'+(quoted?' · '+quoted+' quotes':'')));
+ const extraList=furyOddsNode('div','fo-extra-list');details.append(extraList);
+ const populate=()=>{if(details.open&&!extraList.childElementCount)for(const g of extras)extraList.append(furyOddsBuildMarket(g))};
+ populate();details.addEventListener('toggle',()=>{if(!details.isConnected)return;if(details.open){furyOddsExpanded.add(key);populate()}else furyOddsExpanded.delete(key)});card.append(details);
+ const action=furyOddsNode('button','fo-analyze','✦ Analyze with AI');action.type='button';action.addEventListener('click',()=>furyAiFromOdds(e));card.append(action);
+ return card;
+}
+
+let oddsBooks=groupBookPrices([]);
+function renderOddsSchedule(){
+ const term=oddsSearchEl.value.trim().toLowerCase(),day=oddsDateEl.value;
+ const bookRows=Array.from((oddsBooks[oddsBookEl.value]||oddsBooks.auto).values());
+ const filtered=bookRows.filter(e=>(day==='all'||oddsDateKey(e)===day)&&(!term||`${e.home_team} ${e.away_team} ${oddsLeagueLabels[e.league]||e.league}`.toLowerCase().includes(term))&&oddsInRange(e));
+ filtered.sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time));
+ const prior=v3RenderCache;v3RenderCache=new Map();
+ try{
+  renderFuryPicks(filtered);
+  furyRenderMatchAiCards();furyRenderDashboard();
+  oddsRowsEl.replaceChildren();
+  let ready=0;
+  for(const e of filtered){const model=filteredFixture(e,furyEstimateEvent(e));if(model)ready++;oddsRowsEl.append(furyBuildOddsMatchCard(e,model));}
+  if(!filtered.length)oddsRowsEl.append(furyOddsNode('div','fo-empty',!bookRows.length&&oddsBookEl.value!=='auto'?'No '+oddsBookEl.selectedOptions[0].textContent+' prices were returned for this league selection.':oddsScheduleData.length?'No fixtures match these filters.':'No upcoming fixtures with bookmaker odds were returned.'));
+  document.getElementById('oddsSummary').textContent=`${filtered.length} fixtures · ${ready} with FURY model`;
+  syncOddsExpandAll();
+ }finally{v3RenderCache=prior}
+}
+function syncOddsExpandAll(){
+ const b=document.getElementById('oddsExpandAll'),details=[...oddsRowsEl.querySelectorAll('.fo-extra-markets')];
+ const all=details.length>0&&details.every(d=>d.open);b.disabled=!details.length;b.textContent=all?'Collapse all markets':'Expand all markets';b.setAttribute('aria-pressed',String(all));
+}
+document.getElementById('oddsExpandAll').addEventListener('click',()=>{const details=[...oddsRowsEl.querySelectorAll('.fo-extra-markets')],open=!details.every(d=>d.open);for(const d of details){d.open=open;if(open)furyOddsExpanded.add(d.dataset.cardKey);else furyOddsExpanded.delete(d.dataset.cardKey)}syncOddsExpandAll()});
+oddsRowsEl.addEventListener('toggle',syncOddsExpandAll,true);
 oddsMinEl.addEventListener('input',renderOddsSchedule);
 oddsMaxEl.addEventListener('input',renderOddsSchedule);
 async function loadOddsSchedule(force=false){
@@ -4999,4 +5227,63 @@ sync();window.addEventListener('load',()=>window.fsMark(document.querySelector('
 #pitchProps .ppTitle svg{width:60px;height:60px;right:18%}
 }
 @media(max-width:370px){#pitchProps h2{font-size:19px!important}#pitchProps .ppTitle svg{width:46px}}
-</style></body></html>
+</style><style id="fury-odds-match-cards-css">
+/* Same match-card hero as Projections; compact, readable market rows. */
+#oddsTab #oddsScheduleRows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start;margin:12px 0 15px;min-width:0}
+#oddsTab #oddsScheduleRows .fury-odds-match-card{min-width:0;max-width:100%;margin:0}
+#oddsTab #oddsScheduleRows .fo-crest{display:flex;align-items:center;justify-content:center;min-width:0}
+#oddsTab #oddsScheduleRows .fo-card-info{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;margin-top:9px;font-size:10px;color:#d4d6ec}
+#oddsTab .fo-book{padding:4px 8px;background:#8d71f626;color:white;border:1px solid #b4a2ff70;border-radius:6px;font-weight:750;font-size:11px}
+#oddsTab .fo-model-meta{font-size:10px;color:#d4d6ec;text-align:right;overflow-wrap:anywhere}
+#oddsTab .fo-market-columns,#oddsTab .fo-market-row{display:grid;grid-template-columns:minmax(0,1fr) 57px 95px;gap:6px;align-items:center;min-width:0}
+#oddsTab .fo-market-columns{padding:4px 6px 7px;font-size:10px;font-weight:800;color:#a9aec7;text-transform:uppercase;letter-spacing:.25px;border-bottom:1px solid #303449}
+#oddsTab .fo-market-columns>span:not(:first-child){text-align:right}
+#oddsTab .fo-market{border-bottom:1px solid #303449;padding:7px 0 8px;min-width:0}
+#oddsTab .fo-market-title{font-size:11px;letter-spacing:.15px;font-weight:800;color:#bbaaff;margin:0 6px 4px;line-height:1.3;overflow-wrap:anywhere}
+#oddsTab .fo-market-row{font-size:12px;padding:4px 6px;border-radius:5px;line-height:1.2}
+#oddsTab .fo-market-row:nth-of-type(even){background:#1b1e2b}
+#oddsTab .fo-selection{color:#eff0f9;min-width:0;overflow-wrap:anywhere;font-weight:600}
+#oddsTab .fo-price{font-size:13px;color:#f3cb75;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#oddsTab .fo-prob{display:grid;gap:3px;text-align:right;color:#71e6c0;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#oddsTab .fo-prob strong{color:inherit!important;font-weight:800}
+#oddsTab .fo-prob-track{height:3px;background:#3b4053;border-radius:3px;overflow:hidden;display:block}
+#oddsTab .fo-prob-fill{display:block;height:100%;background:linear-gradient(90deg,#7954f5,#57d8b1);border-radius:3px}
+#oddsTab .fo-na{color:#8e94af!important}
+#oddsTab .fo-market-note{display:block;color:#a5a9bd;font-size:10px;margin:5px 6px 1px;line-height:1.35}
+#oddsTab .fo-extra-markets{margin:8px 0 9px;border:1px solid #363b51;border-radius:9px;min-width:0;background:#191c2a}
+#oddsTab .fo-extra-markets>summary{cursor:pointer;padding:10px 8px;font-size:12px;font-weight:750;color:#d4c8ff;line-height:1.3}
+#oddsTab .fo-extra-list{padding:0 4px 5px}
+#oddsTab .fo-analyze{width:100%;margin:0;padding:10px 8px;min-height:38px;border-radius:9px;background:#232639;color:#e9e8fa;border:1px solid #47415e;font-size:12px;font-weight:750;cursor:pointer}
+#oddsTab .fo-analyze:hover{border-color:#a995ff;color:white}
+#oddsTab .fo-card-toolbar{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin:12px 0 2px}
+#oddsTab .fo-card-toolbar #oddsSummary{margin:0;min-width:0;font-size:12px}
+#oddsTab #oddsExpandAll{color:#d4c8ff;background:#242538;border:1px solid #514777;border-radius:7px;padding:7px 10px;font-size:11px;font-weight:750;cursor:pointer}
+#oddsTab .fo-empty{grid-column:1/-1;color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:10px}
+#oddsTab .fo-feed-note{font-size:11px;color:var(--muted);line-height:1.5;margin:9px 0 14px}
+#oddsTab .fo-model-settings{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0;padding:7px 8px;border:1px solid var(--line);border-radius:8px;font-size:11px}
+#oddsTab .fo-model-settings label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);white-space:nowrap}
+#oddsTab .fo-model-settings select{font-size:11px!important;padding:4px;min-width:0;width:auto;min-height:27px}
+#oddsTab .fo-model-settings input{width:auto!important;height:16px;min-height:0;accent-color:#7954f5}
+html[data-fury-theme=light] body #oddsTab #oddsScheduleRows article.fury-odds-match-card{background:#f8f8fd!important;color:#222638!important;border-color:#ccd0df!important}
+html[data-fury-theme=light] #oddsTab .fo-market{border-color:#d9dce8}
+html[data-fury-theme=light] #oddsTab .fo-market-columns{color:#545a70;border-color:#d9dce8}
+html[data-fury-theme=light] #oddsTab .fo-market-title{color:#6145b9}
+html[data-fury-theme=light] #oddsTab .fo-market-row:nth-of-type(even){background:#eeeff8}
+html[data-fury-theme=light] #oddsTab .fo-selection{color:#222638}
+html[data-fury-theme=light] #oddsTab .fo-price{color:#8b5c00}
+html[data-fury-theme=light] #oddsTab .fo-prob{color:#08775a}
+html[data-fury-theme=light] #oddsTab .fo-prob-track{background:#d7d9e6}
+html[data-fury-theme=light] #oddsTab :is(.fo-na,.fo-market-note){color:#636b82!important}
+html[data-fury-theme=light] #oddsTab :is(.fo-extra-markets,.fo-analyze,#oddsExpandAll){background:#eeeafc;color:#4d3496;border-color:#d5cbee}
+html[data-fury-theme=light] #oddsTab .fo-extra-markets>summary{color:#4d3496}
+html[data-fury-theme=light] #oddsTab .fo-model-meta{color:#e7e5ff!important}
+@media(max-width:650px){
+ #oddsTab #oddsScheduleRows{grid-template-columns:minmax(0,1fr);gap:10px}
+ #oddsTab .fo-market-columns,#oddsTab .fo-market-row{grid-template-columns:minmax(0,1fr) 51px 80px;gap:5px}
+ #oddsTab .fo-market-row{font-size:11px}
+ #oddsTab .fo-market-columns{font-size:9px}
+ #oddsTab .fo-price{font-size:12px}
+ #oddsTab .fo-card-info{font-size:10px}
+}
+</style>
+</body></html>
