@@ -1708,7 +1708,7 @@ html[data-fury-theme=light] #oddsTab .fo-compare{color:#354bb0}
 <main class="app-shell">
 <div class="app-content"><div class="status" id="loadStatus" role="status">Loading your private Supabase statistics...</div>
 <div class="fury-legacy-back-link" style="margin:8px 0 16px"><a href="./index.html" style="color:#66cfff;text-decoration:none;font-weight:750">← All tools</a></div><nav aria-label="Dashboard sections" class="tabs"><button data-tab="dashboard">Dashboard</button><button data-tab="schedule">Schedule</button><button data-tab="livebets">Live Bets</button><button data-tab="matchai">Projections</button><button data-tab="match">Match AI</button><button data-tab="montecarlo">Match Simulator</button><button data-tab="players">Player Props</button><button class="active" data-tab="teams">Team Stats</button><button data-tab="parlay" type="button">Parlay Builder <span id="furyParlayBadge">0</span></button><button data-tab="odds">Odds</button><button data-tab="rankings" type="button">Rankings</button></nav>
-<section id="livebetsTab" class="hidden"><div class="panel"><button style="float:right" id="flrefresh">Refresh</button><h2>Live Bets</h2><b id="flstatus" role="status"></b><p>ESPN · Live projections · 30s refresh · 7 leagues</p>
+<section id="livebetsTab" class="hidden"><div class="panel"><div style="float:right;display:flex;gap:6px;flex-wrap:wrap"><button id="flcollapse" disabled>Collapse all</button><button id="flrefresh">Refresh</button></div><h2>Live Bets</h2><b id="flstatus" role="status"></b><p>ESPN · Live &amp; halftime · 30s refresh · Tap a match to expand</p>
 <details><summary>Projection method</summary>Final expected counts = observed counts plus predicted remaining counts, using historical FURY fixture rates blended with live pace. Goals use observed xG where reported, otherwise actual goals with a stronger historical weight. If historical rates are unavailable, explicitly labeled generic match baselines are used (goals 1.45/1.20; SOT 4.5/3.8; corners 5.2/4.5). Missing live counts are not treated as zero. Over/Under probabilities use a Poisson distribution of remaining counts. Regulation 90 minutes only; these experimental estimates are not calibrated guarantees.</details></div><div id="flgames"></div></section><section id="scheduleTab" class="hidden"><div class="panel"><div class="scheduleControls"><label>From<input type="date" id="scheduleFrom"></label><label>To<input type="date" id="scheduleTo"></label><button type="button" id="scheduleApply">Apply dates</button></div><div id="scheduleLeaguePills" aria-label="Select leagues"><div class="scheduleBulk"><label class="scheduleLeaguePill" style="--series:#e2a83c"><input type="checkbox" id="scheduleAll" checked>Select All</label></div><div id="scheduleLeagues"><label class="scheduleLeaguePill" style="--series:#a78bfa"><input type="checkbox" value="premier_league" checked>Premier League</label><label class="scheduleLeaguePill" style="--series:#f87171"><input type="checkbox" value="laliga" checked>La Liga</label><label class="scheduleLeaguePill" style="--series:#38bdf8"><input type="checkbox" value="bundesliga" checked>Bundesliga</label><label class="scheduleLeaguePill" style="--series:#34d399"><input type="checkbox" value="serie_a" checked>Serie A</label><label class="scheduleLeaguePill" style="--series:#fb923c"><input type="checkbox" value="ligue_1" checked>Ligue 1</label><label class="scheduleLeaguePill" style="--series:#f472b6"><input type="checkbox" value="liga_mx" checked>Liga MX</label><label class="scheduleLeaguePill" style="--series:#818cf8"><input type="checkbox" value="champions_league" checked>Champions League</label></div></div><small class="hint">Up to 31 days. Historical predictions are recalculated using available model data; not archived pre-match forecasts.</small></div><div class="dashVenue"><label for="dashVenueToggle"><input checked="" id="dashVenueToggle" role="switch" type="checkbox"/><span>Home/Away</span></label><select id="dashSample" aria-label="Match sample" style="border-radius:7px;padding:4px;color:inherit;background:var(--panel)"><option value="5">Last 5</option><option value="10" selected>Last 10</option><option value="0">All</option></select><small id="dashVenueHint">Home team: home games · Away team: away games · selected dates</small></div><section id="todayPred"><header><h2>Schedule predictions</h2><span id="todayStatus" role="status">Loading…</span></header><div id="fgauges"></div><small>Final matches only · SOT and corners must reach the projected total rounded down. Totals grades the displayed goals pick. Missing data excluded.</small><div aria-live="polite" id="dailyAccuracy"><span>Prediction Score</span><strong class="na">—</strong><small>0 completed matches scored</small></div><div aria-label="Filter today by league" class="predictionFilters" id="todayFilters"></div><div class="todayRow todayHead"><div class="todayMatchHead"><span>League / Match</span><span class="todayOddsHead">Odds</span><span class="todayWinHead">Win%</span></div><span><span class="goalLong">Prediction</span><span class="goalShort">Pred</span></span><span>Score</span><span title="Model total goals · target fair odds of at least 1.30"><span class="goalLong">Total Goals</span><span class="goalShort">Goals</span></span><span><span class="goalLong">Corners P/L</span><span class="goalShort">Corners</span></span><span title="Prediction Score">Pts</span></div><div id="todayRows"></div><footer><a href="./analytics.html?tab=matchai">View all projections ↗</a></footer></section><section class="panel" id="scheduleTrend"><h2>Match Prediction Accuracy Trend</h2><p class="hint">Daily average by league · completed matches only · Prediction Score · includes historical replays</p><div id="scheduleTrendSummary" class="trendSummary"></div><div id="scheduleTrendLegend"></div><div id="scheduleTrendPlot" style="overflow-x:auto"></div><details class="scheduleTrendDetails"><summary>Daily breakdown</summary><div id="scheduleTrendTable" style="overflow-x:auto"></div></details><p class="hint">Historical predictions are recalculated, not archived pre-match forecasts. Missing data is not counted as zero.</p></section></section><section id="dashboardTab" class="hidden"><div class="panel"><div class="team-section-head"><h2>Match predictions &amp; live scores</h2><button type="button" id="dashRefresh">Refresh</button></div><div id="dashStatus" class="hint">Loading fixtures…</div><div id="dashRows"></div><button type="button" onclick="showTab('matchai')">View all projections</button></div><button type="button" onclick="showTab('teams')">Team statistics</button></section><section id="teamsTab">
 <div class="player-hero"><div class="player-eyebrow">FURYSPORTS AI / TEAM INTELLIGENCE</div><h2>Team Performance Center</h2><p>Select a club to view its attacking and defensive performance against the league average.</p><span class="player-hero-tag">● Five leagues · Season 2026–27</span></div>
 <div class="panel player-filter-panel team-filter-panel"><div class="filter-heading"><div><span class="filter-eyebrow">TEAM INTELLIGENCE</span><h3>Explore team data</h3></div><span class="filter-chip">FILTERS</span></div><div aria-label="Team statistics venue" class="team-venue-bar" role="group"><span>Match venue</span><button aria-pressed="true" class="team-venue-btn active" data-venue="all" type="button">All</button><button aria-pressed="false" class="team-venue-btn" data-venue="home" type="button">Home</button><button aria-pressed="false" class="team-venue-btn" data-venue="away" type="button">Away</button><span class="hint" id="teamVenueNote">All matches</span></div><div class="controls"><label class="fury-context-league">League<select id="furyTeamLeague"><option value="laliga">🇪🇸 La Liga</option><option value="premier_league">🇬🇧 Premier League</option><option value="bundesliga">🇩🇪 Bundesliga</option><option value="serie_a">🇮🇹 Serie A</option><option value="ligue_1">🇫🇷 Ligue 1</option><option value="liga_mx">🇲🇽 Liga MX</option></select></label><label>Team<select id="teamFilter"><option value="">Select team</option></select></label><label>Period<select id="teamPeriod"><option value="avg">Season average</option><option value="L5">Last 5</option><option value="L10">Last 10</option></select></label><label class="fury-obsolete-filter" hidden="">Ranking metric<select id="teamMetric"><option value="corners">Corners</option><option value="shots">Shots</option><option value="shots_on_target">Shots on target</option><option value="goals">Goals</option><option value="fouls">Fouls</option><option value="yellow_cards">Yellow cards</option><option value="red_cards">Red cards</option><option value="xg">Expected goals (xG)</option><option value="xg_diff">xG differential</option></select></label><label class="fury-obsolete-filter" hidden="">View<select id="teamDirection"><option value="for">Produced (For)</option><option value="against">Allowed (Against)</option></select></label><label>Find team<input autocomplete="off" id="teamSearch" placeholder="Search club name"/></label></div><p class="hint">Team metrics use the selected period and venue. Green is better than the league average; red is worse.</p></div>
@@ -5131,56 +5131,118 @@ function flTeam(t){
  if(url){const im=el('img','');im.alt='';im.onerror=()=>im.remove();im.src=url;badge.append(im)}
  box.append(badge,el('b','',t.team.shortDisplayName||t.team.displayName));return box
 }
+// ESPN sometimes represents the break as HALFTIME, HT, INTERMISSION, or END_PERIOD.
+function flMatchState(status,outerStatus){
+ const candidates=[status,outerStatus].filter(Boolean);
+ const fields=st=>[st?.type?.name,st?.type?.description,st?.type?.detail,st?.type?.shortDetail,st?.displayClock].map(v=>String(v||'').trim());
+ const text=st=>fields(st).join(' ');
+ const excluded=st=>st?.type?.completed===true||/suspend|delay|postpon|abandon|cancel|penalt|extra[ _-]?time|full[ _-]?time|STATUS_FINAL|^final$/i.test(text(st))||Number(st.period)>2;
+ if(!candidates.length||excluded(candidates[0]))return null;
+ const half=st=>{
+  if(excluded(st))return false;
+  const words=fields(st);
+  return words.some(v=>/half[ _-]?time|^HT$|^STATUS_HT$|intermission/i.test(v))||
+   (Number(st.period)===1&&words.some(v=>/end[ _-]?period|end[ _-]?(of[ _-]?)?first[ _-]?half|end[ _-]?1st[ _-]?half/i.test(v)));
+ };
+ const ht=candidates.find(half);
+ if(ht)return {halfTime:true,clock:'HT',minute:45};
+ const st=candidates.find(v=>!excluded(v)&&String(v?.type?.state||'').toLowerCase()==='in');
+ if(!st)return null;
+ const raw=String(st.displayClock||st.type?.shortDetail||st.type?.detail||'').trim();
+ const match=raw.match(/^(\d{1,3})(?:\s*[:′'+]|\s*$)/);
+ const minute=match?Number(match[1]):typeof st.clock==='number'&&Number.isFinite(st.clock)&&st.clock>=0?Math.floor(st.clock/60):NaN;
+ return {halfTime:false,clock:raw||'—',minute};
+}
+const flDetailPending=new Map();
+const flCollapse=document.getElementById('flcollapse');
+function flUpdateCollapse(){
+ if(flCollapse)flCollapse.disabled=![...liveRoot.children].some(c=>c.open);
+}
+if(flCollapse)flCollapse.onclick=()=>{for(const card of liveRoot.children)card.open=false;flUpdateCollapse()};
+function flRefreshDetails(g){
+ if(!g||!activeLive()||document.hidden||Date.now()-g.at>90000)return Promise.resolve();
+ const key=g.id+'|'+g.at;
+ if(flDetailPending.has(key))return flDetailPending.get(key);
+ const redraw=()=>{if(activeLive()&&liveRows.some(row=>row===g))drawLive()};
+ const task=Promise.allSettled([flLoadBaselines([g],redraw),loadCorners(g).then(redraw),...[g.h,g.a].map(t=>fetchAdvancedSide(g,t).then(redraw))]).then(redraw).finally(()=>flDetailPending.delete(key));
+ flDetailPending.set(key,task);
+ return task;
+}
 function populate(card,g){
- const view=card.querySelector('.flview'),res=card.querySelector('.flresult');
+ const summary=card.querySelector('.flrow'),view=card.querySelector('.flview'),res=card.querySelector('.flresult');
+ const stale=Date.now()-g.at>90000;
+ const rowKey=JSON.stringify([g.league,g.score,g.clock,g.halfTime,stale,g.h.team.id,g.a.team.id]);
+ if(card._rowKey!==rowKey){
+  card._rowKey=rowKey;
+  const league=el('small','flrowleague',g.league),home=flTeam(g.h),away=flTeam(g.a);
+  home.classList.add('flrowhome');away.classList.add('flrowaway');
+  const middle=el('div','flrowscore'),status=el('span','flrowstatus'+(g.halfTime?' flhalf':'')+(stale?' flrowstale':''),stale?'STALE':g.halfTime?'HT':'● '+(g.clock||'LIVE'));
+  middle.append(el('b','',g.score.replace('–',' – ')),status);
+  const arrow=el('span','flrowarrow','');arrow.setAttribute('aria-hidden','true');
+  summary.replaceChildren(league,home,middle,away,arrow);
+  summary.setAttribute('aria-label',g.title+', '+g.score+', '+(stale?'stale feed':g.halfTime?'half time':g.clock||'live')+'. Expand or collapse match details');
+ }
+ if(!card.open)return;
  const model=flLiveModel(g),values=flLiveValues(g),statsStatus=flStatsStatus(g);
  const key=JSON.stringify([g.at,model,values,statsStatus,g.goalEvents]);
  if(card._key===key)return;card._key=key;
- const top=el('div','fltop',g.league),pitch=el('div','flpitch'),mid=el('div','flmid',g.score.replace('–',' – '));
- top.append(el('span','flclock',Date.now()-g.at>90000?'STALE':'● LIVE  '+(g.clock||'—')));
- mid.append(el('small','','LIVE SCORE'));pitch.append(flTeam(g.h),mid,flTeam(g.a));view.replaceChildren(top,pitch);
+ view.replaceChildren(el('div','flcap','LIVE MATCH STATISTICS'));
  flDrawStats(view,g,values,statsStatus);flRenderProjections(res,g,model);
 }
 function drawLive(){
  const old=new Map([...liveRoot.children].map(c=>[c.dataset.event,c]));
  for(const g of liveRows){
   let card=old.get(String(g.id));old.delete(String(g.id));
-  if(!card){card=el('article','flcard');card.dataset.event=g.id;card.append(el('div','flview'),el('div','flresult'));liveRoot.append(card)}
-  populate(card,g)
+  if(!card){
+   card=el('details','flcard');card.dataset.event=g.id;
+   const summary=el('summary','flrow'),body=el('div','fldetailbody');
+   body.append(el('div','flview'),el('div','flresult'));card.append(summary,body);
+   card.addEventListener('toggle',()=>{
+    flUpdateCollapse();
+    if(!card.open)return;
+    const match=liveRows.find(row=>row.id===card.dataset.event);
+    if(match){populate(card,match);void flRefreshDetails(match)}
+   });
+   liveRoot.append(card);
+  }
+  populate(card,g);
  }
  for(const card of old.values())card.remove();
+ flUpdateCollapse();
 }
-let flOddsSequence=0;
+let flLiveSequence=0;
 async function scanLive(){
  if(scanning||!activeLive()||document.hidden)return;
  scanning=true;liveStatus.textContent='Checking live matches…';
- const sequence=++flOddsSequence;
+ const sequence=++flLiveSequence;
  const prior=new Map(liveRows.map(g=>[g.id,g]));
+ const entries=Object.entries(leagues);
  try{
- const list=await Promise.allSettled(Object.entries(leagues).map(async([key,slug])=>{
- const j=await scoreboard(slug,local(new Date()));
- return j.events.flatMap(x=>{
- const c=x.competitions?.[0],st=c?.status||x.status;
- if(st?.type?.state!=='in'||st.period>2||/suspend|delay|postpon|abandon|penalt|extra time/i.test(st.type.name||''))return [];
- const h=c.competitors.find(t=>t.homeAway==='home'),a=c.competitors.find(t=>t.homeAway==='away');
- if(!h||!a)return [];
- const score=h.score+'–'+a.score,at=Date.now(),id=String(x.id),prev=prior.get(id);
- const g={at,event:{id},id,slug,key,kickoff:Date.parse(c.date||x.date||''),espnId:id,h,a,live:true,score,scoreChangedAt:prev&&prev.score!==score?at:(prev?.scoreChangedAt||0),goals:/^\d+–\d+$/.test(score)?+h.score+ +a.score:NaN,title:h.team.displayName+' vs '+a.team.displayName,league:labels[key],clock:st.displayClock||st.type.detail,minute:/half.?time|^HT$/i.test(String(st.type.shortDetail||'')+' '+String(st.type.name||''))?45:(Number.isFinite(parseInt(st.displayClock))?parseInt(st.displayClock):NaN),sot:sotTotal(h,a),corners:cornerTotal(h,a),liveCard:true};
- if(prev&&prev.score===g.score){g.stats=prev.stats;g.statsAt=prev.statsAt;g.goalEvents=prev.goalEvents;g.statsError=prev.statsError}
- g.baseline=prev?.baseline??flBaselineCache.get(g.id)?.model??null;
- return [g]
- })
+ const list=await Promise.allSettled(entries.map(async([key,slug])=>{
+  const j=await scoreboard(slug,local(new Date()));
+  return j.events.flatMap(x=>{
+   const c=x.competitions?.[0],state=flMatchState(c?.status,x.status);
+   if(!c||!state)return [];
+   const h=c.competitors?.find(t=>t.homeAway==='home'),a=c.competitors?.find(t=>t.homeAway==='away');
+   if(!h||!a||x.id==null)return [];
+   const score=h.score+'–'+a.score,at=Date.now(),id=String(x.id),prev=prior.get(id);
+   const g={at,event:{id},id,slug,key,kickoff:Date.parse(c.date||x.date||''),espnId:id,h,a,live:true,score,scoreChangedAt:prev&&prev.score!==score?at:(prev?.scoreChangedAt||0),goals:/^\d+–\d+$/.test(score)?+h.score+ +a.score:NaN,title:h.team.displayName+' vs '+a.team.displayName,league:labels[key],clock:state.clock,halfTime:state.halfTime,minute:state.minute,sot:sotTotal(h,a),corners:cornerTotal(h,a),liveCard:true};
+   if(prev&&prev.score===g.score){g.stats=prev.stats;g.statsAt=prev.statsAt;g.goalEvents=prev.goalEvents;g.statsError=prev.statsError}
+   g.baseline=prev?.baseline??flBaselineCache.get(g.id)?.model??null;
+   return [g]
+  });
  }));
- liveRows=[...new Map(list.flatMap(r=>r.value||[]).map(g=>[g.id,g])).values()];updated=Date.now();
+ const rows=list.flatMap((r,i)=>r.status==='fulfilled'?r.value:[...prior.values()].filter(g=>g.key===entries[i][0]&&Date.now()-g.at<=180000));
+ liveRows=[...new Map(rows.map(g=>[g.id,g])).values()];updated=Date.now();
  const failed=list.filter(r=>r.status==='rejected').length;
- liveStatus.textContent=(failed===list.length?'ESPN feed unavailable':liveRows.length+' live matches'+(failed?' · '+failed+' leagues unavailable':''))+' · '+new Date().toLocaleTimeString();
+ const ht=liveRows.filter(g=>g.halfTime).length;
+ liveStatus.textContent=(failed===list.length?'ESPN feed unavailable · '+liveRows.length+' last known matches':liveRows.length+' active matches'+(ht?' · '+ht+' at half time':'')+(failed?' · '+failed+' leagues unavailable':''))+' · '+new Date().toLocaleTimeString();
  drawLive();
- // Start prices and supplemental ESPN stats together; neither is gated by model eligibility.
- const redraw=()=>{if(sequence===flOddsSequence&&activeLive())drawLive()};
- await Promise.allSettled([flLoadBaselines(liveRows,redraw),...liveRows.flatMap(g=>[
-  loadCorners(g).then(redraw),
-  ...[g.h,g.a].map(t=>fetchAdvancedSide(g,t).then(redraw))
- ])]);
+ // Scoreboard refresh is not blocked by expensive details for other games.
+ if(sequence===flLiveSequence&&activeLive()){
+  const expanded=new Set([...liveRoot.children].filter(c=>c.open).map(c=>c.dataset.event));
+  for(const g of liveRows)if(expanded.has(g.id))void flRefreshDetails(g);
+ }
  }finally{scanning=false}
 }
 window.furyScanLive=scanLive;
@@ -5848,4 +5910,39 @@ html[data-fury-theme="light"] .flstatHome{color:#6c42bb}html[data-fury-theme="li
 .flquote{display:grid;justify-items:center;min-width:0;padding:5px 3px;border:1px solid var(--line);border-radius:8px}
 .flquote b{font-size:14px}.flquoteNote{margin-top:3px}
 html[data-fury-theme="light"] .flpay b{color:#087858}html[data-fury-theme="light"] .flclock{color:#ac1745}
+/* Compact live match accordion, scoped to Live Bets. */
+#flgames{display:flex!important;flex-direction:column;gap:8px;align-items:stretch}
+#flgames .flcard{width:100%;max-width:none;min-width:0;border-radius:12px}
+#flgames .flrow{display:grid;grid-template-columns:minmax(95px,1fr) minmax(0,1.8fr) 94px minmax(0,1.8fr) 22px;gap:10px;align-items:center;min-height:58px;padding:10px 14px;cursor:pointer;list-style:none;background:radial-gradient(ellipse at 50% 0%,#8056ee1b,transparent 80%);font-size:13px}
+#flgames .flrow::-webkit-details-marker{display:none}
+#flgames .flrow::marker{content:""}
+#flgames .flrow:focus-visible{outline:2px solid #ac91ff;outline-offset:-3px}
+#flgames .flrow:hover{background:#8a7ccd18}
+#flgames .flrow .flteam{display:flex;align-items:center;gap:7px;min-width:0;line-height:1.15;text-align:left}
+#flgames .flrow .flteam b{min-width:0;overflow-wrap:anywhere}
+#flgames .flrow .flrowhome{justify-content:flex-end;text-align:right;flex-direction:row-reverse}
+#flgames .flrow .flbadge{width:28px;height:28px;flex:0 0 28px;margin:0;font-size:9px}
+#flgames .flrow .flbadge img{padding:3px}
+#flgames .flrowscore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-variant-numeric:tabular-nums;line-height:1}
+#flgames .flrowscore>b{font-size:21px;white-space:nowrap}
+#flgames .flrowstatus{color:#ff7892;background:#f83d6617;border-radius:12px;padding:3px 7px;font-size:11px;white-space:nowrap}
+#flgames .flrowstatus.flhalf{color:#ffc36d;background:#f7b34d24}
+#flgames .flrowstatus.flrowstale{color:var(--muted);background:#8588b020}
+#flgames .flrowleague{line-height:1.2;overflow-wrap:anywhere}
+#flgames .flrowarrow{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);justify-self:center;transition:transform .15s ease}
+#flgames .flcard[open]>.flrow .flrowarrow{transform:rotate(225deg)}
+#flgames .fldetailbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);gap:12px;padding:14px}
+#flgames .flview,#flgames .flresult{min-width:0;padding:0;background:none}
+#flgames .flcard:not([open])>.fldetailbody{display:none}
+html[data-fury-theme="light"] #flgames .flrowstatus{color:#ac1745}
+html[data-fury-theme="light"] #flgames .flrowstatus.flhalf{color:#92600c}
+@media(max-width:700px){
+ #flgames .flrow{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr) 14px;gap:5px;padding:8px 9px;min-height:62px}
+ #flgames .flrowleague{grid-column:1/-1;font-size:10px;line-height:1; margin-bottom:1px}
+ #flgames .flrow .flteam{gap:4px;font-size:11px}
+ #flgames .flrow .flbadge{width:23px;height:23px;flex-basis:23px}
+ #flgames .flrowscore>b{font-size:19px}
+ #flgames .flrowstatus{font-size:10px}
+ #flgames .fldetailbody{grid-template-columns:minmax(0,1fr);padding:12px}
+}
 </style></body></html>
