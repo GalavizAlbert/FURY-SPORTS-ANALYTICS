@@ -4836,6 +4836,7 @@ html:not([data-fury-theme="light"]) #matchaiTab .fury-matchai-card:hover {border
       g.stats=[h,a];g.statsAt=Date.now();
      }
      g.goalEvents=goalEvents(j,g);
+     g.summaryRedCards=flReadRedCards(g,[h,a],[j.keyEvents,j.header?.competitions?.[0]?.details,j.plays],pair);
     }
     g.corners=cornerTotal(h,a)??g.corners;g.sot=sotTotal(h,a)??g.sot;
     success=!!(h||a);if(success)break;
@@ -5099,8 +5100,57 @@ function goalEvents(data,g){
  }).sort((a,b)=>(Number(a.clock?.value)||0)-(Number(b.clock?.value)||0));
 }
 
+// Red-card totals are matched to the event's home/away ESPN team IDs.
+function flRedTotal(team){
+ const metric={keys:['redCards','totalRedCards','redCard']};
+ const stat=actualMetric(team,metric);
+ if(stat!==null)return stat;
+ const raw=team?.redCards;
+ if((typeof raw==='number'||typeof raw==='string')&&/^\d+$/.test(String(raw).trim()))return Number(raw);
+ return null;
+}
+function flRedEvents(events,teamId){
+ if(!Array.isArray(events))return null;
+ const seen=new Set();
+ for(const e of events){
+  if(!e||String(e.team?.id??e.teamId??'')!==String(teamId))continue;
+  const label=[e.type?.text,e.type?.type,e.type?.name,typeof e.type==='string'?e.type:''].filter(Boolean).join(' ');
+  if(/rescind|overturn|cancel|disallow|review/i.test(label)||e.overturned===true)continue;
+  if(!(e.redCard===true||e.yellowRedCard===true||/red[ _-]*card|second[ _-]*yellow/i.test(label)))continue;
+  const key=e.id??[e.clock?.displayValue??e.clock?.value,e.athletesInvolved?.[0]?.id??e.participants?.[0]?.athlete?.id,e.shortText??e.text??label].join('|');
+  seen.add(String(key));
+ }
+ return seen.size||null;
+}
+function flReadRedCards(g,teamStats,lists=[],alternates=[]){
+ return [g.h,g.a].map((team,i)=>{
+  const id=team.team.id;
+  const alt=Array.isArray(alternates)?alternates.find(t=>String(t.team?.id)===String(id)):null;
+  const stat=flRedTotal(teamStats?.[i])??flRedTotal(alt);
+  if(stat!==null)return stat;
+  const counts=lists.map(list=>flRedEvents(list,id)).filter(n=>n!==null);
+  // Different ESPN lists can describe the same dismissal; do not add them together.
+  return counts.length?Math.max(...counts):null;
+ });
+}
+function flLiveRedCards(g){
+ return [g.h,g.a].map((team,i)=>{
+  const adv=advancedCache.get(advancedKey(g,team));
+  const advanced=adv&&adv.at>=g.at?flRedTotal(adv.data):null;
+  return g.summaryRedCards?.[i]??g.scoreboardRedCards?.[i]??advanced??g.priorRedCards?.[i]??null;
+ });
+}
+function flRedBadge(count,team){
+ const slot=el('span','flredslot');
+ if(Number.isInteger(count)&&count>0){
+  const badge=el('span','flredcard',count>1?String(count):'');
+  badge.title=team+' · '+count+' red card'+(count===1?'':'s');
+  badge.setAttribute('aria-label',badge.title);slot.append(badge);
+ }
+ return slot;
+}
 function flLiveValues(g){
- return metrics.map(metric=>({metric,sides:[g.h,g.a].map((t,i)=>{
+ return metrics.map(metric=>({metric,sides:metric.label==='Red cards'?flLiveRedCards(g):[g.h,g.a].map((t,i)=>{
   const advanced=advancedCache.get(advancedKey(g,t))?.data;
   const av=actualMetric(advanced,metric),sv=actualMetric(g.stats?.[i],metric),bv=actualMetric(t,metric);
   return metric.advanced?(av??sv??bv):(sv??av??bv);
@@ -5161,28 +5211,38 @@ function flUpdateCollapse(){
  if(flCollapse)flCollapse.disabled=![...liveRoot.children].some(c=>c.open);
 }
 if(flCollapse)flCollapse.onclick=()=>{for(const card of liveRoot.children)card.open=false;flUpdateCollapse()};
+// The compact score needs card updates even if details stay collapsed.
+function flRefreshSummary(g){
+ if(!g||!activeLive()||document.hidden||Date.now()-g.at>90000)return Promise.resolve();
+ if(!g._summaryTask)g._summaryTask=loadCorners(g).finally(()=>{if(activeLive()&&liveRows.some(row=>row===g))drawLive()});
+ return g._summaryTask;
+}
 function flRefreshDetails(g){
  if(!g||!activeLive()||document.hidden||Date.now()-g.at>90000)return Promise.resolve();
  const key=g.id+'|'+g.at;
  if(flDetailPending.has(key))return flDetailPending.get(key);
  const redraw=()=>{if(activeLive()&&liveRows.some(row=>row===g))drawLive()};
- const task=Promise.allSettled([flLoadBaselines([g],redraw),loadCorners(g).then(redraw),...[g.h,g.a].map(t=>fetchAdvancedSide(g,t).then(redraw))]).then(redraw).finally(()=>flDetailPending.delete(key));
+ const task=Promise.allSettled([flLoadBaselines([g],redraw),flRefreshSummary(g),...[g.h,g.a].map(t=>fetchAdvancedSide(g,t).then(redraw))]).then(redraw).finally(()=>flDetailPending.delete(key));
  flDetailPending.set(key,task);
  return task;
 }
 function populate(card,g){
  const summary=card.querySelector('.flrow'),view=card.querySelector('.flview'),res=card.querySelector('.flresult');
  const stale=Date.now()-g.at>90000;
- const rowKey=JSON.stringify([g.league,g.score,g.clock,g.halfTime,stale,g.h.team.id,g.a.team.id]);
+ const reds=flLiveRedCards(g);
+ const rowKey=JSON.stringify([g.league,g.score,g.clock,g.halfTime,stale,g.h.team.id,g.a.team.id,reds]);
  if(card._rowKey!==rowKey){
   card._rowKey=rowKey;
   const league=el('small','flrowleague',g.league),home=flTeam(g.h),away=flTeam(g.a);
   home.classList.add('flrowhome');away.classList.add('flrowaway');
   const middle=el('div','flrowscore'),status=el('span','flrowstatus'+(g.halfTime?' flhalf':'')+(stale?' flrowstale':''),stale?'STALE':g.halfTime?'HT':'● '+(g.clock||'LIVE'));
-  middle.append(el('b','',g.score.replace('–',' – ')),status);
+  const scoreline=el('div','flscoreline');
+  scoreline.append(flRedBadge(reds[0],g.h.team.displayName),el('b','',g.score.replace('–',' – ')),flRedBadge(reds[1],g.a.team.displayName));
+  middle.append(scoreline,status);
   const arrow=el('span','flrowarrow','');arrow.setAttribute('aria-hidden','true');
   summary.replaceChildren(league,home,middle,away,arrow);
-  summary.setAttribute('aria-label',g.title+', '+g.score+', '+(stale?'stale feed':g.halfTime?'half time':g.clock||'live')+'. Expand or collapse match details');
+  const cardLabel=reds.map((n,i)=>n>0?', '+[g.h,g.a][i].team.displayName+' '+n+' red card'+(n===1?'':'s'):'').join('');
+  summary.setAttribute('aria-label',g.title+', '+g.score+cardLabel+', '+(stale?'stale feed':g.halfTime?'half time':g.clock||'live')+'. Expand or collapse match details');
  }
  if(!card.open)return;
  const model=flLiveModel(g),values=flLiveValues(g),statsStatus=flStatsStatus(g);
@@ -5229,6 +5289,8 @@ async function scanLive(){
    if(!h||!a||x.id==null)return [];
    const score=h.score+'–'+a.score,at=Date.now(),id=String(x.id),prev=prior.get(id);
    const g={at,event:{id},id,slug,key,kickoff:Date.parse(c.date||x.date||''),espnId:id,h,a,live:true,score,scoreChangedAt:prev&&prev.score!==score?at:(prev?.scoreChangedAt||0),goals:/^\d+–\d+$/.test(score)?+h.score+ +a.score:NaN,title:h.team.displayName+' vs '+a.team.displayName,league:labels[key],clock:state.clock,halfTime:state.halfTime,minute:state.minute,sot:sotTotal(h,a),corners:cornerTotal(h,a),liveCard:true};
+   g.scoreboardRedCards=flReadRedCards(g,[h,a],[c.details,c.plays,x.keyEvents]);
+   g.priorRedCards=prev?flLiveRedCards(prev):[null,null];
    if(prev&&prev.score===g.score){g.stats=prev.stats;g.statsAt=prev.statsAt;g.goalEvents=prev.goalEvents;g.statsError=prev.statsError}
    g.baseline=prev?.baseline??flBaselineCache.get(g.id)?.model??null;
    return [g]
@@ -5243,7 +5305,7 @@ async function scanLive(){
  // Scoreboard refresh is not blocked by expensive details for other games.
  if(sequence===flLiveSequence&&activeLive()){
   const expanded=new Set([...liveRoot.children].filter(c=>c.open).map(c=>c.dataset.event));
-  for(const g of liveRows)if(expanded.has(g.id))void flRefreshDetails(g);
+  for(const g of liveRows){void flRefreshSummary(g);if(expanded.has(g.id))void flRefreshDetails(g)}
  }
  }finally{scanning=false}
 }
@@ -5928,7 +5990,10 @@ html[data-fury-theme="light"] .flpay b{color:#087858}html[data-fury-theme="light
 #flgames .flrow .flbadge img{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;object-fit:contain}
 #flgames .flbadgefallback[hidden]{display:none!important}
 #flgames .flrowscore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-variant-numeric:tabular-nums;line-height:1}
-#flgames .flrowscore>b{font-size:21px;white-space:nowrap}
+#flgames .flscoreline{display:grid;grid-template-columns:10px max-content 10px;align-items:center;justify-content:center;gap:2px}
+#flgames .flscoreline>b{font-size:21px;white-space:nowrap}
+#flgames .flredslot{display:grid;place-items:center;min-width:10px;height:14px}
+#flgames .flredcard{display:flex;align-items:center;justify-content:center;width:9px;height:13px;background:#ff4059;border:1px solid #ff7c8c;border-radius:2px;color:#fff;font-size:8px;line-height:1;font-weight:900;box-sizing:border-box;box-shadow:0 0 4px #ff385744}
 #flgames .flrowstatus{color:#ff7892;background:#f83d6617;border-radius:12px;padding:3px 7px;font-size:11px;white-space:nowrap}
 #flgames .flrowstatus.flhalf{color:#ffc36d;background:#f7b34d24}
 #flgames .flrowstatus.flrowstale{color:var(--muted);background:#8588b020}
@@ -5949,7 +6014,8 @@ html[data-fury-theme="light"] #flgames .flrowstatus.flhalf{color:#92600c}
  #flgames .flrowaway{grid-column:3;grid-row:2}
  #flgames .flrow .flteam{gap:4px;font-size:11px}
  #flgames .flrow .flbadge{width:28px;height:28px;flex-basis:28px}
- #flgames .flrowscore>b{font-size:19px}
+ #flgames .flscoreline>b{font-size:19px}
+ #flgames .flscoreline{gap:1px}
  #flgames .flrowstatus{font-size:10px}
  #flgames .fldetailbody{grid-template-columns:minmax(0,1fr);padding:12px}
 }
