@@ -5126,9 +5126,11 @@ function flDrawStats(view,g,values,status){
  const foot=el('div','flstatsfoot');for(const line of status)foot.append(el('small','',line));view.append(foot);
 }
 function flTeam(t){
- const box=el('div','flteam'),badge=el('div','flbadge',t.team.abbreviation||t.team.displayName.slice(0,3).toUpperCase());
+ const box=el('div','flteam'),badge=el('div','flbadge');
+ const fallback=el('span','flbadgefallback',t.team.abbreviation||t.team.displayName.slice(0,3).toUpperCase());
+ badge.append(fallback);
  const url=t.team.logo||t.team.logos?.[0]?.href;
- if(url){const im=el('img','');im.alt='';im.onerror=()=>im.remove();im.src=url;badge.append(im)}
+ if(url){const im=el('img','');im.alt='';im.onload=()=>{fallback.hidden=true};im.onerror=()=>{im.remove();fallback.hidden=false};badge.append(im);im.src=url}
  box.append(badge,el('b','',t.team.shortDisplayName||t.team.displayName));return box
 }
 // ESPN sometimes represents the break as HALFTIME, HT, INTERMISSION, or END_PERIOD.
@@ -5913,23 +5915,25 @@ html[data-fury-theme="light"] .flpay b{color:#087858}html[data-fury-theme="light
 /* Compact live match accordion, scoped to Live Bets. */
 #flgames{display:flex!important;flex-direction:column;gap:8px;align-items:stretch}
 #flgames .flcard{width:100%;max-width:none;min-width:0;border-radius:12px}
-#flgames .flrow{display:grid;grid-template-columns:minmax(95px,1fr) minmax(0,1.8fr) 94px minmax(0,1.8fr) 22px;gap:10px;align-items:center;min-height:58px;padding:10px 14px;cursor:pointer;list-style:none;background:radial-gradient(ellipse at 50% 0%,#8056ee1b,transparent 80%);font-size:13px}
+#flgames .flrow{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,1.8fr) 72px minmax(0,1.8fr) minmax(80px,1fr);gap:6px;align-items:center;min-height:58px;padding:10px 14px;cursor:pointer;list-style:none;background:radial-gradient(ellipse at 50% 0%,#8056ee1b,transparent 80%);font-size:13px}
 #flgames .flrow::-webkit-details-marker{display:none}
 #flgames .flrow::marker{content:""}
 #flgames .flrow:focus-visible{outline:2px solid #ac91ff;outline-offset:-3px}
 #flgames .flrow:hover{background:#8a7ccd18}
 #flgames .flrow .flteam{display:flex;align-items:center;gap:7px;min-width:0;line-height:1.15;text-align:left}
 #flgames .flrow .flteam b{min-width:0;overflow-wrap:anywhere}
-#flgames .flrow .flrowhome{justify-content:flex-end;text-align:right;flex-direction:row-reverse}
-#flgames .flrow .flbadge{width:28px;height:28px;flex:0 0 28px;margin:0;font-size:9px}
-#flgames .flrow .flbadge img{padding:3px}
+#flgames .flrow .flrowhome{justify-content:flex-start;text-align:right;flex-direction:row-reverse}
+#flgames .flrow .flrowaway{justify-content:flex-start;text-align:left}
+#flgames .flrow .flbadge{width:36px;height:36px;flex:0 0 36px;margin:0;font-size:9px;background:transparent;border:0;border-radius:0;box-shadow:none;color:var(--muted)}
+#flgames .flrow .flbadge img{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;object-fit:contain}
+#flgames .flbadgefallback[hidden]{display:none!important}
 #flgames .flrowscore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-variant-numeric:tabular-nums;line-height:1}
 #flgames .flrowscore>b{font-size:21px;white-space:nowrap}
 #flgames .flrowstatus{color:#ff7892;background:#f83d6617;border-radius:12px;padding:3px 7px;font-size:11px;white-space:nowrap}
 #flgames .flrowstatus.flhalf{color:#ffc36d;background:#f7b34d24}
 #flgames .flrowstatus.flrowstale{color:var(--muted);background:#8588b020}
 #flgames .flrowleague{line-height:1.2;overflow-wrap:anywhere}
-#flgames .flrowarrow{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);justify-self:center;transition:transform .15s ease}
+#flgames .flrowarrow{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);justify-self:end;margin-right:4px;transition:transform .15s ease}
 #flgames .flcard[open]>.flrow .flrowarrow{transform:rotate(225deg)}
 #flgames .fldetailbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);gap:12px;padding:14px}
 #flgames .flview,#flgames .flresult{min-width:0;padding:0;background:none}
@@ -5937,10 +5941,14 @@ html[data-fury-theme="light"] .flpay b{color:#087858}html[data-fury-theme="light
 html[data-fury-theme="light"] #flgames .flrowstatus{color:#ac1745}
 html[data-fury-theme="light"] #flgames .flrowstatus.flhalf{color:#92600c}
 @media(max-width:700px){
- #flgames .flrow{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr) 14px;gap:5px;padding:8px 9px;min-height:62px}
- #flgames .flrowleague{grid-column:1/-1;font-size:10px;line-height:1; margin-bottom:1px}
+ #flgames .flrow{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:4px;padding:8px 9px;min-height:62px}
+ #flgames .flrowleague{grid-column:1/-1;grid-row:1;padding-right:20px;font-size:10px;line-height:1;margin-bottom:1px}
+ #flgames .flrowarrow{grid-column:3;grid-row:1;justify-self:end}
+ #flgames .flrowhome{grid-column:1;grid-row:2}
+ #flgames .flrowscore{grid-column:2;grid-row:2}
+ #flgames .flrowaway{grid-column:3;grid-row:2}
  #flgames .flrow .flteam{gap:4px;font-size:11px}
- #flgames .flrow .flbadge{width:23px;height:23px;flex-basis:23px}
+ #flgames .flrow .flbadge{width:28px;height:28px;flex-basis:28px}
  #flgames .flrowscore>b{font-size:19px}
  #flgames .flrowstatus{font-size:10px}
  #flgames .fldetailbody{grid-template-columns:minmax(0,1fr);padding:12px}
