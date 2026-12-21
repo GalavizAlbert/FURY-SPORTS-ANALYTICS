@@ -1710,7 +1710,7 @@ html[data-fury-theme=light] #oddsTab .fo-compare{color:#354bb0}
 <div class="fury-legacy-back-link" style="margin:8px 0 16px"><a href="./index.html" style="color:#66cfff;text-decoration:none;font-weight:750">← All tools</a></div><nav aria-label="Dashboard sections" class="tabs"><button data-tab="dashboard">Dashboard</button><button data-tab="schedule">Schedule</button><button data-tab="livebets">Live Bets</button><button data-tab="matchai">Projections</button><button data-tab="match">Match AI</button><button data-tab="montecarlo">Match Simulator</button><button data-tab="players">Player Props</button><button class="active" data-tab="teams">Team Stats</button><button data-tab="parlay" type="button">Parlay Builder <span id="furyParlayBadge">0</span></button><button data-tab="odds">Odds</button><button data-tab="rankings" type="button">Rankings</button></nav>
 <section id="livebetsTab" class="hidden"><div class="panel"><button style="float:right" id="flrefresh">Refresh</button><h2>Live Bets</h2><b id="flstatus" role="status"></b><p id="flfeedstatus" role="status" style="margin:5px 0;font-size:12px">Bookmakers: checking…</p><p>ESPN · Kalshi / DraftKings · 30s refresh · 7 leagues</p>
 <label>Stake <input id="flstake" type="number" min="0.01" step="0.01" value="100" style="width:105px"> units</label>
-<p>Odds are shown from kickoff. Only verified, recent in-play quotes enter the model; saved prices are reference only. ESPN xG appears when available.</p>
+<p>Odds are shown from kickoff. Only verified, recent in-play quotes enter the model; saved prices are reference only. Live team statistics use the same ESPN summary and advanced feed as the Dashboard.</p>
 <details><summary>How picks are ranked</summary>Experimental Poisson model for minutes 10–89. Time, goals, shots on target and corners adjust a 2.65-goal baseline. Each side shows its highest available price. Best bet means the highest estimated return per unit (probability × decimal price − 1) among quotes at least 3 percentage points above break-even. Prices expire after 90 seconds or a score change. Bookmaker snapshots are read without forcing a provider refresh. Regulation time only. Stats can lag and probabilities are uncalibrated.</details></div><div id="flgames"></div></section><section id="scheduleTab" class="hidden"><div class="panel"><div class="scheduleControls"><label>From<input type="date" id="scheduleFrom"></label><label>To<input type="date" id="scheduleTo"></label><button type="button" id="scheduleApply">Apply dates</button></div><div id="scheduleLeaguePills" aria-label="Select leagues"><div class="scheduleBulk"><label class="scheduleLeaguePill" style="--series:#e2a83c"><input type="checkbox" id="scheduleAll" checked>Select All</label></div><div id="scheduleLeagues"><label class="scheduleLeaguePill" style="--series:#a78bfa"><input type="checkbox" value="premier_league" checked>Premier League</label><label class="scheduleLeaguePill" style="--series:#f87171"><input type="checkbox" value="laliga" checked>La Liga</label><label class="scheduleLeaguePill" style="--series:#38bdf8"><input type="checkbox" value="bundesliga" checked>Bundesliga</label><label class="scheduleLeaguePill" style="--series:#34d399"><input type="checkbox" value="serie_a" checked>Serie A</label><label class="scheduleLeaguePill" style="--series:#fb923c"><input type="checkbox" value="ligue_1" checked>Ligue 1</label><label class="scheduleLeaguePill" style="--series:#f472b6"><input type="checkbox" value="liga_mx" checked>Liga MX</label><label class="scheduleLeaguePill" style="--series:#818cf8"><input type="checkbox" value="champions_league" checked>Champions League</label></div></div><small class="hint">Up to 31 days. Historical predictions are recalculated using available model data; not archived pre-match forecasts.</small></div><div class="dashVenue"><label for="dashVenueToggle"><input checked="" id="dashVenueToggle" role="switch" type="checkbox"/><span>Home/Away</span></label><select id="dashSample" aria-label="Match sample" style="border-radius:7px;padding:4px;color:inherit;background:var(--panel)"><option value="5">Last 5</option><option value="10" selected>Last 10</option><option value="0">All</option></select><small id="dashVenueHint">Home team: home games · Away team: away games · selected dates</small></div><section id="todayPred"><header><h2>Schedule predictions</h2><span id="todayStatus" role="status">Loading…</span></header><div id="fgauges"></div><small>Final matches only · SOT and corners must reach the projected total rounded down. Totals grades the displayed goals pick. Missing data excluded.</small><div aria-live="polite" id="dailyAccuracy"><span>Prediction Score</span><strong class="na">—</strong><small>0 completed matches scored</small></div><div aria-label="Filter today by league" class="predictionFilters" id="todayFilters"></div><div class="todayRow todayHead"><div class="todayMatchHead"><span>League / Match</span><span class="todayOddsHead">Odds</span><span class="todayWinHead">Win%</span></div><span><span class="goalLong">Prediction</span><span class="goalShort">Pred</span></span><span>Score</span><span title="Model total goals · target fair odds of at least 1.30"><span class="goalLong">Total Goals</span><span class="goalShort">Goals</span></span><span><span class="goalLong">Corners P/L</span><span class="goalShort">Corners</span></span><span title="Prediction Score">Pts</span></div><div id="todayRows"></div><footer><a href="./analytics.html?tab=matchai">View all projections ↗</a></footer></section><section class="panel" id="scheduleTrend"><h2>Match Prediction Accuracy Trend</h2><p class="hint">Daily average by league · completed matches only · Prediction Score · includes historical replays</p><div id="scheduleTrendSummary" class="trendSummary"></div><div id="scheduleTrendLegend"></div><div id="scheduleTrendPlot" style="overflow-x:auto"></div><details class="scheduleTrendDetails"><summary>Daily breakdown</summary><div id="scheduleTrendTable" style="overflow-x:auto"></div></details><p class="hint">Historical predictions are recalculated, not archived pre-match forecasts. Missing data is not counted as zero.</p></section></section><section id="dashboardTab" class="hidden"><div class="panel"><div class="team-section-head"><h2>Match predictions &amp; live scores</h2><button type="button" id="dashRefresh">Refresh</button></div><div id="dashStatus" class="hint">Loading fixtures…</div><div id="dashRows"></div><button type="button" onclick="showTab('matchai')">View all projections</button></div><button type="button" onclick="showTab('teams')">Team statistics</button></section><section id="teamsTab">
 <div class="player-hero"><div class="player-eyebrow">FURYSPORTS AI / TEAM INTELLIGENCE</div><h2>Team Performance Center</h2><p>Select a club to view its attacking and defensive performance against the league average.</p><span class="player-hero-tag">● Five leagues · Season 2026–27</span></div>
 <div class="panel player-filter-panel team-filter-panel"><div class="filter-heading"><div><span class="filter-eyebrow">TEAM INTELLIGENCE</span><h3>Explore team data</h3></div><span class="filter-chip">FILTERS</span></div><div aria-label="Team statistics venue" class="team-venue-bar" role="group"><span>Match venue</span><button aria-pressed="true" class="team-venue-btn active" data-venue="all" type="button">All</button><button aria-pressed="false" class="team-venue-btn" data-venue="home" type="button">Home</button><button aria-pressed="false" class="team-venue-btn" data-venue="away" type="button">Away</button><span class="hint" id="teamVenueNote">All matches</span></div><div class="controls"><label class="fury-context-league">League<select id="furyTeamLeague"><option value="laliga">🇪🇸 La Liga</option><option value="premier_league">🇬🇧 Premier League</option><option value="bundesliga">🇩🇪 Bundesliga</option><option value="serie_a">🇮🇹 Serie A</option><option value="ligue_1">🇫🇷 Ligue 1</option><option value="liga_mx">🇲🇽 Liga MX</option></select></label><label>Team<select id="teamFilter"><option value="">Select team</option></select></label><label>Period<select id="teamPeriod"><option value="avg">Season average</option><option value="L5">Last 5</option><option value="L10">Last 10</option></select></label><label class="fury-obsolete-filter" hidden="">Ranking metric<select id="teamMetric"><option value="corners">Corners</option><option value="shots">Shots</option><option value="shots_on_target">Shots on target</option><option value="goals">Goals</option><option value="fouls">Fouls</option><option value="yellow_cards">Yellow cards</option><option value="red_cards">Red cards</option><option value="xg">Expected goals (xG)</option><option value="xg_diff">xG differential</option></select></label><label class="fury-obsolete-filter" hidden="">View<select id="teamDirection"><option value="for">Produced (For)</option><option value="against">Allowed (Against)</option></select></label><label>Find team<input autocomplete="off" id="teamSearch" placeholder="Search club name"/></label></div><p class="hint">Team metrics use the selected period and venue. Green is better than the league average; red is worse.</p></div>
@@ -4816,13 +4816,41 @@ html:not([data-fury-theme="light"]) #matchaiTab .fury-matchai-card {
 html:not([data-fury-theme="light"]) #matchaiTab .fury-matchai-card::before {background:#a995ff!important;}
 html:not([data-fury-theme="light"]) #matchaiTab .fury-matchai-card:hover {border-color:#a995ff!important;box-shadow:0 10px 28px #0006!important;}
 </style>
-<script>if(new URLSearchParams(location.search).get('tab')==='matchai'){furyStartProjections();}</script><script>(()=>{if(new URLSearchParams(location.search).has("dashboardBridge"))return;const leagues={premier_league:'eng.1',laliga:'esp.1',bundesliga:'ger.1',serie_a:'ita.1',ligue_1:'fra.1',liga_mx:'mex.1',champions_league:'uefa.champions'};const host=document.getElementById('todayRows'),status=document.getElementById('todayStatus');const tomorrowHost=host,tomorrowStatus=status;const venueToggle=document.getElementById("dashVenueToggle");furySettings.sync();const venueHint=document.getElementById("dashVenueHint");const updateVenueHint=()=>venueHint.textContent=(venueToggle.checked?"60% venue + 40% overall":"Overall")+" · "+(furySettings.current.sample?"Last "+furySettings.current.sample:"All matches");updateVenueHint();const filters={today:'all',tomorrow:'all'};const labels={premier_league:'Premier League',laliga:'La Liga',bundesliga:'Bundesliga',serie_a:'Serie A',ligue_1:'Ligue 1',liga_mx:'Liga MX',champions_league:'Champions League'};let games=[],pred={},locked=true,busy=false,seq=0,day='';const feedCache=new Map(),feedState={today:'loading',tomorrow:'loading'},feedIssues={today:[],tomorrow:[]};try{for(const [k,v] of JSON.parse(localStorage.getItem('furyScheduleFeedUnused')||'[]'))if(Array.isArray(v))feedCache.set(k,v)}catch{}const local=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const frame=document.createElement('iframe');frame.hidden=true;frame.title='FURY prediction engine';frame.src='./analytics.html?dashboardBridge=1&v=modelgoals315';let frameStarted=false;function startFrame(){if(!frameStarted){frameStarted=true;document.body.append(frame)}}function ask(){startFrame();if(games.length&&frame.contentWindow)frame.contentWindow.postMessage({type:'FURY_TODAY_REQUEST',seq,sample:furySettings.current.sample,venueOnly:venueToggle.checked,events:games.map(g=>({...g.event,v3Started:!!g.final||!!g.live}))},location.origin)}frame.addEventListener('load',ask);window.addEventListener('furysettings',()=>{updateVenueHint();pred={};seq++;render();if(games.length){status.textContent='Updating projections…';tomorrowStatus.textContent='Updating projections…';ask()}});function el(tag,cls,txt){const n=document.createElement(tag);n.className=cls;if(txt!=null)n.textContent=txt;return n}const cornerCache=new Map();function cornerValue(t){const v=(t?.statistics||[]).find(z=>/^(cornerkicks|corners|wonCorners)$/i.test(z.name||z.abbreviation||'')||/^(corner kicks|corners)$/i.test(z.label||z.displayName||''));const n=v?.displayValue??v?.value;return n!=null&&String(n).trim()!==''&&Number.isFinite(Number(n))?Number(n):null}function cornerTotal(h,a){const x=cornerValue(h),y=cornerValue(a);return x!==null&&y!==null?x+y:null}function sotTotal(h,a){const read=t=>{const v=(t?.statistics||[]).find(z=>[z.name,z.abbreviation,z.label,z.displayName].some(k=>/^(shotsontarget|shotsongoal|sot|shots on target|shots on goal)$/i.test(k||'')));const n=v?.displayValue??v?.value;return n!=null&&String(n).trim()!==''&&Number.isFinite(Number(n))?Number(n):null};const x=read(h),y=read(a);return x!==null&&y!==null?x+y:null}const sotCache=new Map();const finalStatsAttempted=new Set();async function loadCorners(g){if(!g.live&&!g.final)return;if(g.final&&finalStatsAttempted.has(g.event.id))return;if(g.final)finalStatsAttempted.add(g.event.id);const key=g.event.id;if(g.final){if(cornerCache.has(key))g.corners=cornerCache.get(key);if(sotCache.has(key))g.sot=sotCache.get(key)}if(g.offers||g.corners==null||g.sot==null){try{const res=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+g.slug+'/summary?event='+encodeURIComponent(g.espnId),{cache:'no-store',signal:AbortSignal.timeout(9000)});if(res.ok){const j=await res.json();const teams=j.boxscore?.teams||[];const h=teams.find(t=>String(t.team?.id)===String(g.h.team.id)),a=teams.find(t=>String(t.team?.id)===String(g.a.team.id));if(g.offers){
- const pair=j.header?.competitions?.[0]?.competitors;
- if(pair?.some(v=>[g.h,g.a].some(t=>String(v.team?.id)===String(t.team.id)&&v.score!=null&&String(t.score)!==String(v.score))))return;
- g.stats=[h,a];
- if(g.quotes){const comp=j.header?.competitions?.[0];if(comp)g.quotes.push(...flEspnRows(g,comp));if(Array.isArray(j.pickcenter))g.quotes.push(...flEspnRows(g,{odds:j.pickcenter}));}
+<script>if(new URLSearchParams(location.search).get('tab')==='matchai'){furyStartProjections();}</script><script>(()=>{if(new URLSearchParams(location.search).has("dashboardBridge"))return;const leagues={premier_league:'eng.1',laliga:'esp.1',bundesliga:'ger.1',serie_a:'ita.1',ligue_1:'fra.1',liga_mx:'mex.1',champions_league:'uefa.champions'};const host=document.getElementById('todayRows'),status=document.getElementById('todayStatus');const tomorrowHost=host,tomorrowStatus=status;const venueToggle=document.getElementById("dashVenueToggle");furySettings.sync();const venueHint=document.getElementById("dashVenueHint");const updateVenueHint=()=>venueHint.textContent=(venueToggle.checked?"60% venue + 40% overall":"Overall")+" · "+(furySettings.current.sample?"Last "+furySettings.current.sample:"All matches");updateVenueHint();const filters={today:'all',tomorrow:'all'};const labels={premier_league:'Premier League',laliga:'La Liga',bundesliga:'Bundesliga',serie_a:'Serie A',ligue_1:'Ligue 1',liga_mx:'Liga MX',champions_league:'Champions League'};let games=[],pred={},locked=true,busy=false,seq=0,day='';const feedCache=new Map(),feedState={today:'loading',tomorrow:'loading'},feedIssues={today:[],tomorrow:[]};try{for(const [k,v] of JSON.parse(localStorage.getItem('furyScheduleFeedUnused')||'[]'))if(Array.isArray(v))feedCache.set(k,v)}catch{}const local=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const frame=document.createElement('iframe');frame.hidden=true;frame.title='FURY prediction engine';frame.src='./analytics.html?dashboardBridge=1&v=modelgoals315';let frameStarted=false;function startFrame(){if(!frameStarted){frameStarted=true;document.body.append(frame)}}function ask(){startFrame();if(games.length&&frame.contentWindow)frame.contentWindow.postMessage({type:'FURY_TODAY_REQUEST',seq,sample:furySettings.current.sample,venueOnly:venueToggle.checked,events:games.map(g=>({...g.event,v3Started:!!g.final||!!g.live}))},location.origin)}frame.addEventListener('load',ask);window.addEventListener('furysettings',()=>{updateVenueHint();pred={};seq++;render();if(games.length){status.textContent='Updating projections…';tomorrowStatus.textContent='Updating projections…';ask()}});function el(tag,cls,txt){const n=document.createElement(tag);n.className=cls;if(txt!=null)n.textContent=txt;return n}const cornerCache=new Map();function cornerValue(t){const v=(t?.statistics||[]).find(z=>/^(cornerkicks|corners|wonCorners)$/i.test(z.name||z.abbreviation||'')||/^(corner kicks|corners)$/i.test(z.label||z.displayName||''));const n=v?.displayValue??v?.value;return n!=null&&String(n).trim()!==''&&Number.isFinite(Number(n))?Number(n):null}function cornerTotal(h,a){const x=cornerValue(h),y=cornerValue(a);return x!==null&&y!==null?x+y:null}function sotTotal(h,a){const read=t=>{const v=(t?.statistics||[]).find(z=>[z.name,z.abbreviation,z.label,z.displayName].some(k=>/^(shotsontarget|shotsongoal|sot|shots on target|shots on goal)$/i.test(k||'')));const n=v?.displayValue??v?.value;return n!=null&&String(n).trim()!==''&&Number.isFinite(Number(n))?Number(n):null};const x=read(h),y=read(a);return x!==null&&y!==null?x+y:null}const sotCache=new Map();const finalStatsAttempted=new Set();async function loadCorners(g){
+ if(!g.live&&!g.final)return;
+ if(g.final&&finalStatsAttempted.has(g.event.id))return;
+ if(g.final)finalStatsAttempted.add(g.event.id);
+ const key=g.event.id;
+ if(g.final){if(cornerCache.has(key))g.corners=cornerCache.get(key);if(sotCache.has(key))g.sot=sotCache.get(key)}
+ if(g.offers||g.corners==null||g.sot==null){
+  let success=false;
+  for(const base of ['https://site.api.espn.com','https://site.web.api.espn.com']){
+   try{
+    const res=await fetch(base+'/apis/site/v2/sports/soccer/'+encodeURIComponent(g.slug)+'/summary?event='+encodeURIComponent(g.espnId),{cache:'no-store',signal:AbortSignal.timeout(8500)});
+    if(!res.ok)continue;
+    const j=await res.json(),sid=j.header?.competitions?.[0]?.id??j.header?.id;
+    if(sid!=null&&String(sid)!==String(g.espnId))continue;
+    const teams=Array.isArray(j.boxscore?.teams)?j.boxscore.teams:[],h=teams.find(t=>String(t.team?.id)===String(g.h.team.id)),a=teams.find(t=>String(t.team?.id)===String(g.a.team.id));
+    if(g.offers){
+     const pair=j.header?.competitions?.[0]?.competitors;
+     if(pair?.some(v=>[g.h,g.a].some(t=>String(v.team?.id)===String(t.team.id)&&v.score!=null&&String(t.score)!==String(v.score))))continue;
+     if([h,a].some(t=>t?.statistics?.length)){
+      g.stats=[h,a];g.statsAt=Date.now();
+     }
+     if(g.quotes){
+      g.goalEvents=goalEvents(j,g);
+      const comp=j.header?.competitions?.[0];if(comp)g.quotes.push(...flEspnRows(g,comp));if(Array.isArray(j.pickcenter))g.quotes.push(...flEspnRows(g,{odds:j.pickcenter}));
+     }
+    }
+    g.corners=cornerTotal(h,a)??g.corners;g.sot=sotTotal(h,a)??g.sot;
+    success=!!(h||a);if(success)break;
+   }catch{}
+  }
+  if(g.offers)g.statsError=!success;
  }
- g.corners=cornerTotal(h,a)??g.corners;g.sot=sotTotal(h,a)??g.sot}}catch{}}if(g.final){if(g.corners!=null)cornerCache.set(key,g.corners);if(g.sot!=null)sotCache.set(key,g.sot)}}function predictedOutcome(model,expected){let h=model?.probs?.home,a=model?.probs?.away;const valid=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1;if(!valid(h)||!valid(a)){const x=model?.xg;if(Array.isArray(x)&&x.length===2&&x.every(v=>Number.isFinite(v)&&v>=0&&v<=100)){let ph=Math.exp(-x[0]),hw=0,aw=0,total=0;for(let i=0;i<=Math.max(20,Math.ceil(x[0]+10*Math.sqrt(x[0])));i++){let pa=Math.exp(-x[1]);for(let j=0;j<=Math.max(20,Math.ceil(x[1]+10*Math.sqrt(x[1])));j++){const w=ph*pa;total+=w;if(i>j)hw+=w;if(j>i)aw+=w;pa*=x[1]/(j+1)}ph*=x[0]/(i+1)}if(total>0){h=hw/total;a=aw/total}}}if(valid(h)&&valid(a)&&h+a<=1.000001){const d=Math.max(0,1-h-a),max=Math.max(h,a,d);const choices=[[h,1],[a,-1],[d,0]].filter(([v])=>Math.abs(v-max)<1e-9);if(choices.length===1)return choices[0][1];}return Math.sign(expected[0]-expected[1]);}function matchGrade(model,score){const parse=v=>String(v??'').match(/^\s*(\d+)\s*[–—:-]\s*(\d+)\s*$/)?.slice(1).map(Number);const e=parse(typeof model==='string'?model:model?.score),a=parse(score);if(!e||!a)return null;const exact=e[0]===a[0]&&e[1]===a[1];
+ if(g.final){if(g.corners!=null)cornerCache.set(key,g.corners);if(g.sot!=null)sotCache.set(key,g.sot)}
+}
+function predictedOutcome(model,expected){let h=model?.probs?.home,a=model?.probs?.away;const valid=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1;if(!valid(h)||!valid(a)){const x=model?.xg;if(Array.isArray(x)&&x.length===2&&x.every(v=>Number.isFinite(v)&&v>=0&&v<=100)){let ph=Math.exp(-x[0]),hw=0,aw=0,total=0;for(let i=0;i<=Math.max(20,Math.ceil(x[0]+10*Math.sqrt(x[0])));i++){let pa=Math.exp(-x[1]);for(let j=0;j<=Math.max(20,Math.ceil(x[1]+10*Math.sqrt(x[1])));j++){const w=ph*pa;total+=w;if(i>j)hw+=w;if(j>i)aw+=w;pa*=x[1]/(j+1)}ph*=x[0]/(i+1)}if(total>0){h=hw/total;a=aw/total}}}if(valid(h)&&valid(a)&&h+a<=1.000001){const d=Math.max(0,1-h-a),max=Math.max(h,a,d);const choices=[[h,1],[a,-1],[d,0]].filter(([v])=>Math.abs(v-max)<1e-9);if(choices.length===1)return choices[0][1];}return Math.sign(expected[0]-expected[1]);}function matchGrade(model,score){const parse=v=>String(v??'').match(/^\s*(\d+)\s*[–—:-]\s*(\d+)\s*$/)?.slice(1).map(Number);const e=parse(typeof model==='string'?model:model?.score),a=parse(score);if(!e||!a)return null;const exact=e[0]===a[0]&&e[1]===a[1];
  const outcome=predictedOutcome(model,e)===Math.sign(a[0]-a[1]);
  const margin=e[0]-e[1]===a[0]-a[1];
  const sameResult=Math.sign(e[0]-e[1])===Math.sign(a[0]-a[1]);
@@ -5008,11 +5036,137 @@ function rankLive(g,offers){
  const ranked=bets.sort((a,b)=>b.ev-a.ev).filter((v,i,r)=>r.findIndex(w=>w.side===v.side&&w.line===v.line)===i);
  return {ranked,mean,estimates}
 }
-const stat=(t,re)=>{
- const z=t?.statistics?.find(v=>[v.name,v.abbreviation,v.label,v.displayName].some(k=>re.test(String(k||'').replace(/[^a-z]/gi,''))));
- const n=z?.displayValue??z?.value;
- return n!=null&&String(n).trim()&&Number.isFinite(+n)&&+n>=0?+n:null
-};
+const SUMMARY_TTL=30000,ERROR_TTL=30000;
+const statKey=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const metrics=[
+ {label:'Expected goals (xG)',keys:['expectedGoals','xGoals','xG','expected goals (xG)'],format:'decimal',advanced:true},
+ {label:'Possession',keys:['possessionPct','possession','ballPossession','possessionPercentage'],format:'pct'},
+ {label:'Total shots',keys:['totalShots','shots']},
+ {label:'Shots on target',keys:['shotsOnTarget','shotsOnGoal','onGoal','SOT']},
+ {label:'Corners',keys:['wonCorners','cornerKicks','corners']},
+ {label:'Big chances created',keys:['bigChanceCreated','bigChancesCreated','bigChances'],advanced:true},
+ {label:'Accurate passes',keys:['accuratePasses','passesCompleted','completedPasses']},
+ {label:'Duels won',keys:['duelsWon','totalDuelsWon'],advanced:true},
+ {label:'Goalkeeper saves',keys:['saves','goalkeeperSaves']},
+ {label:'Fouls',keys:['foulsCommitted','fouls']},
+ {label:'Yellow cards',keys:['yellowCards']},
+ {label:'Red cards',keys:['redCards']}
+];
+function actualMetric(team,metric){
+ const list=Array.isArray(team?.statistics)?team.statistics:[];
+ const aliases=metric.keys.map(statKey);
+ const item=list.find(s=>[s?.name,s?.label,s?.displayName,s?.abbreviation].some(k=>aliases.includes(statKey(k))));
+ if(!item)return null;
+ for(const raw of [item.displayValue,item.value]){
+  if(raw===null||raw===undefined||typeof raw==='boolean')continue;
+  const str=String(raw).trim();
+  if(!/^\d+(?:\.\d+)?%?$/.test(str))continue;
+  const n=Number(str.replace('%',''));
+  if(Number.isFinite(n)&&n>=0&&(metric.format==='pct'?n<=100:!metric.format?Number.isInteger(n):true))return n;
+ }
+ return null;
+}
+function formatActual(value,metric){
+ if(value===null)return '—';
+ if(metric.format==='decimal')return value.toFixed(2);
+ if(metric.format==='pct')return Number(value.toFixed(1))+'%';
+ return String(value);
+}
+/* ESPN core competitor statistics provide actual team xG and other advanced metrics.
+   Fetch only for expanded matches; all requests are keyed by event AND team ID. */
+const advancedCache=new Map(),advancedPending=new Map(),advancedAttempts=new Map();
+function advancedKey(g,t){return g.slug+':'+g.espnId+':'+String(t.team.id)}
+function parseAdvancedStats(data,g,t){
+ const teamRef=String(data?.team?.$ref||'').split('?')[0].replace(/\/$/,'');
+ const compRef=String(data?.competition?.$ref||'').split('?')[0].replace(/\/$/,'');
+ if(!teamRef.endsWith('/teams/'+String(t.team.id))||!compRef.endsWith('/events/'+String(g.espnId)+'/competitions/'+String(g.espnId)))throw Error('Mismatched ESPN competitor statistics');
+ const categories=data?.splits?.categories;
+ if(!Array.isArray(categories))throw Error('Missing ESPN statistics categories');
+ const statistics=categories.flatMap(c=>Array.isArray(c?.stats)?c.stats:[]);
+ if(!statistics.length)throw Error('Empty ESPN statistics');
+ return {statistics};
+}
+async function fetchAdvancedSide(g,t){
+ if(t?.team?.id==null)return null;
+ const key=advancedKey(g,t),now=Date.now(),cached=advancedCache.get(key),attempt=advancedAttempts.get(key);
+ if(cached&&(g.final?cached.final:now-cached.at<SUMMARY_TTL))return cached;
+ if(advancedPending.has(key))return advancedPending.get(key);
+ if(attempt?.error&&now-attempt.at<ERROR_TTL&&(!g.final||attempt.final))return cached||null;
+ const wasFinal=!!g.final;
+ const task=(async()=>{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8500);
+  try{
+   const league=encodeURIComponent(g.slug),event=encodeURIComponent(g.espnId),team=encodeURIComponent(t.team.id);
+   const url='https://sports.core.api.espn.com/v2/sports/soccer/leagues/'+league+'/events/'+event+'/competitions/'+event+'/competitors/'+team+'/statistics';
+   const res=await fetch(url,{cache:'no-store',signal:controller.signal});
+   if(!res.ok)throw Error('HTTP '+res.status);
+   const data=parseAdvancedStats(await res.json(),g,t);
+   // Do not overwrite known advanced values with an empty/partial response.
+   if(cached&&metrics.filter(m=>m.advanced).some(m=>actualMetric(cached.data,m)!==null&&actualMetric(data,m)===null))throw Error('Incomplete advanced stats');
+   const snapshot={data,at:Date.now(),final:wasFinal};
+   advancedCache.set(key,snapshot);advancedAttempts.set(key,{at:snapshot.at,error:false,final:wasFinal});
+   return snapshot;
+  }catch{
+   advancedAttempts.set(key,{at:Date.now(),error:true,final:wasFinal});
+   return advancedCache.get(key)||null;
+  }finally{clearTimeout(timer)}
+ })();
+ advancedPending.set(key,task);
+ try{return await task}finally{advancedPending.delete(key)}
+}
+function fetchAdvancedMatchStats(g){return Promise.all([g.h,g.a].map(t=>fetchAdvancedSide(g,t)))}
+function advancedStatus(g){
+ const keys=[g.h,g.a].map(t=>advancedKey(g,t));
+ const cached=keys.map(k=>advancedCache.get(k));
+ const errors=keys.filter(k=>advancedAttempts.get(k)?.error).length;
+ if(errors)return 'Advanced stats: '+(cached.some(Boolean)?'last available / partial feed':'unavailable');
+ if(keys.some(k=>advancedPending.has(k)))return 'Advanced stats: updating…';
+ const available=cached.map(s=>!!s&&metrics.filter(m=>m.advanced).some(m=>actualMetric(s.data,m)!==null));
+ if(available.every(Boolean)){
+  const at=Math.min(...cached.map(s=>s.at));
+  return 'Advanced stats · '+new Date(at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})+(g.live&&Date.now()-at>90000?' · may be stale':'');
+ }
+ if(available.some(Boolean))return 'Advanced stats: partial coverage';
+ return 'Advanced stats: not reported';
+}
+
+function goalEvents(data,g){
+ const events=Array.isArray(data?.keyEvents)?data.keyEvents:[];
+ const seen=new Set();
+ return events.filter(e=>{
+  if(!e||e.scoringPlay!==true||e.shootout===true||e.period?.number===5||!/goal|penalty.?scored/i.test([e.type?.text,e.type?.type].join(' ')))return false;
+  if(![g.h,g.a].some(t=>String(t.team.id)===String(e.team?.id)))return false;
+  const id=e.id??[e.clock?.displayValue,e.team?.id,e.shortText].join('|');
+  if(seen.has(id))return false;seen.add(id);return true;
+ }).sort((a,b)=>(Number(a.clock?.value)||0)-(Number(b.clock?.value)||0));
+}
+
+function flLiveValues(g){
+ return metrics.map(metric=>({metric,sides:[g.h,g.a].map((t,i)=>{
+  const advanced=advancedCache.get(advancedKey(g,t))?.data;
+  const av=actualMetric(advanced,metric),sv=actualMetric(g.stats?.[i],metric),bv=actualMetric(t,metric);
+  return metric.advanced?(av??sv??bv):(sv??av??bv);
+ })}));
+}
+function flStatsStatus(g){
+ const base=g.statsAt?'ESPN · '+new Date(g.statsAt).toLocaleTimeString()+(Date.now()-g.statsAt>90000?' · may be stale':''):'ESPN · '+(g.statsError?'Detailed stats unavailable':'Scoreboard data');
+ return [base,advancedStatus(g),'— = not reported'];
+}
+function flDrawStats(view,g,values,status){
+ if(g.goalEvents?.length){
+  const goals=el('div','flgoals');
+  for(const ev of g.goalEvents){const item=el('div','flgoal');item.append(el('b','',ev.clock?.displayValue||''),el('span','','⚽ '+(ev.shortText||ev.participants?.[0]?.athlete?.displayName||'Goal')),el('small','',ev.team?.displayName||''));goals.append(item)}
+  view.append(goals);
+ }
+ for(const {metric,sides:[h,a]} of values){
+  const group=el('div','flmetric'),row=el('div','flstat');
+  row.append(el('b','flstatHome',formatActual(h,metric)),el('span','',metric.label),el('b','flstatAway',formatActual(a,metric)));
+  const bar=el('div','flmetricbar');bar.setAttribute('aria-hidden','true');
+  if(h!==null&&a!==null&&h+a>0){const l=el('i','flbarHome'),r=el('i','flbarAway');l.style.width=(h/(h+a)*100)+'%';r.style.width=(a/(h+a)*100)+'%';bar.append(l,r)}
+  group.append(row,bar);view.append(group);
+ }
+ const foot=el('div','flstatsfoot');for(const line of status)foot.append(el('small','',line));view.append(foot);
+}
 function flTeam(t){
  const box=el('div','flteam'),badge=el('div','flbadge',t.team.abbreviation||t.team.displayName.slice(0,3).toUpperCase());
  const url=t.team.logo||t.team.logos?.[0]?.href;
@@ -5022,7 +5176,8 @@ function flTeam(t){
 function populate(card,g){
  const view=card.querySelector('.flview'),res=card.querySelector('.flresult');
  const model=rankLive(g,[...flModelOffers(g),...(entered.get(g.id)||[])]);
- const key=JSON.stringify([g.at,model,stakeBox.value,Date.now()-g.at>90000,g.bookNotes,flUniqueQuotes(g.quotes||[],g).map(q=>[q,flFresh(q,g)])]);
+ const values=flLiveValues(g),statsStatus=flStatsStatus(g);
+ const key=JSON.stringify([g.at,model,stakeBox.value,Date.now()-g.at>90000,g.bookNotes,flUniqueQuotes(g.quotes||[],g).map(q=>[q,flFresh(q,g)]),values,statsStatus,g.goalEvents]);
  if(card._key===key)return;
  card._key=key;
  const top=el('div','fltop',g.league),pitch=el('div','flpitch'),mid=el('div','flmid',g.score.replace('–',' – '));
@@ -5030,12 +5185,7 @@ function populate(card,g){
  mid.append(el('small','','LIVE SCORE'));
  pitch.append(flTeam(g.h),mid,flTeam(g.a));
  view.replaceChildren(top,pitch);
- for(const [name,re] of [['Expected goals · xG',/^(xg|expectedgoals)$/i],['Shots on target',/^(shotsontarget|shotsongoal|sot)$/i],['Corners',/^(cornerkicks|corners|woncorners)$/i]]){
- const row=el('div','flstat');
- const vals=[g.h,g.a].map((t,i)=>stat(g.stats?.[i],re)??stat(t,re));
- const fmt=n=>n==null?'—':name.startsWith('Expected')?n.toFixed(2):n;
- row.append(el('b','',fmt(vals[0])),el('span','',name),el('b','',fmt(vals[1])));view.append(row)
- }
+ flDrawStats(view,g,values,statsStatus);
  res.replaceChildren();
  flDisplayQuotes(g,res);
  if(typeof model==='string'){res.append(el('div','flnone','Model: '+model));return}
@@ -5137,6 +5287,7 @@ async function scanLive(){
  if(!h||!a)return [];
  const score=h.score+'–'+a.score,at=Date.now(),id=String(x.id),prev=prior.get(id);
  const g={at,event:{id},id,slug,key,kickoff:Date.parse(c.date||x.date||''),espnId:id,h,a,live:true,score,scoreChangedAt:prev&&prev.score!==score?at:(prev?.scoreChangedAt||0),goals:/^\d+–\d+$/.test(score)?+h.score+ +a.score:NaN,title:h.team.displayName+' vs '+a.team.displayName,league:labels[key],clock:st.displayClock||st.type.detail,minute:parseInt(st.displayClock)||(/^HT$/i.test(st.type.shortDetail)?45:NaN),sot:sotTotal(h,a),corners:cornerTotal(h,a),offers:[],quotes:[],bookNotes:{Kalshi:'Checking feed…',DraftKings:'Checking feed…'}};
+ if(prev&&prev.score===g.score){g.stats=prev.stats;g.statsAt=prev.statsAt;g.goalEvents=prev.goalEvents;g.statsError=prev.statsError}
  g.quotes.push(...flEspnRows(g,c));
  return [g]
  })
@@ -5146,7 +5297,11 @@ async function scanLive(){
  liveStatus.textContent=(failed===list.length?'ESPN feed unavailable':liveRows.length+' live matches'+(failed?' · '+failed+' leagues unavailable':''))+' · '+new Date().toLocaleTimeString();
  drawLive();
  // Start prices and supplemental ESPN stats together; neither is gated by model eligibility.
- await Promise.allSettled([flLoadBookmakers(liveRows,sequence),...liveRows.map(async g=>{await loadCorners(g);if(sequence===flOddsSequence&&activeLive())drawLive()})]);
+ const redraw=()=>{if(sequence===flOddsSequence&&activeLive())drawLive()};
+ await Promise.allSettled([flLoadBookmakers(liveRows,sequence),...liveRows.flatMap(g=>[
+  loadCorners(g).then(redraw),
+  ...[g.h,g.a].map(t=>fetchAdvancedSide(g,t).then(redraw))
+ ])]);
  }finally{scanning=false}
 }
 window.furyScanLive=scanLive;
@@ -5790,6 +5945,13 @@ html[data-fury-theme=light] #oddsTab .fo-analyze{background:#7954f5;color:white;
 #flgames summary{cursor:pointer;font-size:12px;font-weight:700;padding:6px 0}
 .flmanual{border-top:1px solid var(--line);padding:6px 15px 9px}.flform{margin:7px 0}
 .flnone{font-size:12px;padding:5px 0}
+.flmetric{padding:2px 0 4px}.flstatHome{color:#ac91ff}.flstatAway{color:#48d9c1}
+.flmetric .flstat{padding:3px 0}.flmetricbar{height:4px;display:flex;overflow:hidden;border-radius:5px;background:#81889a25}
+.flmetricbar i{height:100%;display:block}.flbarHome{background:#ac91ff}.flbarAway{background:#48d9c1}
+.flstatsfoot{margin-top:9px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 10px;color:var(--muted)}
+.flgoals{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:5px 0 8px}
+.flgoal{display:flex;align-items:center;gap:8px;padding:5px 0;flex-wrap:wrap;font-size:11px}.flgoal b{color:#48d9c1}.flgoal small{margin-left:auto;color:var(--muted)}
+html[data-fury-theme="light"] .flstatHome{color:#6c42bb}html[data-fury-theme="light"] .flstatAway,html[data-fury-theme="light"] .flgoal b{color:#076d60}
 .flquotes{border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px;background:#8588b009}
 .flbookhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-weight:750;padding:7px 0 4px;border-top:1px solid var(--line)}
 .flbookhead small,.flquoteNote{color:var(--muted);overflow-wrap:anywhere}
