@@ -5226,7 +5226,74 @@ function flRefreshDetails(g){
  flDetailPending.set(key,task);
  return task;
 }
+const KALSHI_PROXY = ''; // Optional deployed worker URL, including https://
+const kSeries={laliga:'KXLALIGAGAME',premier_league:'KXEPLGAME',bundesliga:'KXBUNDESLIGAGAME',serie_a:'KXSERIEAGAME',ligue_1:'KXLIGUE1GAME',liga_mx:'KXLIGAMXGAME',champions_league:'KXUCLGAME'};
+const kCache=new Map();
+function kName(s){
+ const n=String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|afc|sc|ac|club|de|the)\b/g,'').replace(/[^a-z0-9]/g,'');
+ return ({manutd:'manchesterunited',manunited:'manchesterunited',mancity:'manchestercity',spurs:'tottenham',tottenhamhotspur:'tottenham',psg:'parissaintgermain',intermilan:'inter',athleticclub:'bilbao',athleticbilbao:'bilbao',wolverhamptonwanderers:'wolves',newcastleunited:'newcastle',westhamunited:'westham',bayernmunchen:'bayernmunich'})[n]||n;
+}
+function kMatch(g,markets){
+ if(!Number.isFinite(g.kickoff))return;
+ const day=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'2-digit',month:'short',day:'2-digit'}).formatToParts(g.kickoff);
+ const date=['year','month','day'].map(t=>day.find(p=>p.type===t).value).join('').toUpperCase();
+ const teams=[g.h.team,g.a.team].map(t=>[t.displayName,t.shortDisplayName,t.name,t.abbreviation].map(kName).filter(Boolean));
+ const events=new Map();
+ for(const m of markets){
+  if(!m.event_ticker?.startsWith(kSeries[g.key]+'-'+date)||!['active','open'].includes(m.status))continue;
+  const code=m.ticker.split('-').pop(),name=kName(m.yes_sub_title||m.yes_subtitle||m.subtitle);
+  const slots=teams.map(t=>t.includes(name));
+  if(!slots.some(Boolean))teams.forEach((t,i)=>slots[i]=t.includes(kName(code)));
+  const i=/^(tie|draw)$/.test(name)||code==='TIE'?1:slots[0]===slots[1]?-1:slots[0]?0:2;
+  if(i<0)continue;
+  if(!events.has(m.event_ticker))events.set(m.event_ticker,[]);
+  const row=events.get(m.event_ticker),p=Number(m.yes_ask_dollars);
+  row[i]=p>0&&p<1&&Number(m.yes_ask_size_fp??1)>0?(1/p).toFixed(2):'—';
+ }
+ const hits=[...events.values()].filter(r=>r[0]&&r[1]&&r[2]);
+ if(hits.length===1)return hits[0];
+}
+function kPaint(card,g){
+ const panel=card.querySelector('.kline'),data=kCache.get(g.key);
+ if(!panel)return;
+ let msg='Loading…';
+ if(data?.error)msg='Feed unavailable';
+ else if(data?.markets){
+ const odds=kMatch(g,data.markets);
+ msg=Date.now()-data.at>35000||data.at<g.scoreChangedAt?'Updating…':!odds?'No matching open market':
+ '1  '+odds[0]+'   ·   X  '+odds[1]+'   ·   2  '+odds[2]+'  |  '+new Date(data.at).toLocaleTimeString();
+ }
+ panel.textContent='Kalshi  ·  '+msg;
+ panel.title='Home / Draw / Away • Decimal odds from Yes asks before fees • Local fetch time • — means no ask';
+}
+async function kRefresh(){
+ if(document.hidden||!activeLive())return;
+ const open=[...liveRoot.children].filter(c=>c.open);
+ const games=liveRows.filter(g=>open.some(c=>c.dataset.event===g.id));
+ for(const key of new Set(games.map(g=>g.key))){
+ const old=kCache.get(key);
+ if(old?.busy||Date.now()-(old?.at||0)<14000&&!games.some(g=>g.key===key&&g.scoreChangedAt>old?.at))continue;
+ kCache.set(key,{...old,busy:true});
+ void (async()=>{
+ try{
+ const url=new URL(KALSHI_PROXY||'https://external-api.kalshi.com/trade-api/v2/markets');
+ url.search=new URLSearchParams({series_ticker:kSeries[key],status:'open',limit:'1000'});
+ const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error(r.status);
+ const {markets}=await r.json();
+ if(!Array.isArray(markets))throw Error('Invalid response');
+ kCache.set(key,{markets,at:Date.now()});
+ }catch{ kCache.set(key,{error:true,at:Date.now()}); }
+ for(const c of liveRoot.children){
+ const g=liveRows.find(g=>g.id===c.dataset.event);
+ if(c.open&&g?.key===key)kPaint(c,g);
+ }
+ })();
+ }
+}
+setInterval(kRefresh,3000);
 function populate(card,g){
+ if(card.open)kPaint(card,g);
  const summary=card.querySelector('.flrow'),view=card.querySelector('.flview'),res=card.querySelector('.flresult');
  const stale=Date.now()-g.at>90000;
  const reds=flLiveRedCards(g);
@@ -5258,12 +5325,12 @@ function drawLive(){
   if(!card){
    card=el('details','flcard');card.dataset.event=g.id;
    const summary=el('summary','flrow'),body=el('div','fldetailbody');
-   body.append(el('div','flview'),el('div','flresult'));card.append(summary,body);
+   const line=el('div','kline');line.style.cssText='grid-column:1/-1;text-align:center;font-size:12px;font-weight:700;color:var(--accent,#24ceac);white-space:pre-wrap;padding:6px 0;font-variant-numeric:tabular-nums';body.append(line,el('div','flview'),el('div','flresult'));card.append(summary,body);
    card.addEventListener('toggle',()=>{
     flUpdateCollapse();
     if(!card.open)return;
     const match=liveRows.find(row=>row.id===card.dataset.event);
-    if(match){populate(card,match);void flRefreshDetails(match)}
+    if(match){populate(card,match);void kRefresh();void flRefreshDetails(match)}
    });
    liveRoot.append(card);
   }
