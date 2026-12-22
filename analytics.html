@@ -1933,7 +1933,7 @@ worker.postMessage({means:data.means});}catch(e){stop();btn.disabled=false;out.t
 <div class="filter-heading"><div><span class="filter-eyebrow">ODDS EXPLORER</span><h3>Upcoming fixtures</h3></div><span class="filter-chip">SAVED ODDS</span></div>
 <div class="controls odds-controls"><label class="fury-context-league">League<select id="oddsLeague"><option value="laliga">🇪🇸 La Liga</option><option value="premier_league">🇬🇧 Premier League</option><option value="bundesliga">🇩🇪 Bundesliga</option><option value="serie_a">🇮🇹 Serie A</option><option value="ligue_1">🇫🇷 Ligue 1</option><option value="liga_mx">🇲🇽 Liga MX</option><option value="champions_league">🏆 Champions League</option><option value="nations_league">🌍 UEFA Nations League</option><option value="eredivisie">🇳🇱 Eredivisie</option><option value="portugal_primeira_liga">🇵🇹 Liga Portugal</option><option value="all">All ten leagues</option></select></label>
 <label>Find a team<input autocomplete="off" id="oddsSearch" placeholder="Search team name…" type="search"/></label>
-<label>Bookmaker<select id="oddsBookmaker"><option value="best">Best available odds</option><option value="auto">Auto (Kalshi first)</option></select></label>
+<label>Bookmaker<select id="oddsBookmaker"><option value="best">Best available odds</option><option value="auto">Auto (Kalshi first)</option><option value="kalshi">Kalshi · 1X2</option></select></label>
 <label>Date<select id="oddsDate"><option value="all">All match dates</option></select></label>
 <div aria-label="Filter decimal odds range" class="odds-range-filter" role="group"><span class="odds-range-title">ODDS</span><input aria-label="Minimum decimal odds" id="oddsMin" inputmode="decimal" min="1.01" placeholder="Min" step="0.01" type="number"><span class="odds-range-to">to</span><input aria-label="Maximum decimal odds" id="oddsMax" inputmode="decimal" min="1.01" placeholder="Max" step="0.01" type="number"/></input></div>
 <label>Update<button id="oddsRefresh" type="button">Refresh odds</button></label>
@@ -1955,7 +1955,7 @@ worker.postMessage({means:data.means});}catch(e){stop();btn.disabled=false;out.t
 </section>
 <div class="fo-card-toolbar"><div class="odds-summary" id="oddsSummary" aria-live="polite"></div><button id="oddsExpandAll" type="button">Expand all markets</button></div>
 <div id="oddsScheduleRows" aria-label="Match odds and FURY model probabilities"></div>
-<p class="fo-feed-note">Best available odds compares the same selection and line across saved prices. Expand a price comparison to see each source. Auto prioritizes Kalshi, DraftKings, BetMGM, then FanDuel. — means no quote or model. Prices may be delayed.</p>
+<p class="fo-feed-note"><strong id="kOddsStatus" aria-live="polite">Kalshi · Waiting for fixtures</strong><br>Kalshi uses decimal 1X2 prices from Yes asks before fees. Best available compares these with saved bookmaker prices. Expand a price comparison to see each source. Auto prioritizes Kalshi, DraftKings, BetMGM, then FanDuel. — means no quote or model. Prices may be delayed.</p>
 
 </div>
 </section>
@@ -3719,6 +3719,75 @@ document.getElementById('matchAiLeague').addEventListener('change',()=>{oddsLeag
 for(const id of ['matchAiSearch','matchAiDate','matchAiModel'])document.getElementById(id).addEventListener('input',furyRenderMatchAiCards);
 document.getElementById('matchAiRefresh').addEventListener('click',()=>void loadOddsSchedule(true));
 
+const KALSHI_PROXY = ''; // Optional deployed worker URL, including https://
+const kSeries={laliga:'KXLALIGAGAME',premier_league:'KXEPLGAME',bundesliga:'KXBUNDESLIGAGAME',serie_a:'KXSERIEAGAME',ligue_1:'KXLIGUE1GAME',liga_mx:'KXLIGAMXGAME',champions_league:'KXUCLGAME'};
+
+function kName(s){
+ const n=String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|afc|sc|ac|club|de|the)\b/g,'').replace(/[^a-z0-9]/g,'');
+ return ({manutd:'manchesterunited',manunited:'manchesterunited',mancity:'manchestercity',spurs:'tottenham',tottenhamhotspur:'tottenham',psg:'parissaintgermain',intermilan:'inter',athleticclub:'bilbao',athleticbilbao:'bilbao',wolverhamptonwanderers:'wolves',newcastleunited:'newcastle',westhamunited:'westham',bayernmunchen:'bayernmunich'})[n]||n;
+}
+function kMatch(g,markets){
+ if(!Number.isFinite(g.kickoff))return;
+ const day=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'2-digit',month:'short',day:'2-digit'}).formatToParts(g.kickoff);
+ const date=['year','month','day'].map(t=>day.find(p=>p.type===t).value).join('').toUpperCase();
+ const teams=[g.h.team,g.a.team].map(t=>[t.displayName,t.shortDisplayName,t.name,t.abbreviation].map(kName).filter(Boolean));
+ const events=new Map();
+ for(const m of markets){
+  if(!m.event_ticker?.startsWith(kSeries[g.key]+'-'+date)||!['active','open'].includes(m.status))continue;
+  const code=m.ticker.split('-').pop(),name=kName(m.yes_sub_title||m.yes_subtitle||m.subtitle);
+  const slots=teams.map(t=>t.includes(name));
+  if(!slots.some(Boolean))teams.forEach((t,i)=>slots[i]=t.includes(kName(code)));
+  const i=/^(tie|draw)$/.test(name)||code==='TIE'?1:slots[0]===slots[1]?-1:slots[0]?0:2;
+  if(i<0)continue;
+  if(!events.has(m.event_ticker))events.set(m.event_ticker,[]);
+  const row=events.get(m.event_ticker),p=Number(m.yes_ask_dollars);
+  row[i]=p>0&&p<1&&Number(m.yes_ask_size_fp??1)>0?(1/p).toFixed(2):'—';
+ }
+ const hits=[...events.values()].filter(r=>r[0]&&r[1]&&r[2]);
+ if(hits.length===1)return hits[0];
+}
+let kBatch=null;
+function kOddsRow(e,markets){
+ const {league,home_team,away_team,commence_time}=e;
+ const side=displayName=>({team:{displayName}});
+ const odds=kMatch({key:league,kickoff:Date.parse(commence_time),h:side(home_team),a:side(away_team)},markets);
+ if(!odds||odds.every(x=>x==='—'))return;
+ const [home,draw,away]=odds.map(oddsValidPrice);
+ return {league,home_team,away_team,commence_time,bookmaker:'Kalshi',h2h:{home,draw,away}};
+}
+async function kOddsTick(force=false){
+ const b=kBatch;
+ if(!b||b.busy||b.seq!==oddsRequestSequence||document.hidden||document.getElementById('oddsTab').classList.contains('hidden'))return;
+ if(!force&&Date.now()-b.at<15000)return;
+ const note=document.getElementById('kOddsStatus');
+ const keys=[...new Set(b.events.map(e=>e.league).filter(k=>kSeries[k]))];
+ if(!keys.length){note.textContent=b.events.length?'Kalshi · League not covered':'Kalshi · Waiting for fixtures';return}
+ b.busy=true;
+ if(!b.at)note.textContent='Kalshi · Checking 1X2 prices…';
+ try{
+ const results=await Promise.allSettled(keys.map(async key=>{
+ const url=new URL(KALSHI_PROXY||'https://external-api.kalshi.com/trade-api/v2/markets');
+ url.search=new URLSearchParams({series_ticker:kSeries[key],status:'open',limit:'1000'});
+ const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ const {markets}=await r.json();
+ if(!Array.isArray(markets))throw Error('Invalid response');
+ return b.events.filter(e=>e.league===key).map(e=>kOddsRow(e,markets)).filter(Boolean);
+ }));
+ if(b!==kBatch||b.seq!==oddsRequestSequence)return;
+ const fresh=results.flatMap(r=>r.value||[]),failed=results.filter(r=>r.status==='rejected');
+ const next=groupBookPrices([...b.base,...fresh]);
+ b.at=Date.now();
+ const stamp=new Date().toLocaleTimeString();
+ note.textContent='Kalshi · '+(failed.length===keys.length?'Feed unavailable':next.kalshi.size?next.kalshi.size+' fixtures · 1X2 fetched '+stamp:'No matching open quotes · Checked '+stamp)+(failed.length&&failed.length<keys.length?' · '+failed.length+' leagues unavailable':'');
+ note.title=failed.map(r=>r.reason.message).join(' / ');
+ const sig=JSON.stringify([...next.kalshi.values()]);
+ if(sig!==b.sig){b.sig=sig;oddsBooks=next;syncFreeBooks();renderOddsSchedule()}
+ }finally{b.busy=false}
+}
+setInterval(()=>void kOddsTick(),3000);
+document.addEventListener('visibilitychange',()=>void kOddsTick());
+
 function groupBookPrices(events){
  const groups={auto:new Map(),best:new Map(),kalshi:new Map(),draftkings:new Map(),betmgm:new Map(),fanduel:new Map()};
  const priority=['kalshi','draftkings','betmgm','fanduel'],ranks=new Map(),perBook=new Map();
@@ -3751,12 +3820,12 @@ function syncFreeBooks(){
  while(oddsBookEl.options.length>2)oddsBookEl.remove(2);
  for(const b of ['kalshi','draftkings','betmgm','fanduel']){
   const items=oddsBooks[b];
-  if(items.size)oddsBookEl.add(new Option(items.values().next().value.bookmaker+' ('+items.size+')',b));
+  if(b==="kalshi"&&!items.size)oddsBookEl.add(new Option("Kalshi · 1X2",b));else if(items.size)oddsBookEl.add(new Option(items.values().next().value.bookmaker+' ('+items.size+')',b));
  }
- oddsBookEl.value=oddsBooks[prior]?.size?prior:'best';
+ oddsBookEl.value=prior==='kalshi'||prior==='auto'||oddsBooks[prior]?.size?prior:'best';
 }
 const oddsBookEl=document.getElementById('oddsBookmaker');
-oddsBookEl.addEventListener('change',renderOddsSchedule);
+oddsBookEl.addEventListener('change',()=>{renderOddsSchedule();void kOddsTick()});
 /* FURY Odds cards: real bookmaker quotes + the same score distribution as Projections.
    Missing quotes, unsupported markets and missing model data remain distinct. */
 const furyOddsExpanded=new Set();
@@ -4066,8 +4135,8 @@ oddsMinEl.addEventListener('input',renderOddsSchedule);
 oddsMaxEl.addEventListener('input',renderOddsSchedule);
 async function loadOddsSchedule(force=false){
  const selected=oddsLeagueEl.value;
- if(!force&&oddsLoadedLeague===selected){renderOddsSchedule();return}
- const sequence=++oddsRequestSequence;
+ if(!force&&oddsLoadedLeague===selected&&kBatch?.seq===oddsRequestSequence){renderOddsSchedule();void kOddsTick();return}
+ const sequence=++oddsRequestSequence;document.getElementById('kOddsStatus').textContent='Kalshi · Loading fixtures…';if(kBatch){oddsBooks=groupBookPrices(kBatch.base);syncFreeBooks();renderOddsSchedule()}
  if(typeof window.furyOddsRequest!=='function'){oddsStatusEl.textContent='Sign in to load the protected odds feed.';return}
  const leagues=selected==='all'?Object.keys(oddsLeagueLabels):[selected];
  oddsStatusEl.textContent=`Loading upcoming fixtures for ${selected==='all'?'all ten leagues':oddsLeagueLabels[selected]}…`;
@@ -4091,7 +4160,10 @@ async function loadOddsSchedule(force=false){
  const warnings=[];
  results.forEach((r,i)=>{if(r.status==='fulfilled'){const list=r.value.data?.events;if(Array.isArray(list)){events.push(...list.map(e=>({...e,league:r.value.league})));if(r.value.data?.stale)warnings.push(`${oddsLeagueLabels[r.value.league]}: last saved data retained (refresh failed)`);if(r.value.data?.warning)warnings.push(`${oddsLeagueLabels[r.value.league]}: ${r.value.data.warning}`)}else errors.push(`${oddsLeagueLabels[supported[i]]}: invalid response`)}else errors.push(`${oddsLeagueLabels[supported[i]]}: ${r.reason?.message||'request failed'}`)});
 
- oddsBooks=groupBookPrices(events);syncFreeBooks();
+ const base=events.flatMap(e=>!e.bookmaker&&Array.isArray(e.bookmakers)?e.bookmakers.map(b=>({...e,bookmaker:b.title||b.key,markets:b.markets,bookmakers:undefined})):[e]).filter(e=>furyOddsBookKey(e.bookmaker)!=='kalshi');
+ kBatch={base,events,seq:sequence,at:0,sig:'[]'};
+ oddsBooks=groupBookPrices(base);syncFreeBooks();
+ void kOddsTick();
  const chosen=oddsBooks.auto;
 
  events.sort((a,b)=>new Date(a.commence_time)-new Date(b.commence_time));
@@ -5226,33 +5298,7 @@ function flRefreshDetails(g){
  flDetailPending.set(key,task);
  return task;
 }
-const KALSHI_PROXY = ''; // Optional deployed worker URL, including https://
-const kSeries={laliga:'KXLALIGAGAME',premier_league:'KXEPLGAME',bundesliga:'KXBUNDESLIGAGAME',serie_a:'KXSERIEAGAME',ligue_1:'KXLIGUE1GAME',liga_mx:'KXLIGAMXGAME',champions_league:'KXUCLGAME'};
 const kCache=new Map();
-function kName(s){
- const n=String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|afc|sc|ac|club|de|the)\b/g,'').replace(/[^a-z0-9]/g,'');
- return ({manutd:'manchesterunited',manunited:'manchesterunited',mancity:'manchestercity',spurs:'tottenham',tottenhamhotspur:'tottenham',psg:'parissaintgermain',intermilan:'inter',athleticclub:'bilbao',athleticbilbao:'bilbao',wolverhamptonwanderers:'wolves',newcastleunited:'newcastle',westhamunited:'westham',bayernmunchen:'bayernmunich'})[n]||n;
-}
-function kMatch(g,markets){
- if(!Number.isFinite(g.kickoff))return;
- const day=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'2-digit',month:'short',day:'2-digit'}).formatToParts(g.kickoff);
- const date=['year','month','day'].map(t=>day.find(p=>p.type===t).value).join('').toUpperCase();
- const teams=[g.h.team,g.a.team].map(t=>[t.displayName,t.shortDisplayName,t.name,t.abbreviation].map(kName).filter(Boolean));
- const events=new Map();
- for(const m of markets){
-  if(!m.event_ticker?.startsWith(kSeries[g.key]+'-'+date)||!['active','open'].includes(m.status))continue;
-  const code=m.ticker.split('-').pop(),name=kName(m.yes_sub_title||m.yes_subtitle||m.subtitle);
-  const slots=teams.map(t=>t.includes(name));
-  if(!slots.some(Boolean))teams.forEach((t,i)=>slots[i]=t.includes(kName(code)));
-  const i=/^(tie|draw)$/.test(name)||code==='TIE'?1:slots[0]===slots[1]?-1:slots[0]?0:2;
-  if(i<0)continue;
-  if(!events.has(m.event_ticker))events.set(m.event_ticker,[]);
-  const row=events.get(m.event_ticker),p=Number(m.yes_ask_dollars);
-  row[i]=p>0&&p<1&&Number(m.yes_ask_size_fp??1)>0?(1/p).toFixed(2):'—';
- }
- const hits=[...events.values()].filter(r=>r[0]&&r[1]&&r[2]);
- if(hits.length===1)return hits[0];
-}
 function kPaint(card,g){
  const panel=card.querySelector('.kline'),data=kCache.get(g.key);
  if(!panel)return;
