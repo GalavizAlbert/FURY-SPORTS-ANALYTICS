@@ -1659,6 +1659,17 @@ html body .fury-portal-header #fsAnalyticsMark{display:flex!important;align-item
 #oddsTab .fo-winner{color:#42dfb3}
 html[data-fury-theme=light] #oddsTab .fo-winner{color:#006d50}
 html[data-fury-theme=light] #oddsTab .fo-compare{color:#354bb0}
+</style><style>
+#oddsTab .bbtools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+#oddsTab .bbtools button{width:auto;min-height:32px;padding:6px 10px;font-size:12px;background:transparent;border:1px solid var(--line);border-radius:9px;color:inherit;cursor:pointer}
+#oddsTab .bbtools button[aria-pressed=true]{background:#62ebc5;color:#102822;border-color:transparent}
+#oddsTab .bbtools label{display:flex;align-items:center;gap:6px;font-size:12px;margin-left:auto}
+#oddsTab #bbUnique{width:16px;height:16px;accent-color:#1cb890}
+#oddsTab .bbbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;padding:7px 10px;font-size:11px;font-weight:800;background:#8596bc19}
+#oddsTab .bbbar strong{font-variant-numeric:tabular-nums}
+#oddsTab .bbbar .good{color:#56e8bc}
+html[data-fury-theme=light] #oddsTab .bbbar .good{color:#007655}
+#oddsTab #bbExplain{margin-bottom:10px}
 </style></head>
 <body class="fury-side-closed"><div id="fsLaunch" hidden aria-hidden="true"><div class="fsCenter"><div class="fsOrbit"><div class="fsBadge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111 80" role="img" aria-label="FS" class="furyFold"><defs><linearGradient id="fsIntroC0" x2="100%" y2="50%"><stop stop-color="#853cff"/><stop offset="1" stop-color="#c45bff"/></linearGradient><linearGradient id="fsIntroC1" x2="100%" y2="50%"><stop stop-color="#5122cd"/><stop offset="1" stop-color="#893aff"/></linearGradient><linearGradient id="fsIntroC2" x2="100%" y2="50%"><stop stop-color="#803bff"/><stop offset="1" stop-color="#b854ff"/></linearGradient><linearGradient id="fsIntroC3" x2="100%" y2="50%"><stop stop-color="#5316d9"/><stop offset="1" stop-color="#873bff"/></linearGradient><linearGradient id="fsIntroC4" x2="100%" y2="50%"><stop stop-color="#65cbff"/><stop offset="1" stop-color="#85f5ff"/></linearGradient><linearGradient id="fsIntroC5" x2="100%" y2="50%"><stop stop-color="#374aff"/><stop offset="1" stop-color="#6d8bff"/></linearGradient><linearGradient id="fsIntroC6" x2="100%" y2="50%"><stop stop-color="#5fc6ff"/><stop offset="1" stop-color="#94fbff"/></linearGradient></defs><path d="M5 16 30 0H88L61 16Z" fill="url(#fsIntroC0)"/><path d="M5 16H23L22 28 4 41Z" fill="url(#fsIntroC1)"/><path d="M4 41 22 28H54L35 41Z" fill="url(#fsIntroC2)"/><path d="M4 41H22L21 58 2 73Z" fill="url(#fsIntroC3)"/><path d="M49 35 72 19H109L87 35Z" fill="url(#fsIntroC4)"/><path d="M42 40 49 35H59L95 49 76 61 42 48Z" fill="url(#fsIntroC5)"/><path d="M76 61 95 49 94 65 70 78H20L42 61Z" fill="url(#fsIntroC6)"/></svg></div></div><div class="fsTitle">FURY <span>SPORTS AI</span></div><div class="fsLine"></div></div></div>
 <script id="fsLaunchScript">
@@ -1940,22 +1951,26 @@ worker.postMessage({means:data.means});}catch(e){stop();btn.disabled=false;out.t
 </div>
 <p aria-live="polite" class="hint" id="oddsScheduleStatus" role="status">Open this tab to load upcoming fixtures.</p>
 
+<div style="margin:8px 0;font-size:13px"><strong id="kOddsStatus" aria-live="polite">Kalshi · Waiting for fixtures</strong>
+</div>
 <div class="fo-model-settings"><label>Model sample <select id="oddsSample"><option value="5">Last 5</option><option value="10" selected>Last 10</option><option value="0">All matches</option></select></label><label><input type="checkbox" id="oddsVenueOnly" checked> Home/Away blend</label></div>
-<section aria-label="High probability picks explorer" class="fury-picks-panel">
-<div class="fury-picks-head"><h3>⚡ High Probability · Best Payout</h3><span class="filter-chip">INDEPENDENT GOALS MODEL</span></div>
+<section aria-label="Best bets explorer" class="fury-picks-panel">
+<div class="fury-picks-head"><h3>Best bets</h3><span class="filter-chip">PRE-MATCH</span></div>
+<div class="bbtools"><button type="button" data-bb="ev">Best value</button><button type="button" data-bb="prob">High probability</button><button type="button" data-bb="stress">Stress test</button><label><input type="checkbox" id="bbUnique" checked> One per match</label></div>
+<div id="bbExplain" class="hint"></div>
 <div class="fury-picks-controls">
 <label>Minimum probability <select id="pickMinProbability"><option value="0">Any</option><option value="50">50%+</option><option selected="" value="60">60%+</option><option value="65">65%+</option><option value="70">70%+</option><option value="75">75%+</option><option value="80">80%+</option></select></label>
 <label>Minimum decimal odds <input id="pickMinOdds" inputmode="decimal" min="1.01" step="0.05" type="number" value="1.30"/></label>
-<label>Minimum model EV <select id="pickMinEV"><option selected="" value="0">Positive EV only</option><option value="0.03">+3% or more</option><option value="0.05">+5% or more</option><option value="0.10">+10% or more</option><option value="-1">All model estimates</option></select></label><label>Market <select id="pickMarket"><option value="all">All markets</option><option value="h2h">Match winner / draw</option><option value="totals">Over / Under 2.5</option></select></label>
-<label>Rank by <select id="pickSort"><option value="ev">Highest model EV</option><option value="edge">Largest model edge</option><option value="prob">Highest model probability</option><option value="odds">Highest odds</option></select></label>
+<label>Minimum model EV <select id="pickMinEV"><option value="0">Positive EV only</option><option value="0.03">+3% or more</option><option selected value="0.05">+5% or more</option><option value="0.10">+10% or more</option><option value="-1">All model estimates</option></select></label><label>Market <select id="pickMarket"><option value="all">All eligible markets</option><option value="h2h">Match winner / draw</option><option value="goals">Total goals · half lines</option><option value="totals">Over / Under 2.5</option><option value="btts">Both teams to score</option><option value="dc">Double chance</option></select></label>
+<label>Rank by <select id="pickSort"><option value="ev">Highest model EV</option><option value="stress">Positive EV after −5 pp</option><option value="edge">Largest model edge</option><option value="prob">Highest model probability</option><option value="odds">Highest odds</option></select></label>
 </div>
 <div aria-live="polite" class="hint" id="furyPickCount">Load odds to discover selections.</div>
 <div class="fury-pick-list" id="furyPickList"></div>
-<p class="fury-picks-note">Model probabilities are calculated independently from historical home/away goals, using a simple Poisson approximation (up to 20 goals per team). EV = model probability × decimal odds − 1. These are uncalibrated estimates, not proven profitable bets. Fixtures without reliable team matches are excluded. Odds, squads, and conditions may change.</p>
+<p class="fury-picks-note">Model probabilities are calculated independently from historical home/away goals, using a simple Poisson approximation (up to 20 goals per team). Expected value (EV) = model probability × decimal odds − 1, before fees. Fair odds = 1 ÷ model probability. The stress test subtracts 5 percentage points from the estimate. This is a sensitivity check, not a confidence interval. Verify prices before use. These are uncalibrated estimates, not proven profitable bets. Fixtures without reliable team matches are excluded. Odds, squads, and conditions may change.</p>
 </section>
 <div class="fo-card-toolbar"><div class="odds-summary" id="oddsSummary" aria-live="polite"></div><button id="oddsExpandAll" type="button">Expand all markets</button></div>
 <div id="oddsScheduleRows" aria-label="Match odds and FURY model probabilities"></div>
-<p class="fo-feed-note"><strong id="kOddsStatus" aria-live="polite">Kalshi · Waiting for fixtures</strong><br>Kalshi uses decimal 1X2 prices from Yes asks before fees. Best available compares these with saved bookmaker prices. Expand a price comparison to see each source. Auto prioritizes Kalshi, DraftKings, BetMGM, then FanDuel. — means no quote or model. Prices may be delayed.</p>
+<p class="fo-feed-note">Kalshi uses decimal 1X2 prices from Yes asks before fees. Best available compares these with saved bookmaker prices. Expand a price comparison to see each source. Auto prioritizes Kalshi, DraftKings, BetMGM, then FanDuel. — means no quote or model. Prices may be delayed.</p>
 
 </div>
 </section>
@@ -3416,6 +3431,26 @@ function furyOpenSelectedPick(c){
  card.focus({preventScroll:true});
  card.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
+let bbNext=Infinity;
+setInterval(()=>{if(Date.now()>=bbNext&&!document.hidden&&!document.getElementById('oddsTab').classList.contains('hidden'))renderOddsSchedule()},1000);
+for(const button of document.querySelectorAll('[data-bb]'))button.onclick=()=>{
+ const mode=button.dataset.bb;
+ document.getElementById('pickSort').value=mode;
+ document.getElementById('pickMinProbability').value=mode==='prob'?'70':'60';
+ document.getElementById('pickMinEV').value=mode==='prob'?'0':'0.05';
+ document.getElementById('pickMinOdds').value='1.30';
+ renderOddsSchedule();
+};
+function bbRank(candidates,sort,unique){
+ const field=sort==='odds'?'price':sort;
+ candidates.sort((a,b)=>b[field]-a[field]||b.ev-a.ev||b.prob-a.prob);
+ const seen=new Set();
+ return candidates.filter(c=>{
+ const id=furyOddsCardKey(c.event);
+ if(unique&&seen.has(id))return false;
+ seen.add(id);return true;
+ });
+}
 function renderFuryPicks(events){
  const host=document.getElementById('furyPickList'),count=document.getElementById('furyPickCount');if(!host)return;
  furyOddsCandidateTags.clear();
@@ -3423,6 +3458,12 @@ function renderFuryPicks(events){
  const minOdds=Math.max(1.01,Number(document.getElementById('pickMinOdds').value)||1.01);
  const minEV=Number(document.getElementById('pickMinEV').value);
  const market=document.getElementById('pickMarket').value,sort=document.getElementById('pickSort').value;
+ const unique=document.getElementById('bbUnique').checked;
+ const now=Date.now(),total=events.length;
+ events=events.filter(e=>Date.parse(e.commence_time)>now);
+ bbNext=events.reduce((t,e)=>Math.min(t,Date.parse(e.commence_time)),Infinity);
+ document.getElementById('bbExplain').textContent=({ev:'Ranked by estimated return per unit before fees.',prob:'Ranked by model probability of winning.',stress:'Only shows positive estimated returns after lowering the model probability by 5 percentage points.',edge:'Ranked by model probability minus the break-even probability.',odds:'Ranked by decimal payout.'})[sort]+' Select a pick to inspect its price.';
+ for(const button of document.querySelectorAll('[data-bb]'))button.setAttribute('aria-pressed',String(button.dataset.bb===sort&&threshold===(sort==='prob'?0.7:0.6)&&minEV===(sort==='prob'?0:0.05)&&minOdds===1.3));
  const candidates=[];let missing=0;const reasons={unsupported:0,noFile:0,noTeam:0,lowSample:0};
  for(const e of events){
   const model=filteredFixture(e,furyEstimateEvent(e));if(!model){
@@ -3439,21 +3480,26 @@ function renderFuryPicks(events){
   }
   const groups=furyOddsCachedMarkets(e,model);
   for(const g of groups){
-   if(g.id==='h2h'&&market==='totals'||g.id==='goals::2.5'&&market==='h2h'||!['h2h','goals::2.5'].includes(g.id))continue;
+   const family=/^goals::[0-9]+[.]5$/.test(g.id)?'goals':g.id;
+   if(!['h2h','btts','dc','goals'].includes(family))continue;
+   if(market!=='all'&&market!==family&&!(market==='totals'&&g.id==='goals::2.5'))continue;
    for(const r of g.rows){
     const price=oddsValidPrice(r.price),prob=r.prob;if(price===null||!Number.isFinite(prob))continue;
     const ev=prob*price-1,edge=prob-1/price;
-    if(prob<threshold||price<minOdds||ev<minEV)continue;
-    const name=g.id==='h2h'&&r.id==='home'?e.home_team+' Win':g.id==='h2h'&&r.id==='away'?e.away_team+' Win':r.label;
-    const candidate={event:e,source:r.source,name,price,prob,ev,edge,model,marketId:g.id,selectionId:r.id};
+    const stress=Math.max(0,prob-.05)*price-1;
+    if(prob<=0||prob<threshold||price<minOdds||ev+1e-10<minEV||(minEV===0&&ev<=1e-10)||(sort==='stress'&&stress<=1e-10))continue;
+    if(oddsMinEl.value!==''&&price<Number(oddsMinEl.value)||oddsMaxEl.value!==''&&price>Number(oddsMaxEl.value))continue;
+    const name=g.id==='h2h'&&r.id==='home'?e.home_team+' Win':g.id==='h2h'&&r.id==='away'?e.away_team+' Win':g.id==='btts'?'BTTS · '+r.label:r.label;
+    const candidate={event:e,source:r.source,name,price,prob,ev,edge,stress,model,marketId:g.id,selectionId:r.id};
     candidates.push(candidate);
-    furyOddsCandidateTags.set(furyOddsTagKey(e,g.id,r.id),candidate);
+
    }
   }
  }
- candidates.sort((a,b)=>sort==='prob'?b.prob-a.prob:sort==='odds'?b.price-a.price:sort==='edge'?b.edge-a.edge:b.ev-a.ev);
- host.replaceChildren();const shown=candidates.slice(0,20);
- for(const c of shown){
+ const ranked=bbRank(candidates,sort,unique);
+ host.replaceChildren();const shown=ranked.slice(0,20);
+ for(const [index,c] of shown.entries()){
+  furyOddsCandidateTags.set(furyOddsTagKey(c.event,c.marketId,c.selectionId),c);
   const card=document.createElement('article');card.className='fury-pick';
   const hero=document.createElement('div');hero.className='fury-pick-hero';
   const pickCrest=(team)=>{
@@ -3472,21 +3518,27 @@ function renderFuryPicks(events){
   info.append(top,match,fixture);
   hero.append(pickCrest(c.event.home_team),info,pickCrest(c.event.away_team));
   const stats=document.createElement('div');stats.className='fury-pick-stats';
-  for(const value of [`FURY model ${(c.prob*100).toFixed(1)}%`,`Implied ${(100/c.price).toFixed(1)}%`,`Edge ${c.edge>=0?'+':''}${(c.edge*100).toFixed(1)} pp`,`Model EV ${c.ev>=0?'+':''}${(c.ev*100).toFixed(1)}%`,`Home/Away sample ${c.model.homeN}/${c.model.awayN}`,c.source||c.event.bookmaker||'Bookmaker unavailable']){
+  for(const value of [`FURY model ${(c.prob*100).toFixed(1)}%`,`Implied ${(100/c.price).toFixed(1)}%`,`Edge ${c.edge>=0?'+':''}${(c.edge*100).toFixed(1)} pp`,`Model EV ${c.ev>=0?'+':''}${(c.ev*100).toFixed(1)}%`,`Home/Away sample ${c.model.homeN}/${c.model.awayN}`]){
    const item=document.createElement('span');item.className='fury-pick-stat';if(value.startsWith('FURY model '))item.classList.add('fury-pick-stat-model');if(value.startsWith('Model EV '))item.classList.add('fury-pick-stat-ev');item.textContent=value;stats.appendChild(item);
   }
-  card.append(hero,stats);
+  const bar=document.createElement('div');bar.className='bbbar';
+  const rank=document.createElement('span');rank.textContent='#'+(index+1)+'  ·  '+(c.source||c.event.bookmaker);
+  const fair=document.createElement('span');fair.textContent='Fair odds '+(1/c.prob).toFixed(2);
+  const test=document.createElement('strong');test.className=c.stress>0?'good':'';
+  test.textContent='EV at −5 pp  '+(c.stress>0?'+':'')+(100*c.stress).toFixed(1)+'%';
+  bar.append(rank,fair,test);card.append(bar,hero,stats);
   card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',`Open odds match card for ${c.event.home_team} versus ${c.event.away_team}, selection ${c.name}`);card.title='Open the match card and highlight this market';
   const openPick=()=>furyOpenSelectedPick(c);
   card.addEventListener('click',openPick);
   card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openPick();}});
   host.appendChild(card);
  }
- count.textContent=`${events.length} fixtures evaluated · ${events.length-missing} model eligible · ${candidates.length} qualifying selections · showing ${shown.length} · ${missing} excluded (unsupported league: ${reasons.unsupported}, historical files unavailable: ${reasons.noFile}, team name unmatched: ${reasons.noTeam}, insufficient valid match history: ${reasons.lowSample})`;
+ count.textContent=`Showing ${shown.length} of ${ranked.length} picks · ${events.length-missing}/${events.length} upcoming matches modeled · ${total-events.length} started or missing kickoff`;
  if(reasons.noFile){const errors=[...furyModelErrors].map(([league,error])=>`${oddsLeagueLabels[league]||league}: ${error}`);count.title=errors.join(' | ');console.warn('FURY historical file diagnostics:',errors);}else count.removeAttribute('title');
- if(!shown.length){const empty=document.createElement('p');empty.className='hint';empty.textContent=missing===events.length?'No model-eligible fixtures. Review the exclusion counts above and check historical JSON files under data/.':'No selections meet the current probability, decimal odds and model EV filters. Try Any probability and All model estimates to inspect available model outputs.';host.appendChild(empty)}
+ if(!shown.length&&oddsBookEl.value==='kalshi'&&!events.length){count.textContent=oddsBooks.kalshi.size?'No upcoming Kalshi fixtures match your date, search and odds filters.':'No Kalshi prices loaded. Check the connection status above.';return}
+ if(!shown.length){const empty=document.createElement('p');empty.className='hint';empty.textContent=!events.length?'No upcoming matches with prices under these filters.':sort==='stress'?'No picks pass this stress test with the current filters.':missing===events.length?'No model-eligible fixtures. Review the exclusion counts above and check historical JSON files under data/.':'No selections meet the current probability, decimal odds and model EV filters. Try Any probability and All model estimates to inspect available model outputs.';host.appendChild(empty)}
 }
-['pickMinProbability','pickMinOdds','pickMinEV','pickMarket','pickSort'].forEach(id=>document.getElementById(id).addEventListener('input',()=>renderOddsSchedule()));
+['pickMinProbability','pickMinOdds','pickMinEV','pickMarket','pickSort','bbUnique'].forEach(id=>document.getElementById(id).addEventListener('input',()=>renderOddsSchedule()));
 
 // Projections reuse the SAME in-memory events as Odds & Schedule.
 function furyPoissonMode(eh,ea){
@@ -3719,7 +3771,8 @@ document.getElementById('matchAiLeague').addEventListener('change',()=>{oddsLeag
 for(const id of ['matchAiSearch','matchAiDate','matchAiModel'])document.getElementById(id).addEventListener('input',furyRenderMatchAiCards);
 document.getElementById('matchAiRefresh').addEventListener('click',()=>void loadOddsSchedule(true));
 
-const KALSHI_PROXY = ''; // Optional deployed worker URL, including https://
+// Shared endpoint for Odds and Live Bets.
+const KALSHI_PROXY = "https://fury-kalshi.albertogalavizferrari.workers.dev/";
 const kSeries={laliga:'KXLALIGAGAME',premier_league:'KXEPLGAME',bundesliga:'KXBUNDESLIGAGAME',serie_a:'KXSERIEAGAME',ligue_1:'KXLIGUE1GAME',liga_mx:'KXLIGAMXGAME',champions_league:'KXUCLGAME'};
 
 function kName(s){
@@ -3766,7 +3819,7 @@ async function kOddsTick(force=false){
  if(!b.at)note.textContent='Kalshi · Checking 1X2 prices…';
  try{
  const results=await Promise.allSettled(keys.map(async key=>{
- const url=new URL(KALSHI_PROXY||'https://external-api.kalshi.com/trade-api/v2/markets');
+ const url=new URL(KALSHI_PROXY);
  url.search=new URLSearchParams({series_ticker:kSeries[key],status:'open',limit:'1000'});
  const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});
  if(!r.ok)throw Error('HTTP '+r.status);
@@ -3776,10 +3829,14 @@ async function kOddsTick(force=false){
  }));
  if(b!==kBatch||b.seq!==oddsRequestSequence)return;
  const fresh=results.flatMap(r=>r.value||[]),failed=results.filter(r=>r.status==='rejected');
- const next=groupBookPrices([...b.base,...fresh]);
+ const offline=new Set(keys.filter((k,i)=>results[i].status==='rejected'));
+ const fallback=b.saved.filter(e=>offline.has(e.league));
+ const next=groupBookPrices([...b.base,...fallback,...fresh]);
  b.at=Date.now();
  const stamp=new Date().toLocaleTimeString();
- note.textContent='Kalshi · '+(failed.length===keys.length?'Feed unavailable':next.kalshi.size?next.kalshi.size+' fixtures · 1X2 fetched '+stamp:'No matching open quotes · Checked '+stamp)+(failed.length&&failed.length<keys.length?' · '+failed.length+' leagues unavailable':'');
+ note.textContent='Kalshi · '+(failed.length===keys.length?'Feed unavailable':fresh.length?next.kalshi.size+' fixtures · 1X2 fetched '+stamp:'No matching open quotes · Checked '+stamp)+(failed.length&&failed.length<keys.length?' · '+failed.length+' leagues unavailable':'');
+ if(fallback.length)note.textContent+=' · Includes saved Kalshi prices, verify before use';
+ if(!failed.length&&next.kalshi.size===0)note.textContent+=' · Requires a matching fixture in the schedule';
  note.title=failed.map(r=>r.reason.message).join(' / ');
  const sig=JSON.stringify([...next.kalshi.values()]);
  if(sig!==b.sig){b.sig=sig;oddsBooks=next;syncFreeBooks();renderOddsSchedule()}
@@ -4120,7 +4177,7 @@ function renderOddsSchedule(){
   oddsRowsEl.replaceChildren();
   let ready=0;
   for(const e of filtered){const model=filteredFixture(e,furyEstimateEvent(e));if(model)ready++;oddsRowsEl.append(furyBuildOddsMatchCard(e,model));}
-  if(!filtered.length)oddsRowsEl.append(furyOddsNode('div','fo-empty',!bookRows.length&&oddsBookEl.value!=='auto'?'No '+oddsBookEl.selectedOptions[0].textContent+' prices were returned for this league selection.':oddsScheduleData.length?'No fixtures match these filters.':'No upcoming fixtures with bookmaker odds were returned.'));
+  if(!filtered.length&&oddsBookEl.value==='kalshi'&&!bookRows.length)oddsRowsEl.append(furyOddsNode('div','fo-empty','Kalshi 1X2 requires an open market and matching scheduled teams. Try Premier League and All match dates.'));else if(!filtered.length)oddsRowsEl.append(furyOddsNode('div','fo-empty',!bookRows.length&&oddsBookEl.value!=='auto'?'No '+oddsBookEl.selectedOptions[0].textContent+' prices were returned for this league selection.':oddsScheduleData.length?'No fixtures match these filters.':'No upcoming fixtures with bookmaker odds were returned.'));
   document.getElementById('oddsSummary').textContent=`${filtered.length} fixtures · ${ready} with FURY model`;
   syncOddsExpandAll();furyOddsApplySelectedPick();
  }finally{v3RenderCache=prior}
@@ -4160,8 +4217,9 @@ async function loadOddsSchedule(force=false){
  const warnings=[];
  results.forEach((r,i)=>{if(r.status==='fulfilled'){const list=r.value.data?.events;if(Array.isArray(list)){events.push(...list.map(e=>({...e,league:r.value.league})));if(r.value.data?.stale)warnings.push(`${oddsLeagueLabels[r.value.league]}: last saved data retained (refresh failed)`);if(r.value.data?.warning)warnings.push(`${oddsLeagueLabels[r.value.league]}: ${r.value.data.warning}`)}else errors.push(`${oddsLeagueLabels[supported[i]]}: invalid response`)}else errors.push(`${oddsLeagueLabels[supported[i]]}: ${r.reason?.message||'request failed'}`)});
 
- const base=events.flatMap(e=>!e.bookmaker&&Array.isArray(e.bookmakers)?e.bookmakers.map(b=>({...e,bookmaker:b.title||b.key,markets:b.markets,bookmakers:undefined})):[e]).filter(e=>furyOddsBookKey(e.bookmaker)!=='kalshi');
- kBatch={base,events,seq:sequence,at:0,sig:'[]'};
+ const allRows=events.flatMap(e=>!e.bookmaker&&Array.isArray(e.bookmakers)?e.bookmakers.map(b=>({...e,bookmaker:b.title||b.key,markets:b.markets,bookmakers:undefined})):[e]);
+ const saved=allRows.filter(e=>furyOddsBookKey(e.bookmaker)==='kalshi'),base=allRows.filter(e=>furyOddsBookKey(e.bookmaker)!=='kalshi');
+ kBatch={base,saved,events,seq:sequence,at:0,sig:null};
  oddsBooks=groupBookPrices(base);syncFreeBooks();
  void kOddsTick();
  const chosen=oddsBooks.auto;
@@ -5322,7 +5380,7 @@ async function kRefresh(){
  kCache.set(key,{...old,busy:true});
  void (async()=>{
  try{
- const url=new URL(KALSHI_PROXY||'https://external-api.kalshi.com/trade-api/v2/markets');
+ const url=new URL(KALSHI_PROXY);
  url.search=new URLSearchParams({series_ticker:kSeries[key],status:'open',limit:'1000'});
  const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});
  if(!r.ok)throw Error(r.status);
