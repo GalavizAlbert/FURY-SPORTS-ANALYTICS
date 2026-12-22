@@ -1944,10 +1944,10 @@ worker.postMessage({means:data.means});}catch(e){stop();btn.disabled=false;out.t
 <div class="filter-heading"><div><span class="filter-eyebrow">ODDS EXPLORER</span><h3>Upcoming fixtures</h3></div><span class="filter-chip">SAVED ODDS</span></div>
 <div class="controls odds-controls"><label class="fury-context-league">League<select id="oddsLeague"><option value="laliga">🇪🇸 La Liga</option><option value="premier_league">🇬🇧 Premier League</option><option value="bundesliga">🇩🇪 Bundesliga</option><option value="serie_a">🇮🇹 Serie A</option><option value="ligue_1">🇫🇷 Ligue 1</option><option value="liga_mx">🇲🇽 Liga MX</option><option value="champions_league">🏆 Champions League</option><option value="nations_league">🌍 UEFA Nations League</option><option value="eredivisie">🇳🇱 Eredivisie</option><option value="portugal_primeira_liga">🇵🇹 Liga Portugal</option><option value="all">All ten leagues</option></select></label>
 <label>Find a team<input autocomplete="off" id="oddsSearch" placeholder="Search team name…" type="search"/></label>
-<label>Bookmaker<select id="oddsBookmaker"><option value="best">Best available odds</option><option value="auto">Auto (Kalshi first)</option><option value="kalshi">Kalshi · 1X2</option></select></label>
+<label>Bookmaker<select id="oddsBookmaker"><option value="best">Best available odds</option><option value="auto" selected>Kalshi first · saved fallback</option><option value="kalshi">Kalshi · 1X2 + Goals</option></select></label>
 <label>Date<select id="oddsDate"><option value="all">All match dates</option></select></label>
 <div aria-label="Filter decimal odds range" class="odds-range-filter" role="group"><span class="odds-range-title">ODDS</span><input aria-label="Minimum decimal odds" id="oddsMin" inputmode="decimal" min="1.01" placeholder="Min" step="0.01" type="number"><span class="odds-range-to">to</span><input aria-label="Maximum decimal odds" id="oddsMax" inputmode="decimal" min="1.01" placeholder="Max" step="0.01" type="number"/></input></div>
-<label>Update<button id="oddsRefresh" type="button">Refresh odds</button></label>
+<label>Update<button id="oddsRefresh" type="button">Refresh other books</button></label>
 </div>
 <p aria-live="polite" class="hint" id="oddsScheduleStatus" role="status">Open this tab to load upcoming fixtures.</p>
 
@@ -1970,7 +1970,7 @@ worker.postMessage({means:data.means});}catch(e){stop();btn.disabled=false;out.t
 </section>
 <div class="fo-card-toolbar"><div class="odds-summary" id="oddsSummary" aria-live="polite"></div><button id="oddsExpandAll" type="button">Expand all markets</button></div>
 <div id="oddsScheduleRows" aria-label="Match odds and FURY model probabilities"></div>
-<p class="fo-feed-note">Kalshi uses decimal 1X2 prices from Yes asks before fees. Best available compares these with saved bookmaker prices. Expand a price comparison to see each source. Auto prioritizes Kalshi, DraftKings, BetMGM, then FanDuel. — means no quote or model. Prices may be delayed.</p>
+<p class="fo-feed-note">Kalshi uses Yes asks for 1X2 and Over, and No asks for Under. Decimal prices exclude fees. Best available compares these with saved bookmaker prices. Expand a price comparison to see each source. Auto prioritizes Kalshi, DraftKings, BetMGM, then FanDuel. — means no quote or model. Prices may be delayed.</p>
 
 </div>
 </section>
@@ -2939,7 +2939,7 @@ async function furyLoadBookmakerOdds(){
  if(typeof window.furyOddsRequest!=='function'){status.textContent='Odds connection not ready. Sign in and try again.';return;}
  status.textContent='Searching upcoming bookmaker fixtures…';
  try{
-  const data=await window.furyOddsRequest(league);
+  const data=await window.furyOddsRequest(league,false);
   if(id!==furyOddsGeneration)return;
   const events=Array.isArray(data.events)?data.events:[];
   const event=events.find(e=>league==='liga_mx'?furyMxKey(e.home_team)===furyMxKey(home)&&furyMxKey(e.away_team)===furyMxKey(away):furyOddsMatch(e.home_team,home)&&furyOddsMatch(e.away_team,away));
@@ -3769,7 +3769,7 @@ function furyStartProjections(){
 document.getElementById('matchAiDate').addEventListener('input',e=>{e.target.dataset.userSelected='1'});
 document.getElementById('matchAiLeague').addEventListener('change',()=>{oddsLeagueEl.value=document.getElementById('matchAiLeague').value;void loadOddsSchedule(false)});
 for(const id of ['matchAiSearch','matchAiDate','matchAiModel'])document.getElementById(id).addEventListener('input',furyRenderMatchAiCards);
-document.getElementById('matchAiRefresh').addEventListener('click',()=>void loadOddsSchedule(true));
+document.getElementById('matchAiRefresh').addEventListener('click',()=>void loadOddsSchedule(false));
 
 // Shared endpoint for Odds and Live Bets.
 const KALSHI_PROXY = "https://fury-kalshi.albertogalavizferrari.workers.dev/";
@@ -3778,6 +3778,35 @@ const kSeries={laliga:'KXLALIGAGAME',premier_league:'KXEPLGAME',bundesliga:'KXBU
 function kName(s){
  const n=String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|cf|afc|sc|ac|club|de|the)\b/g,'').replace(/[^a-z0-9]/g,'');
  return ({manutd:'manchesterunited',manunited:'manchesterunited',mancity:'manchestercity',spurs:'tottenham',tottenhamhotspur:'tottenham',psg:'parissaintgermain',intermilan:'inter',athleticclub:'bilbao',athleticbilbao:'bilbao',wolverhamptonwanderers:'wolves',newcastleunited:'newcastle',westhamunited:'westham',bayernmunchen:'bayernmunich'})[n]||n;
+}
+async function kFetchMarkets(key){
+ const load=async series=>{
+ const url=new URL(KALSHI_PROXY);
+ url.search=new URLSearchParams({series_ticker:series,status:'open',limit:'1000'});
+ const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ const {markets}=await r.json();
+ if(!Array.isArray(markets))throw Error('Invalid response');
+ return markets;
+ };
+ const games=await load(kSeries[key]);
+ try{return games.concat(await load(kSeries[key].replace(/GAME$/,'TOTAL')))}
+ catch{games.totalsMissing=true;return games}
+}
+function kLines(id,markets){
+ const result=[];
+ for(const m of markets){
+ if(m.event_ticker!==id.replace('GAME-','TOTAL-')||!['active','open'].includes(m.status)||m.strike_type!=='greater')continue;
+ const point=Number(m.floor_strike);
+ if(!(point>0&&point%1===0.5)||!/^Over\s/i.test(m.yes_sub_title||''))continue;
+ const price=side=>{
+ const p=Number(m[side+'_ask_dollars']);
+ return p>0&&p<1&&Number(m[side+'_ask_size_fp']??1)>0?1/p:null;
+ };
+ const over=price('yes'),under=price('no');
+ if(over||under)result.push({point,over,under});
+ }
+ return result.sort((a,b)=>a.point-b.point);
 }
 function kMatch(g,markets){
  if(!Number.isFinite(g.kickoff))return;
@@ -3797,16 +3826,21 @@ function kMatch(g,markets){
   row[i]=p>0&&p<1&&Number(m.yes_ask_size_fp??1)>0?(1/p).toFixed(2):'—';
  }
  const hits=[...events.values()].filter(r=>r[0]&&r[1]&&r[2]);
- if(hits.length===1)return hits[0];
+ if(hits.length===1){
+ const id=[...events].find(([,row])=>row===hits[0])[0];
+ hits[0].lines=kLines(id,markets);
+ return hits[0];
+ }
 }
 let kBatch=null;
 function kOddsRow(e,markets){
  const {league,home_team,away_team,commence_time}=e;
  const side=displayName=>({team:{displayName}});
  const odds=kMatch({key:league,kickoff:Date.parse(commence_time),h:side(home_team),a:side(away_team)},markets);
- if(!odds||odds.every(x=>x==='—'))return;
+ if(!odds||(!odds.lines.length&&odds.every(x=>x==='—')))return;
+ const outcomes=odds.lines.flatMap(({point,over,under})=>[{point,name:'Over',price:over},{point,name:'Under',price:under}].filter(q=>q.price));
  const [home,draw,away]=odds.map(oddsValidPrice);
- return {league,home_team,away_team,commence_time,bookmaker:'Kalshi',h2h:{home,draw,away}};
+ return {league,home_team,away_team,commence_time,bookmaker:'Kalshi',h2h:{home,draw,away},markets:[{key:'totals',outcomes}]};
 }
 async function kOddsTick(force=false){
  const b=kBatch;
@@ -3816,15 +3850,13 @@ async function kOddsTick(force=false){
  const keys=[...new Set(b.events.map(e=>e.league).filter(k=>kSeries[k]))];
  if(!keys.length){note.textContent=b.events.length?'Kalshi · League not covered':'Kalshi · Waiting for fixtures';return}
  b.busy=true;
- if(!b.at)note.textContent='Kalshi · Checking 1X2 prices…';
+ if(!b.at)note.textContent='Kalshi · Checking match and goal prices…';
  try{
- const results=await Promise.allSettled(keys.map(async key=>{
- const url=new URL(KALSHI_PROXY);
- url.search=new URLSearchParams({series_ticker:kSeries[key],status:'open',limit:'1000'});
- const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});
- if(!r.ok)throw Error('HTTP '+r.status);
- const {markets}=await r.json();
- if(!Array.isArray(markets))throw Error('Invalid response');
+ let missingTotals=0;
+ const results=await Promise.allSettled(keys.map(async (key,index)=>{
+ if(index)await new Promise(done=>setTimeout(done,index*350));
+ const markets=await kFetchMarkets(key);
+ if(markets.totalsMissing)missingTotals++;
  return b.events.filter(e=>e.league===key).map(e=>kOddsRow(e,markets)).filter(Boolean);
  }));
  if(b!==kBatch||b.seq!==oddsRequestSequence)return;
@@ -3834,7 +3866,9 @@ async function kOddsTick(force=false){
  const next=groupBookPrices([...b.base,...fallback,...fresh]);
  b.at=Date.now();
  const stamp=new Date().toLocaleTimeString();
- note.textContent='Kalshi · '+(failed.length===keys.length?'Feed unavailable':fresh.length?next.kalshi.size+' fixtures · 1X2 fetched '+stamp:'No matching open quotes · Checked '+stamp)+(failed.length&&failed.length<keys.length?' · '+failed.length+' leagues unavailable':'');
+ note.textContent='Kalshi · '+(failed.length===keys.length?'Feed unavailable':fresh.length?next.kalshi.size+' fixtures · prices fetched '+stamp:'No matching open quotes · Checked '+stamp)+(failed.length&&failed.length<keys.length?' · '+failed.length+' leagues unavailable':'');
+ if(missingTotals)note.textContent+=' · Totals feed unavailable for '+missingTotals+' league(s)';
+ if(fresh.length)note.textContent+=' · '+[...next.kalshi.values()].filter(e=>e.markets?.[0]?.outcomes?.length).length+' matches with totals';
  if(fallback.length)note.textContent+=' · Includes saved Kalshi prices, verify before use';
  if(!failed.length&&next.kalshi.size===0)note.textContent+=' · Requires a matching fixture in the schedule';
  note.title=failed.map(r=>r.reason.message).join(' / ');
@@ -3877,9 +3911,9 @@ function syncFreeBooks(){
  while(oddsBookEl.options.length>2)oddsBookEl.remove(2);
  for(const b of ['kalshi','draftkings','betmgm','fanduel']){
   const items=oddsBooks[b];
-  if(b==="kalshi"&&!items.size)oddsBookEl.add(new Option("Kalshi · 1X2",b));else if(items.size)oddsBookEl.add(new Option(items.values().next().value.bookmaker+' ('+items.size+')',b));
+  if(b==="kalshi"&&!items.size)oddsBookEl.add(new Option("Kalshi · 1X2 + Goals",b));else if(items.size)oddsBookEl.add(new Option(items.values().next().value.bookmaker+' ('+items.size+')',b));
  }
- oddsBookEl.value=prior==='kalshi'||prior==='auto'||oddsBooks[prior]?.size?prior:'best';
+ oddsBookEl.value=prior==='kalshi'||prior==='auto'||oddsBooks[prior]?.size?prior:'auto';
 }
 const oddsBookEl=document.getElementById('oddsBookmaker');
 oddsBookEl.addEventListener('change',()=>{renderOddsSchedule();void kOddsTick()});
@@ -4124,6 +4158,26 @@ function furyOddsBuildMarket(g,e){
  return section;
 }
 function furyOddsCardKey(e){return JSON.stringify([e.league,e.home_team,e.away_team,e.commence_time,e.bookmaker])}
+const foBrandIcons={"kalshi": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAEAAQAMBEQACEQEDEQH/xAAaAAADAQEBAQAAAAAAAAAAAAAABQcEBgMC/8QAOxAAAQMCAgUGCgsAAAAAAAAAAQACAwQFERIGIUFR0RYxVGFxshMUFSIkNXSRk7EHIyVDUmJkgcHh8f/EABsBAQACAwEBAAAAAAAAAAAAAAAEBgECBQMH/8QALhEAAQQBAAYJBQEAAAAAAAAAAAECAwQRBRIxYbHRFBUhMjRScoGhE0FRcfEk/9oADAMBAAIRAxEAPwDQtj5iCAEAIAQAgBACAEB8TSshifLK4NjY0uc47AOdDZjFe5Gt2qLuUNo6dH7ncEJnV1rycDdSVdPWw+GpZRLHiRmGPOhGlhfC7VkTChV1UFHCZqqVsUYIGZ29DEUT5XarEyph5Q2jp0fudwQldXWvJwNVFcKSvDzRziUMwzEA6veh4TVpYcfUTGTUh4AgMN9OFjuB/TSd0oSqXiY/2nEledC64KFoOfsHEnAeGf8AwhVtMJ/q9kOX0ovflStyQO9EhJEf5ztdw6u1Ds6Oo9Gjy7vLt3bhZQ081fVx0tM3NJIcBuG8nqCEyWRkLFkevYhUbZQQ22ijpYNYbrc4873bSUKZZsOsSLI7+GpCOCAX6Q+obl7LJ3ShLo+Kj9ScSTZkyXnA5ZezT6NttlO4iSWR5mduYdn7/LtQgLSR9z679iImP3+fbiJgcebX2Jkn4KVolY/JVJ4aob6ZOBnB+7bsbx/pCoaUvdIfqM7qfO/kP0OUCAEAv0h9Q3L2WTulFJdDxUfqTiSDMsF9wN/JD5dG2XaAF2SVzJ27m6sHcf8AUIPS2tt9Hd90RU5chS2QtcHNcWuBxBBwIO9Cbq57FKlopfW3qh+tIFXDgJW/i3OHUfmsoUvSdBasuW91dnIeIcwEAIBfpD6guXssndKKS6Hio/UnEjWbrWp9AwU/6P2tfozle0Oa6aQEEYgg4LKFO04qtuZT8IcXpZZHWS4FsYJpJfOgcdeA2tPWPlghYdG3UuRZXvJt5+5gtN0mtVfFWU585h85uOp7drSsEqzWZYiWJ+xfjeWC210FyooqumdjHIMcDztO0HrC2KDYgfXlWN+1DSh4AgPOpgjqqaWnmGMcrCx4BwxBGBQ3jkdG9Ht2p2iLkVYuiyfGdxWMHT67u+b4QbWy3U1rpfFqNhZFmLsC4nWe1ZINizJZfryL2hc7dSXSl8WrohJHmDhrwII2goK9mWs/XiXCinkVYujSfGdxWME7ru75vhBlabRR2hkjKBsjGSEFzXSFwx36+ZZwRLVya0qLKuVTcb0IgIAQAgBACAEAIAQH/9k=", "draftkings": "data:image/png;base64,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", "betmgm": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEXAqXEAAADDrHPHr3W7pW5/cEuxnGiTglehjl+biVtCOidmWjwSEAu0n2pMQy1xY0IsJxoYFQ6IeFBdUjeolGNXTDMgHBM3MCBGPil6a0gnIhc8NSMLCgcyLB1sX0COfVTG4I33AAAES0lEQVRYhY1X7aKCIAwVhqjlV36mWb7/W95toGiiXX6lscN2th1mADLYLNkKMQD+SJ7CrLvcbTiuttJbDCXEpAgJktQgvNU1Am7pE1gfAV1I2EIq60SnLxGyAffU6xaZYAz4hI6r4GMQ0msEULkQz3WLxrABgvBGljaKKbuOAgoh2iUKJOFJL3brcWmPCPclcAwJgy7x0HvUNAn7Qev1IxUwid64IBs2GAKQtEDXNptwDYDcawNQMe/rdglxxwjRNZEYQwMScKHT5S7zUpk41CVAL0SVhEXdUu7jL3chJ4D8IgiI96QPX+UL7EPiD6JBx7/ssTa/E/8gZvwuiDHPv+0xi/swTG4qrwtHY7OqHQKXVvd/gDorv86TI76efQj+88Ng2pcONZl4/x9A9PcK9ggvfNt4EBaLR9ume4zus6sncsFX0HZ3EQCosNtDRNt6gM7flbwzpaxRJcf1YwMwlTeHAKQ88TEGJr0YFaihfqVTWYfD1glXflwLhQ/gleg8lqHjb+tE5hQXKA9HEtjVrtwa8aqr8FOHKnM+UM97evIkjUKMdYKk5I44WXhJOAUgbkOyyRaASPj6AXOTXoG46mEWPwcSkDQYuiuAVcxQ8Z16bwBK1M8mrPO8Dp8+gLUWUPFx8xGgI/eoinTP5G2N+c1SwHLCBw9AalIDEZt8yg2JEWhdrUHAww9gBN3a31tn/4meeNcDltgPAKJZGl18VWJBGBv8NaEB1sIgLwEot8qUYowXow4p8lZ3KCvJEwKprZidAiBJYDoorKnUpNRRIt9phpsbMqxNAUJ6AjDiKexAqZcNKASuCTA804UnWUAW7ZU6Fxvx3+gXYGABX9zeOiAJnxkgGM1Oc6zbA+0U2FI+XnBk+AZWgxseUbt72e1BsVA2Ucde4Pu/qTjv+mQOQEHVDIM0HyWJSrflECJ92CBtOEQIzQAePZDUY4L9iNXkOOD/oOAqxejREN7COyXYGqZAALsxsnmk/ooHm0vNKfEmIbAXJ62MNYenTtm8Vfxa+gQ9yMzN4lHlwN5axj0ihMYL3o0HRjztIIA6o4AB1ALALogex6VGPPJwLkp2AUk0anA2Lxo78sCMQyLMVDUP7BiRIOceTu9GQwP3MB2mxH4VzMhQAxHsvZ3NYjvWhWRnz98OGP4MVMf9+azobk7myq5bY1yGZwYUj3dCWVyY1u8Eqpfu/b4VzXK7g2kW/4y0uPBZATQ3HcA6HMim4HL1T2nrJie+dFq2/a+ISUpO5sR1TesVRBPZNlzZd0tCr2K4OYBZWB02j9zrl7MyA+QbEdyVjOLLd7qc1g3AWuhYV055TJH9+F6gU3tHHKZkFRYwARyl7HupjWLjLLKEY9Xi9tMe+8ltwpvERmzlevxlzhQ4sQBLuZRGax4/vn4DU0drq2FDMWWgzddS+uO7k8+8Ld99BDA++OPXTpzjP+xJ8tckyg/XYWUHp+e1/3+HBCo/+BtxHwAAAABJRU5ErkJggg==", "fanduel": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAIVBMVEVHcEwAeP8AeP8AeP8AeP8AeP8AeP8AeP8AeP8AeP8AeP/t4Da8AAAACnRSTlMAW7Hr1EMkDZJ7rYh0oQAAAjxJREFUWIWdV+uahSAIzGva+z/wRn0lo4O2Z36dTRiBQXS3jSGnWnyM4TgR5YMrLu3UdPR1/vJ7UeXj/TOWtPBO/hgg39XnWLPl7Yj3cfhzZcdPoRCOXJj3CbEd16LrQo+G+11CulJaUV2gFhdkJ2es+ZsiTdzvEprhXRS0cs2iaciReH4vJIM6MygLAslgmmK1CYL35RJLutokqZTf17HxsyusmG4o8aRVT8VKv59DFaJbHrmEbZk0QZjsraFlybrPwzf/LSmCHfr0I0EFF033MQWdNZ51t3YWKCWk1Q/8s8ESRG8p8041wlvFXGUwGgHppGVGal2vTd/RZpSkd9AyOBir6xKEPqUIjc399XjwPSMgcgLdBW7IScNzAh3kPlRVoywzeGI0CColKMTCmKu8DbTFo7ORAyXQogfK2kBvYi1Zy5HpEDw7CxBsM9h7b2+NNh2AlhkaMFRzMMItqVOEyLh8F2AfM7TDDABqhSJBbEYP4y3bT+Bgk7+IMxtsJpoE3NLjFQD07CTjM2HsMlwnSsA62wGP1LADXsI0R7DoJyrS81HRPcZgDZ851iXqTauO27wC0Sxa/jwBQTdZMvc3pvWF/vVB8p8cFQGIVUlljEHVMEyM/hE2OewX9HAK2zis7AI+0C29b/3FZ510DSVF6kswE6ChqVY21PCbv4qhK8JXf8UARfiS/4OnkjK3yg/+Z+Dhdcrf9B9wN5D8Co8g/0R9/M4cwsf/mxH5zWHdfgb8ncNP299I69z/APkwSYCGRAJ+AAAAAElFTkSuQmCC"};
+function foBookBadge(e){
+ const names=[...new Set((e._sources?.length?e._sources:[e]).map(x=>x.bookmaker).filter(Boolean))];
+ const multi=names.length>1,label=multi?'Best available':names[0]||'Bookmaker unavailable';
+ const badge=furyOddsNode('span','fo-book');
+ badge.dataset.brand=multi?'best':furyOddsBookKey(label);
+ badge.title=multi?'Compared prices from '+names.join(', '):label;
+ badge.setAttribute('aria-label',badge.title);
+ const icons=furyOddsNode('span','fo-brand-icons');
+ for(const name of names){
+ const src=foBrandIcons[furyOddsBookKey(name)];
+ if(!src)continue;
+ const icon=document.createElement('img');
+ icon.alt='';icon.src=src;icon.width=16;icon.height=16;
+ icons.append(icon);
+ }
+ if(icons.children.length)badge.append(icons);
+ badge.append(document.createTextNode(label));
+ return badge;
+}
 function furyBuildOddsMatchCard(e,model){
  const card=furyOddsNode('article','fury-matchai-card fury-odds-match-card');
  const cardKey=furyOddsCardKey(e);card.dataset.oddsCardKey=cardKey;card.tabIndex=-1;
@@ -4143,7 +4197,7 @@ function furyBuildOddsMatchCard(e,model){
  else score.append(furyOddsNode('small','','Model unavailable'));
  fixture.append(team(e.home_team,'Home'),score,team(e.away_team,'Away'));
  const detail=furyOddsNode('div','fo-card-info');
- detail.append(furyOddsNode('span','fo-book',e.bookmaker||'Bookmaker unavailable'),furyOddsNode('span','fo-model-meta',model?[model.version||'FURY',model.venueOnly!==false?'Home/Away':'Overall',model.sample?'L'+model.sample:'All',model.origin==='Preview'?'Filtered preview':model.locked?'Pre-match locked':null].filter(Boolean).join(' · '):'Historical model unavailable'));
+ detail.append(foBookBadge(e),furyOddsNode('span','fo-model-meta',model?[model.version||'FURY',model.venueOnly!==false?'Home/Away':'Overall',model.sample?'L'+model.sample:'All',model.origin==='Preview'?'Filtered preview':model.locked?'Pre-match locked':null].filter(Boolean).join(' · '):'Historical model unavailable'));
  hero.append(meta,fixture,detail);card.append(hero);
  const groups=furyOddsCachedMarkets(e,model);
  const columns=furyOddsNode('div','fo-market-columns');columns.append(furyOddsNode('span','','Market'),furyOddsNode('span','','Odds'),furyOddsNode('span','','FURY model %'));
@@ -4177,7 +4231,7 @@ function renderOddsSchedule(){
   oddsRowsEl.replaceChildren();
   let ready=0;
   for(const e of filtered){const model=filteredFixture(e,furyEstimateEvent(e));if(model)ready++;oddsRowsEl.append(furyBuildOddsMatchCard(e,model));}
-  if(!filtered.length&&oddsBookEl.value==='kalshi'&&!bookRows.length)oddsRowsEl.append(furyOddsNode('div','fo-empty','Kalshi 1X2 requires an open market and matching scheduled teams. Try Premier League and All match dates.'));else if(!filtered.length)oddsRowsEl.append(furyOddsNode('div','fo-empty',!bookRows.length&&oddsBookEl.value!=='auto'?'No '+oddsBookEl.selectedOptions[0].textContent+' prices were returned for this league selection.':oddsScheduleData.length?'No fixtures match these filters.':'No upcoming fixtures with bookmaker odds were returned.'));
+  if(!filtered.length&&oddsBookEl.value==='kalshi'&&!bookRows.length)oddsRowsEl.append(furyOddsNode('div','fo-empty','Kalshi requires an open market and matching scheduled teams. Try Premier League and All match dates.'));else if(!filtered.length)oddsRowsEl.append(furyOddsNode('div','fo-empty',!bookRows.length&&oddsBookEl.value!=='auto'?'No '+oddsBookEl.selectedOptions[0].textContent+' prices were returned for this league selection.':oddsScheduleData.length?'No fixtures match these filters.':'No upcoming fixtures with bookmaker odds were returned.'));
   document.getElementById('oddsSummary').textContent=`${filtered.length} fixtures · ${ready} with FURY model`;
   syncOddsExpandAll();furyOddsApplySelectedPick();
  }finally{v3RenderCache=prior}
@@ -4230,14 +4284,19 @@ async function loadOddsSchedule(force=false){
  [...new Set(events.map(oddsDateKey).filter(Boolean))].sort().forEach(day=>{const o=document.createElement('option');o.value=day;o.textContent=new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});oddsDateEl.appendChild(o)});
  oddsDateEl.value=[...oddsDateEl.options].some(o=>o.value===previous)?previous:'all';
  const lastSaved=results.filter(r=>r.status==='fulfilled').map(r=>r.value.data?.updated_at).filter(Boolean).sort().at(-1);
- oddsStatusEl.textContent=(errors.length?`Loaded ${chosen.size} fixtures. ${errors.join(' | ')}`:`${chosen.size} fixtures loaded from saved odds. Times shown in your browser's local timezone.`)+(lastSaved?` Last saved: ${new Date(lastSaved).toLocaleString()}.`:' Click Refresh odds to download new prices.')+(warnings.length?` ${warnings.join(' | ')}`:'');
+ oddsStatusEl.textContent=(errors.length?`Loaded ${chosen.size} fixtures. ${errors.join(' | ')}`:`${chosen.size} fixtures loaded from saved odds. Times shown in your browser's local timezone.`)+(lastSaved?` Last saved: ${new Date(lastSaved).toLocaleString()}.`:' Use Refresh other books to update saved prices.')+(warnings.length?` ${warnings.join(' | ')}`:'');
  renderOddsSchedule();
  void furyEnsureModels(events).then(()=>{if(sequence===oddsRequestSequence)renderOddsSchedule()});
 }
 oddsLeagueEl.addEventListener('change',()=>void loadOddsSchedule(false));
 oddsSearchEl.addEventListener('input',renderOddsSchedule);
 oddsDateEl.addEventListener('change',renderOddsSchedule);
-document.getElementById('oddsRefresh').addEventListener('click',()=>void loadOddsSchedule(true));
+document.getElementById('oddsRefresh').addEventListener('click',async ev=>{
+ const btn=ev.currentTarget;
+ if(btn.disabled||!confirm('Refresh other bookmakers for '+(oddsLeagueEl.value==='all'?'all supported leagues':oddsLeagueLabels[oddsLeagueEl.value])+'? This uses The Odds API credits. Kalshi updates automatically.'))return;
+ btn.disabled=true;
+ try{await loadOddsSchedule(true)}finally{btn.disabled=false}
+});
 </script>
 <script id="fury-collapsible-sidebar-js">
 (function(){
@@ -4933,7 +4992,7 @@ function furyRenderDashboard(){
  host.replaceChildren();status.textContent=rows.length?(current.length?'Today':'Upcoming fixtures')+' · '+rows.length+' matches · scores refresh every 60 seconds':oddsStatusEl.textContent;
  for(const e of rows){const row=document.createElement('div');row.className='dash-match';const fixture=document.createElement('div');fixture.className='dash-fixture';const meta=document.createElement('small');meta.textContent=(oddsLeagueLabels[e.league]||e.league)+' · '+oddsKickoff(e);fixture.append(meta,furyTeamElement(e.home_team,e.league),furyTeamElement(e.away_team,e.league));const prediction=document.createElement('div');prediction.className='dash-pred';const label=document.createElement('small');label.textContent='Prediction';const score=document.createElement('strong');const m=filteredFixture(e,furyEstimateEvent(e));if(m){label.textContent=(m.origin==='Preview'?'Preview':'Prediction')+' · xG '+m.eh.toFixed(2)+'–'+m.ea.toFixed(2)}score.textContent=m?[m.probs.best.h,m.probs.best.a].join(' – '):'N/A';prediction.append(label,score);row.append(fixture,prediction,furyMakeLiveScore(e));host.append(row);}
 }
-document.getElementById('dashRefresh').onclick=()=>{oddsLeagueEl.value='all';void loadOddsSchedule(true)};
+document.getElementById('dashRefresh').onclick=()=>{oddsLeagueEl.value='all';void loadOddsSchedule(false)};
 </script><script>(()=>{const q=new URLSearchParams(location.search);if(q.has('dashboardBridge')){async function verifyDashboardUser(){try{if(!document.body.classList.contains('fury-authorized'))return false;const {token,url,apikey}=await window.furyAIAuth();if(!token||!url||!apikey)return false;const base=new URL(url);const r=await fetch(base.origin+'/auth/v1/user',{headers:{Authorization:'Bearer '+token,apikey},cache:'no-store'});return r.ok&&!!(await r.json()).id}catch{return false}}window.addEventListener('message',async e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='FURY_TODAY_REQUEST')return;const {seq,events,venueOnly,sample}=e.data;if(!Array.isArray(events))return;for(let i=0;i<20&&!document.body.classList.contains('fury-authorized');i++)await new Promise(r=>setTimeout(r,500));if(!document.body.classList.contains('fury-authorized')){parent.postMessage({type:'FURY_TODAY_RESULT',seq,locked:true},location.origin);return}const pred={};try{if(!await verifyDashboardUser())throw Error("Sign in required");furySyncProjectionPrefs();await furyEnsureModels(events);for(const event of events){const m=furyEstimateEvent(event,{dashboard:true,sample,venueOnly:venueOnly!==false});if(m){const view=filteredFixture(event,m,{sample,venue:venueOnly!==false});
  const info=z=>({probs:z.probs,goalPick:modelGoal(z),sot:z.teamStats?.sot,corners:z.teamStats?.corners,homeN:z.homeN,awayN:z.awayN,venueOnly:z.venueOnly,xg:[z.eh,z.ea],score:z.probs.best.h+'–'+z.probs.best.a});
  if(view||m)pred[event.id]={...info(view||m),fixed:!!m.locked,origin:view===m?m.origin:'Filtered'};}}}catch(err){parent.postMessage({type:'FURY_TODAY_RESULT',seq,locked:true},location.origin);return}if(!await verifyDashboardUser()){parent.postMessage({type:'FURY_TODAY_RESULT',seq,locked:true},location.origin);return}parent.postMessage({type:'FURY_TODAY_RESULT',seq,pred},location.origin)})}else if(q.has('fixture')){let event;try{event=JSON.parse(q.get('fixture'))}catch{return}const timer=setInterval(()=>{if(document.body.classList.contains('fury-authorized')){clearInterval(timer);void furyOpenMatchAnalysis(event)}},500);setTimeout(()=>clearInterval(timer),120000)}})();</script><style>#furyGlossary{width:min(850px,92vw);max-height:85dvh;box-sizing:border-box;background:#121520;color:#f5f5fb;border:1px solid #605097;border-radius:16px;padding:20px;font:15px system-ui;overflow:auto}#furyGlossary::backdrop{background:#0009}#furyGlossary h2{margin:0;color:#b6b9d1}#furyGlossary h3{font-size:16px;color:#b6b9d1;margin:0 0 8px}#furyGlossary p{margin:5px 0;line-height:1.5}#furyGlossary article{border:1px solid #282b39;border-radius:10px;padding:12px;margin:8px 0}#furyGlossary input{box-sizing:border-box;width:100%;padding:12px;border-radius:8px;background:#222635;color:white;border:1px solid #678}#furyGlossary button{padding:8px 12px;border:1px solid #678;border-radius:8px;background:#222635;color:white;cursor:pointer}#furyGlossary [hidden]{display:none!important}#furyGlossary .gl-head{position:sticky;top:-20px;background:#121520;padding:10px 0;z-index:1}</style><dialog id="furyGlossary" aria-labelledby="furyGlossaryTitle"><div class="gl-head"><button style="float:right" type="button" onclick="this.closest('dialog').close()" aria-label="Close / Cerrar">✕</button><h2 id="furyGlossaryTitle">Glossary / Glosario</h2><p>Football, NFL &amp; analytics / Fútbol, NFL y análisis</p><input id="furyGlossarySearch" type="search" placeholder="Search terms / Buscar términos" aria-label="Search glossary / Buscar en glosario"><p><button type="button" data-lang="both">EN + ES</button> <button type="button" data-lang="en">English</button> <button type="button" data-lang="es">Español</button></p></div><div id="furyGlossaryEntries"><article><h3>SOT · Shots on Target</h3><p lang="en"><b>EN</b> Shots that score or would enter the goal but for a save or qualifying defensive intervention.</p><p lang="es"><b>ES</b> Tiros a puerta: remates que terminan en gol o que habrían entrado sin una intervención defensiva válida.</p></article><article><h3>Shots</h3><p lang="en"><b>EN</b> All attempts, including off-target and blocked shots, depending on provider.</p><p lang="es"><b>ES</b> Remates totales, incluidos desviados y bloqueados, según el proveedor.</p></article><article><h3>Corners</h3><p lang="en"><b>EN</b> Corner kicks earned by a team.</p><p lang="es"><b>ES</b> Tiros de esquina obtenidos por un equipo.</p></article><article><h3>xG · Expected Goals</h3><p lang="en"><b>EN</b> Estimated goal probability summed across shots.</p><p lang="es"><b>ES</b> Goles esperados según la calidad de los remates.</p></article><article><h3>xGA · Expected Goals Against</h3><p lang="en"><b>EN</b> Expected goals conceded.</p><p lang="es"><b>ES</b> Goles esperados en contra.</p></article><article><h3>xA · Expected Assists</h3><p lang="en"><b>EN</b> Expected assists according to the provider model.</p><p lang="es"><b>ES</b> Asistencias esperadas según el modelo del proveedor.</p></article><article><h3>GF / GA</h3><p lang="en"><b>EN</b> Goals for / goals against.</p><p lang="es"><b>ES</b> Goles a favor / goles en contra.</p></article><article><h3>Home / Away / Total</h3><p lang="en"><b>EN</b> Home matches / away matches / all matches.</p><p lang="es"><b>ES</b> Partidos de local / visitante / todos.</p></article><article><h3>Poisson</h3><p lang="en"><b>EN</b> Statistical distribution used to estimate goal-count probabilities.</p><p lang="es"><b>ES</b> Distribución estadística utilizada para estimar probabilidades de goles.</p></article><article><h3>Projected score</h3><p lang="en"><b>EN</b> Estimated score, not the actual result.</p><p lang="es"><b>ES</b> Marcador estimado, no el resultado real.</p></article><article><h3>Player Stats / Player Props</h3><p lang="en"><b>EN</b> Individual statistics / markets based on player performance.</p><p lang="es"><b>ES</b> Estadísticas individuales / mercados sobre rendimiento individual.</p></article><article><h3>L5 / L10</h3><p lang="en"><b>EN</b> Last five / ten eligible games.</p><p lang="es"><b>ES</b> Últimos cinco / diez partidos válidos.</p></article><article><h3>Hit Rate</h3><p lang="en"><b>EN</b> Historical percentage meeting a condition; not a guaranteed future probability.</p><p lang="es"><b>ES</b> Porcentaje histórico que cumple una condición; no garantiza resultados futuros.</p></article><article><h3>Average / Mean</h3><p lang="en"><b>EN</b> Sum divided by the number of valid observations.</p><p lang="es"><b>ES</b> Suma dividida entre el número de observaciones válidas.</p></article><article><h3>RB / QB / WR / TE</h3><p lang="en"><b>EN</b> Running back / quarterback / wide receiver / tight end.</p><p lang="es"><b>ES</b> Corredor / mariscal de campo / receptor abierto / ala cerrada.</p></article><article><h3>Rushing Yards / Rush Attempts</h3><p lang="en"><b>EN</b> Yards gained rushing / number of rushing attempts.</p><p lang="es"><b>ES</b> Yardas terrestres / intentos de carrera.</p></article><article><h3>Passing Yards / Pass Completions</h3><p lang="en"><b>EN</b> Passing yards / completed passes.</p><p lang="es"><b>ES</b> Yardas de pase / pases completos.</p></article><article><h3>Passing TDs</h3><p lang="en"><b>EN</b> Touchdown passes.</p><p lang="es"><b>ES</b> Pases de anotación.</p></article><article><h3>Receptions / Receiving Yards</h3><p lang="en"><b>EN</b> Caught passes / yards gained receiving.</p><p lang="es"><b>ES</b> Recepciones / yardas por recepción.</p></article><article><h3>Tracker</h3><p lang="en"><b>EN</b> Progress of a statistic during a game.</p><p lang="es"><b>ES</b> Seguimiento del progreso de una estadística durante el partido.</p></article><article><h3>Odds / Implied Probability</h3><p lang="en"><b>EN</b> Market price; decimal implied probability = 100 divided by odds, as a percentage.</p><p lang="es"><b>ES</b> Momio; probabilidad implícita porcentual = 100 dividido entre el momio decimal.</p></article><article><h3>Over / Under</h3><p lang="en"><b>EN</b> Above / below a statistical line. Over 2.5 goals requires at least 3.</p><p lang="es"><b>ES</b> Más / menos de una línea. Over 2.5 goles requiere al menos 3.</p></article><article><h3>BTTS</h3><p lang="en"><b>EN</b> Both teams to score at least one goal.</p><p lang="es"><b>ES</b> Ambos equipos anotan al menos un gol.</p></article><article><h3>1X2 / Moneyline / Spread</h3><p lang="en"><b>EN</b> Home/draw/away; winner market; points or goals handicap.</p><p lang="es"><b>ES</b> Local/empate/visitante; mercado de ganador; hándicap de puntos o goles.</p></article><article><h3>Parlay / Add to Parlay</h3><p lang="en"><b>EN</b> Combined selections / add a selection. Usually all legs must win.</p><p lang="es"><b>ES</b> Combinación de selecciones / agregar una selección. Normalmente todas deben acertarse.</p></article><article><h3>Dashboard / Prediction / Rankings</h3><p lang="en"><b>EN</b> Main panel / forecast / rankings.</p><p lang="es"><b>ES</b> Panel principal / predicción / clasificaciones.</p></article><article><h3>View Match Analysis</h3><p lang="en"><b>EN</b> Open the matchup analysis.</p><p lang="es"><b>ES</b> Abrir el análisis del enfrentamiento.</p></article><article><h3>Live / HT / FT / Pending</h3><p lang="en"><b>EN</b> In progress / halftime / full time / awaiting result.</p><p lang="es"><b>ES</b> En vivo / medio tiempo / final / pendiente.</p></article><article><h3>Exact score / Result / OK / X</h3><p lang="en"><b>EN</b> Exact score / outcome / correct / incorrect. Correct outcome does not imply exact score.</p><p lang="es"><b>ES</b> Marcador exacto / resultado / acierto / fallo. Acertar el resultado no implica acertar el marcador.</p></article></div><p id="furyGlossaryEmpty" hidden>No results / Sin resultados</p></dialog><script>(()=>{const d=document.getElementById('furyGlossary'),q=document.getElementById('furyGlossarySearch'),cards=[...d.querySelectorAll('article')];const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();q.addEventListener('input',()=>{let n=0;cards.forEach(c=>{c.hidden=!norm(c.textContent).includes(norm(q.value.trim()));if(!c.hidden)n++});document.getElementById('furyGlossaryEmpty').hidden=n>0});d.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{d.querySelectorAll('article p').forEach(p=>p.hidden=b.dataset.lang!=='both'&&p.lang!==b.dataset.lang)}));document.querySelectorAll('[data-fury-glossary]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();d.showModal();q.focus()}));})();</script><style id="fury-projections-midnight-blue">
@@ -5366,9 +5425,13 @@ function kPaint(card,g){
  const odds=kMatch(g,data.markets);
  msg=Date.now()-data.at>35000||data.at<g.scoreChangedAt?'Updating…':!odds?'No matching open market':
  '1  '+odds[0]+'   ·   X  '+odds[1]+'   ·   2  '+odds[2]+'  |  '+new Date(data.at).toLocaleTimeString();
+ if(odds&&msg!=='Updating…'){
+ for(const t of odds.lines)msg+='\nGoals '+t.point+'   ·   Over '+(t.over?.toFixed(2)||'—')+'   ·   Under '+(t.under?.toFixed(2)||'—');
+ if(data.markets.totalsMissing)msg+='\nTotals unavailable';
+ }
  }
  panel.textContent='Kalshi  ·  '+msg;
- panel.title='Home / Draw / Away • Decimal odds from Yes asks before fees • Local fetch time • — means no ask';
+ panel.title='Home / Draw / Away • Decimal odds from Yes and No asks before fees • Local fetch time • — means no ask';
 }
 async function kRefresh(){
  if(document.hidden||!activeLive())return;
@@ -5380,12 +5443,7 @@ async function kRefresh(){
  kCache.set(key,{...old,busy:true});
  void (async()=>{
  try{
- const url=new URL(KALSHI_PROXY);
- url.search=new URLSearchParams({series_ticker:kSeries[key],status:'open',limit:'1000'});
- const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});
- if(!r.ok)throw Error(r.status);
- const {markets}=await r.json();
- if(!Array.isArray(markets))throw Error('Invalid response');
+ const markets=await kFetchMarkets(key);
  kCache.set(key,{markets,at:Date.now()});
  }catch{ kCache.set(key,{error:true,at:Date.now()}); }
  for(const c of liveRoot.children){
@@ -5996,7 +6054,15 @@ sync();window.addEventListener('load',()=>window.fsMark(document.querySelector('
 #oddsTab #oddsScheduleRows .fury-odds-match-card{min-width:0;max-width:100%;margin:0}
 #oddsTab #oddsScheduleRows .fo-crest{display:flex;align-items:center;justify-content:center;min-width:0}
 #oddsTab #oddsScheduleRows .fo-card-info{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;margin-top:9px;font-size:10px;color:#d4d6ec}
-#oddsTab .fo-book{padding:4px 8px;background:#8d71f626;color:white;border:1px solid #b4a2ff70;border-radius:6px;font-weight:750;font-size:11px}
+#oddsTab .fo-book{--ink:#dfd6ff;--bg:#312855;--rim:#8672cd;display:inline-flex;align-items:center;gap:6px;padding:4px 8px 4px 5px;background:var(--bg);color:var(--ink);border:1px solid var(--rim);border-radius:7px;font-weight:750;font-size:11px;white-space:nowrap;line-height:16px}
+#oddsTab .fo-book[data-brand=kalshi]{--ink:#73f0c6;--bg:#073931;--rim:#149b78}
+#oddsTab .fo-book[data-brand=draftkings]{--ink:#c0f888;--bg:#223919;--rim:#7fb645}
+#oddsTab .fo-book[data-brand=fanduel]{--ink:#a7dbff;--bg:#0b315f;--rim:#388cea}
+#oddsTab .fo-book[data-brand=betmgm]{--ink:#f6d792;--bg:#382d19;--rim:#ac8844}
+#oddsTab .fo-brand-icons{display:inline-flex;align-items:center;isolation:isolate}
+#oddsTab .fo-brand-icons img{width:16px;height:16px;object-fit:contain;border-radius:4px;background:var(--bg);box-shadow:0 0 0 1px var(--bg);margin:0}
+#oddsTab .fo-brand-icons img+img{margin-left:-3px}
+#oddsTab .fo-card-info .fo-model-meta{flex:1 1 106px}
 #oddsTab .fo-model-meta{font-size:10px;color:#d4d6ec;text-align:right;overflow-wrap:anywhere}
 #oddsTab .fo-market-columns,#oddsTab .fo-market-row{display:grid;grid-template-columns:minmax(0,1fr) 57px 95px;gap:6px;align-items:center;min-width:0}
 #oddsTab .fo-market-columns{padding:4px 6px 7px;font-size:10px;font-weight:800;color:#a9aec7;text-transform:uppercase;letter-spacing:.25px;border-bottom:1px solid #303449}
