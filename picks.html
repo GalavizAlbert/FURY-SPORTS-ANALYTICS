@@ -410,12 +410,12 @@ body:has(#multiSlip:not([hidden])) main{padding-bottom:140px}
  <div class="parlay-body">
   <div id="parlayLegs"></div>
   <div class="parlay-stake"><div><label for="parlayStake">Stake amount</label><input id="parlayStake" type="number" min="0" step="0.01" inputmode="decimal" placeholder="100"></div><div><label for="parlayCurrency">Currency</label><select id="parlayCurrency"><option>USD</option><option>MXN</option></select></div></div>
-  <div class="parlay-summary"><div class="parlay-metric"><small>Stake</small><strong id="parlayCombined">—</strong></div><div class="parlay-metric"><small>Fury est. payout</small><strong id="parlayReturn">—</strong></div><div class="parlay-metric"><small>Est. profit</small><strong id="parlayProfit">—</strong></div></div>
+  <div class="parlay-summary"><div class="parlay-metric"><small>Stake</small><strong id="parlayCombined">—</strong></div><div class="parlay-metric"><small><span id="parlayEstimateLabel">Fury est. payout</span></small><strong id="parlayReturn">—</strong></div><div class="parlay-metric"><small>Est. profit</small><strong id="parlayProfit">—</strong></div></div>
   <p id="parlayEstimateNote"></p>
   <section class="parlay-combo" aria-label="Kalshi combo pricing">
    <div class="parlay-combo-head"><strong>Kalshi combo</strong><button id="parlayComboCheck" type="button">Check live market</button></div>
    <p id="parlayComboStatus" role="status">No live combo checked.</p>
-   <div class="parlay-summary"><div class="parlay-metric"><small>Combo payout</small><strong id="parlayComboReturn">—</strong></div><div class="parlay-metric"><small id="parlayComboFeeLabel">Fees</small><strong id="parlayComboFees">—</strong></div><div class="parlay-metric"><small>Net profit</small><strong id="parlayComboProfit">—</strong></div></div>
+   <div class="parlay-summary"><div class="parlay-metric"><small id="parlayComboPayoutLabel">Combo payout</small><strong id="parlayComboReturn">—</strong></div><div class="parlay-metric"><small id="parlayComboFeeLabel">Fees</small><strong id="parlayComboFees">—</strong></div><div class="parlay-metric"><small>Net profit</small><strong id="parlayComboProfit">—</strong></div></div>
    <small id="parlayComboDetail">Public market quotes are not guaranteed executable RFQs. Saved slips stay local.</small>
    <details><summary>Use a known combo ticker</summary><div class="parlay-combo-fields"><label class="wide">Kalshi market ticker<input type="text" id="parlayComboTicker" maxlength="180" autocomplete="off" placeholder="Optional: exact combo ticker"></label></div><small>Check live market verifies every selected leg against this ticker.</small></details>
    <details><summary>Enter a quote from Kalshi manually</summary><div class="parlay-combo-fields"><label>Total cost (incl. fees)<input id="parlayManualCost" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="6.99"></label><label>Maximum payout<input id="parlayManualPayout" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="117.05"></label><label class="wide">Fee included in cost (optional)<input id="parlayManualFee" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Unknown"></label></div><div class="parlay-combo-actions"><button id="parlayManualApply" type="button">Compare quote</button><button id="parlayManualClear" type="button">Clear quote</button></div><small>USD only. Enter values from the same Kalshi slip. Manual comparison is not live or verified.</small></details>
@@ -1456,12 +1456,127 @@ function parlayLegKey(l){const teams=String(l.event||'').split(/\s+(?:vs?\.?|@)\
 function parlayGameKey(l){return [l.league,l.date,String(l.event||'').split(/\s+(?:vs?\.?|@)\s+/i).map(liveNorm).sort().join('|')].join('~')}
 function parlayValidOdds(n){return Number.isFinite(n)&&n>1&&n<=10000}
 function parlayProbability(n){return parlayValidOdds(n)?100/n:null}
+// Pricing model v2: conditional Gaussian factor model, using ask-implied marginal inputs.
+// Loadings are transparent scenario assumptions, NOT trained correlations or a Kalshi pricing formula.
+// Unknown relationships remain independent only inside a partial scenario; no model price for
+// wholly unsupported same-game groups. Integrate conditional probabilities (not hit counting).
+function parlayNormalCDF(x){
+ const t=1/(1+.2316419*Math.abs(x)),d=.3989422804014327*Math.exp(-x*x/2);
+ const v=1-d*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+ return x>=0?v:1-v
+}
+function parlayNormalInv(p){let a=-9,b=9;for(let i=0;i<40;i++){const m=(a+b)/2;if(parlayNormalCDF(m)<p)a=m;else b=m}return (a+b)/2}
+function parlayHalton(index,base){let f=1,r=0;while(index>0){f/=base;r+=f*(index%base);index=Math.floor(index/base)}return r}
+const PARLAY_FACTOR_PRIMES=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151];
+const parlayModelCache=new Map();
+function parlayModelLeg(l){
+ const p=pkParsePick(l.selection,l.league),f={};if(!p)return {f,p};
+ const sign=p.side==='Under'?-1:1,league=l.league,teams=String(l.event).split(/\s+(?:vs?\.?|@)\s+/i);
+ const teamCode=x=>league==='NFL'?scNflCode(x,league):teams.map(liveNorm).includes(liveNorm(x))?liveNorm(x):'';
+ let team=p.kind==='teamtotal'?teamCode(p.teamName):['spread','ml'].includes(p.kind)?teamCode(p.side):'';
+ const market=p.prop?.market||'',player=liveNorm(p.prop?.name),passing=/^(passing yards|pass completions|pass attempts|passing attempts|passing touchdowns)$/.test(market),receiving=/^(receptions|receiving yards|receiving touchdowns)$/.test(market);
+ // Only infer NFL player team from the exact market ticker's subject prefix and a known matchup code.
+ if(p.kind==='prop'&&league==='NFL'&&l.source==='Kalshi'&&l.eventTicker&&String(l.marketTicker).startsWith(l.eventTicker+'-')){
+  const subject=l.marketTicker.slice(l.eventTicker.length+1).split('-')[0],codes=teams.map(teamCode).filter(Boolean);
+  const aliases={JAC:['JAX'],GB:['GNB'],KC:['KAN'],NE:['NWE'],SF:['SFO'],TB:['TAM'],LV:['LVR'],NO:['NOR'],WAS:['WSH']};
+  const hits=codes.filter(c=>[c,...(aliases[c]||[])].some(a=>subject.startsWith(a)&&subject.length>a.length));
+  if(hits.length===1)team=hits[0]
+ }
+ if(p.kind==='teamtotal'&&team){f['team:'+team]=.78*sign;f.tempo=.35*sign}
+ if(p.kind==='total')f.tempo=.75*sign;
+ if(['spread','ml'].includes(p.kind)&&team){
+  f['team:'+team]=.72;
+  const opponent=teams.map(teamCode).find(c=>c&&c!==team);if(opponent)f['team:'+opponent]=-.48;
+ }
+ if(p.kind==='prop'&&player){
+  if(league==='NFL'&&passing){f['passer:'+player]=.73*sign;if(team)f['team:'+team]=.52*sign}
+  if(league==='NFL'&&receiving){f['receiver:'+player]=.68*sign;if(team)f['team:'+team]=.52*sign}
+  if(league==='NBA'){
+   const stats=market==='pra'?'points rebounds assists':market==='three pointers'?'points':market;
+   for(const stat of ['points','rebounds','assists'])if(stats.split(' ').includes(stat))f['player:'+player+':'+stat]=.48*sign;
+  }
+ }
+ // Identical underlying statistic: avoid treating alternate lines as independent.
+ const stat=(p.kind==='prop'&&player?'prop:'+player+':'+market:p.kind==='teamtotal'&&team?'tt:'+team:p.kind==='total'?'total':'');
+ return {f,p,stat,sign,team}
+}
+function parlayGroupPrice(legs){
+ if(legs.length===1)return {prob:1/legs[0].odds,modeled:0,unknown:0};
+ const entries=legs.map(l=>({l,prob:1/l.odds,...parlayModelLeg(l)}));
+ // Exact opposite sides of a market cannot both win, regardless of market price.
+ for(let i=0;i<entries.length;i++)for(let j=i+1;j<entries.length;j++){
+  const a=entries[i],b=entries[j];
+  if(a.team&&b.team&&a.team!==b.team&&['spread','ml'].includes(a.p?.kind)&&['spread','ml'].includes(b.p?.kind)){
+   const line=e=>e.p.kind==='ml'?0:Number(e.p.line);
+   if(line(a)+line(b)<=0)return {blocked:'Conflicting team result or spread conditions'};
+  }
+  if(a.l.marketTicker&&a.l.marketTicker===b.l.marketTicker&&a.l.marketSide&&b.l.marketSide&&a.l.marketSide!==b.l.marketSide)return {blocked:'Conflicting sides of the same market'};
+  if(a.stat&&a.stat===b.stat&&a.sign!==b.sign){
+   const over=a.sign===1?a:b,under=a.sign===-1?a:b;
+   if(over.p.line>=under.p.line)return {blocked:'Conflicting thresholds'};
+   return {blocked:'Overlapping alternate lines need an exact combo quote'};
+  }
+ }
+ // For nested half-point lines, only the strictest same-direction condition is required.
+ // Ask probabilities may be inconsistent across markets; refuse a misleading adjustment.
+ const keep=[],nested=new Set();
+ for(const e of entries){
+  if(!e.stat||e.p.line%1!==.5){keep.push(e);continue}
+  const old=keep.find(x=>x.stat===e.stat&&x.sign===e.sign&&x.p.line%1===.5);
+  if(!old){keep.push(e);continue}
+  const strict=e.sign===1?e.p.line>old.p.line:e.p.line<old.p.line;
+  const hi=strict?e:old,lo=strict?old:e;
+  if(hi.prob>lo.prob+.000001)return {blocked:'Inconsistent alternate-line asks; exact combo quote needed'};
+  if(strict)keep[keep.indexOf(old)]=e;
+  nested.add(e.stat)
+ }
+ let modeled=nested.size,unknown=0;
+ for(let i=0;i<keep.length;i++)for(let j=i+1;j<keep.length;j++){
+  const a=keep[i],b=keep[j],rho=Object.keys(a.f).reduce((v,k)=>v+a.f[k]*(b.f[k]||0),0);
+  if(Math.abs(rho)>.00001)modeled++;else unknown++;
+ }
+ if(!modeled)return {prob:null,modeled,unknown};
+ if(keep.length===1)return {prob:keep[0].prob,modeled,unknown};
+ const keys=[...new Set(keep.flatMap(e=>Object.keys(e.f)))].filter(k=>keep.filter(e=>e.f[k]).length>1).sort();
+ const rows=keep.map(e=>{const weights=keys.map(k=>e.f[k]||0),variance=weights.reduce((v,w)=>v+w*w,0);return {weights,residual:Math.sqrt(Math.max(.001,1-variance)),threshold:parlayNormalInv(e.prob)}});
+ let sum=0;const count=4096;
+ for(let i=1;i<=count;i++){
+  const z=keys.map((_,j)=>parlayNormalInv(parlayHalton(i,PARLAY_FACTOR_PRIMES[j])));
+  let joint=1;
+  for(const r of rows){const mu=r.weights.reduce((v,w,j)=>v+w*z[j],0);joint*=parlayNormalCDF((r.threshold-mu)/r.residual)}
+  sum+=joint
+ }
+ // Joint probability cannot exceed the rarest marginal, or fall below Frechet bounds.
+ const lower=Math.max(0,keep.reduce((v,e)=>v+e.prob,0)-keep.length+1),upper=Math.min(...keep.map(e=>e.prob));
+ return {prob:Math.min(upper,Math.max(lower,sum/count)),modeled,unknown}
+}
 function parlayCalculate(legs,stake){
  const valid=legs.length>=2&&legs.every(l=>parlayValidOdds(l.odds));
- const odds=valid?legs.reduce((v,l)=>v*l.odds,1):null;
  const sameGame=new Set(legs.map(parlayGameKey)).size<legs.length;
- const amount=Number(stake),canReturn=odds!==null&&String(stake).trim()!==''&&Number.isFinite(amount)&&amount>=0&&amount<=1e9;
- return {odds,return:canReturn?odds*amount:null,profit:canReturn?odds*amount-amount:null,sameGame};
+ const independent=valid?legs.reduce((v,l)=>v/l.odds,1):null;
+ let probability=independent,mode='independent',modeled=0,unknown=0,reason='';
+ if(valid&&sameGame){
+  const key=JSON.stringify(legs.map(l=>[parlayLegKey(l),l.odds,l.source,l.marketTicker,l.eventTicker,l.marketSide]).sort((x,y)=>x[0].localeCompare(y[0])));
+  let model=parlayModelCache.get(key);
+  if(!model){
+   const groups=new Map();for(const l of [...legs].sort((a,b)=>parlayLegKey(a).localeCompare(parlayLegKey(b)))){const k=parlayGameKey(l);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(l)}
+   let prob=1,m=0,u=0,blocked='';
+   for(const group of groups.values()){const g=parlayGroupPrice(group);m+=g.modeled||0;u+=g.unknown||0;if(g.blocked)blocked=g.blocked;if(g.prob===null||g.prob===undefined)prob=null;else if(prob!==null)prob*=g.prob}
+   model={prob,m,u,blocked};if(parlayModelCache.size>64)parlayModelCache.clear();parlayModelCache.set(key,model)
+  }
+  probability=model.prob;modeled=model.m;unknown=model.u;reason=model.blocked;mode=probability===null||reason?'unavailable':'correlation';if(reason)probability=null
+ }
+ const odds=probability>0?1/probability:null;
+ const amount=Number(stake),good=String(stake).trim()!==''&&Number.isFinite(amount)&&amount>=0&&amount<=1e9;
+ return {odds,probability,independent,independentReturn:good&&independent>0?amount/independent:null,return:good&&odds!==null?odds*amount:null,profit:good&&odds!==null?odds*amount-amount:null,sameGame,mode,modeled,unknown,reason}
+}
+function parlayPricingNote(r,legs,currency){
+ if(legs.length<2)return 'Add at least two distinct picks.';
+ if(r.independent===null)return 'Every leg needs an implied probability.';
+ const baseline='Independent reference: '+(r.independent*100).toFixed(2)+'% · '+parlayMoney(r.independentReturn,currency)+'.';
+ if(r.mode==='unavailable')return (r.reason||'Same-game relationships not modeled; no reliable adjusted payout.')+' '+baseline+' Reference only; check Kalshi.';
+ if(r.mode==='correlation')return 'Correlation scenario: '+(r.probability*100).toFixed(2)+'% implied joint probability. '+r.modeled+' modeled relationships; '+r.unknown+' unmodeled (treated independently). '+baseline+' Uncalibrated scenario, before fees; not a quote.';
+ return 'Independent-game estimate: '+(r.probability*100).toFixed(2)+'% implied joint probability, before fees; not a quote.'
 }
 function parlayMoney(n,c){return n===null?'—':new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:2,notation:n>=1e9?'compact':'standard'}).format(n)}
 function parlayOdds(n){return n===null?'—':n>=1e8?n.toExponential(2):n.toFixed(2)+'x'}
@@ -1485,7 +1600,8 @@ function parlaySummary(){
  parlay$('parlayReturn').textContent=parlayMoney(r.return,d.currency);
  parlay$('parlayProfit').textContent=parlayMoney(r.profit,d.currency);
  parlay$('parlayOpen').textContent='Parlay · '+d.legs.length;
- parlay$('parlayEstimateNote').textContent=d.legs.length<2?'Add at least two distinct picks.':r.odds===null?'Every leg needs a quote or manually entered implied probability to estimate a return.':(r.sameGame?'Same-game legs: unadjusted product; actual combo price may differ. ':'')+'Independent-leg product before fees; assumes all legs win. Not an executable Kalshi combo price or model forecast.';
+ parlay$('parlayEstimateLabel').textContent=r.sameGame?'Fury correlation est.':'Fury est. payout';
+ parlay$('parlayEstimateNote').textContent=parlayPricingNote(r,d.legs,d.currency);
  parlay$('parlaySave').disabled=d.legs.length<2;
  parlay$('parlayPicture').disabled=d.legs.length<2;
  parlayComboRender();
@@ -1497,7 +1613,7 @@ function parlayComboLegID(event,market,side){return [event,market,side].join('|'
 function parlayComboIDs(legs){
  if(legs.length<2||legs.some(l=>l.source!=='Kalshi'||!parlayTicker(l.marketTicker)||!parlayTicker(l.eventTicker)||!['yes','no'].includes(l.marketSide)))return null;
  const ids=legs.map(l=>parlayComboLegID(l.eventTicker,l.marketTicker,l.marketSide)).sort();
- return new Set(ids).size===ids.length?ids:null
+ return new Set(ids).size===ids.length&&new Set(legs.map(l=>l.marketTicker)).size===legs.length?ids:null
 }
 function parlayComboKey(){const d=parlayState.draft;return JSON.stringify([d.currency,d.stake,d.legs.map(l=>[parlayLegKey(l),l.odds,l.source,l.marketTicker,l.eventTicker,l.marketSide,l.quotedAt]).sort((a,b)=>a[0].localeCompare(b[0]))])}
 function parlayComboMatch(m,ids){
@@ -1532,19 +1648,20 @@ function parlayComboRender(){
  else if(q?.type==='manual'){
   payout=q.payout;fees=q.fee;profit=q.payout-q.cost;
   status.textContent='Manual Kalshi quote · '+new Date(q.at).toLocaleTimeString();
-  detail.textContent='User-entered total cost '+parlayMoney(q.cost,'USD')+'; '+(q.fee===null?'fee breakdown unknown.':'fee included in cost.')+' '+(Math.abs(q.cost-amount)>.005?'Cost differs from Fury stake by '+parlayMoney(q.cost-amount,'USD')+'. ':'')+'Not a live or verified executable quote.';
+  detail.textContent='Effective cost / payout: '+(100*q.cost/q.payout).toFixed(2)+'% · User-entered total cost '+parlayMoney(q.cost,'USD')+'; '+(q.fee===null?'fee breakdown unknown.':'fee included in cost.')+' '+(Math.abs(q.cost-amount)>.005?'Cost differs from Fury stake by '+parlayMoney(q.cost-amount,'USD')+'. ':'')+'Not a live or verified executable quote.';
  }else if(q?.type==='market'&&Date.now()<Math.min(q.at+PARLAY_COMBO_TTL,q.closeAt)){
-  const standard=d.legs.every(l=>l.league==='NBA'||l.league.startsWith('Soccer'));
+  const standard=false; // actual combo fee is not known from the public ask
   const b=parlayComboBudget(amount,q.price,q.depth,standard);
-  status.textContent='Exact Kalshi market · '+new Date(q.at).toLocaleTimeString();
-  if(b?.covered){payout=b.count;fees=b.fee;profit=b.profit;detail.textContent='Ask '+(100*q.price).toFixed(2)+'¢ · '+b.count.toFixed(2)+' contracts · '+(standard?'Est. cost incl. fee '+parlayMoney(b.cost,'USD')+'; standard taker fee estimate.':'Cost before fees '+parlayMoney(b.cost,'USD')+'; fee unknown.')+' Indicative only: price, depth and execution may change.'}
+  status.textContent='Live public Kalshi ask · '+new Date(q.at).toLocaleTimeString();
+  if(b?.covered){payout=b.count;fees=b.fee;profit=b.profit;detail.textContent='Ask '+(100*q.price).toFixed(2)+'¢ · '+b.count.toFixed(2)+' contracts · '+(standard?'Est. cost incl. fee '+parlayMoney(b.cost,'USD')+'; standard taker fee estimate.':'Cost before fees '+parlayMoney(b.cost,'USD')+'; fee unknown, so actual all-in payout and net profit may be lower.')+' Indicative only: price, depth and execution may change.'}
   else{detail.textContent='Ask '+(100*q.price).toFixed(2)+'¢ · insufficient displayed depth or budget for this size. Payout unavailable.'}
  }else{
   status.textContent=q?.type==='market'?'Market quote expired — check again.':parlayComboMessageKey===key&&parlayComboMessage?parlayComboMessage:'No exact combo quote checked.';
   detail.textContent='Only exact public combo order-book asks are shown. Custom RFQ needs authenticated Kalshi access; no trade is placed.';
  }
  parlay$('parlayComboReturn').textContent=parlayMoney(payout,'USD');
- parlay$('parlayComboFeeLabel').textContent=q?.type==='market'?'Est. fees':'Fees';
+ parlay$('parlayComboPayoutLabel').textContent=q?.type==='market'?'Payout before fees':q?.type==='manual'?'Quoted max payout':'Combo payout';
+ parlay$('parlayComboFeeLabel').textContent='Fees';
  parlay$('parlayComboFees').textContent=parlayMoney(fees,'USD');
  parlay$('parlayComboProfit').textContent=parlayMoney(profit,'USD');
 }
@@ -1577,13 +1694,13 @@ async function parlayComboCheck(refreshMissing=true){
  let foundMatch=false,best=null,cursor='',truncated=false;
  try{
   for(let i=0;i<(ticker?1:3);i++){
-   const url=new URL(PICKS_KALSHI_URL);url.search=new URLSearchParams(ticker?{combo_market:ticker}:{combo_markets:'1',...(cursor?{cursor}:{})});
+   const url=new URL(PICKS_KALSHI_URL);url.search=new URLSearchParams(ticker?{combo_market:ticker}:{combo_markets:'1',combo_legs:JSON.stringify(ids),...(cursor?{cursor}:{})});
    const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});
    if(!res.ok)throw Error('HTTP '+res.status);
    const data=await res.json();if(data.combo_version!==1||!Array.isArray(data.markets))throw Error('Worker update required');
    if(seq!==parlayComboSeq||key!==parlayComboKey())return;
    for(const m of data.markets){if(!parlayComboMatch(m,ids))continue;foundMatch=true;const q=parlayComboQuote(m);if(!q)continue;
-    const standard=d.legs.every(l=>l.league==='NBA'||l.league.startsWith('Soccer'));
+    const standard=false; // actual combo fee is not known from the public ask
     const b=parlayComboBudget(Number(d.stake),q.price,q.depth,standard);
     q.covered=!!b?.covered;if(!best||(q.covered&&!best.covered)||(q.covered===best.covered&&q.price<best.price))best=q;
    }
@@ -1600,7 +1717,7 @@ async function parlayComboCheck(refreshMissing=true){
    if(seq!==parlayComboSeq||key!==parlayComboKey())return;
    if(q){parlayCombo={...q,type:'market',key,at:Date.now()};clearTimeout(parlayComboTimer);parlayComboTimer=setTimeout(parlayComboRender,PARLAY_COMBO_TTL+100);return}
   }
-  parlayComboMessage=foundMatch?'Exact combo found, but no current usable ask.':ticker?'Ticker does not match every leg or is not open.':truncated?'No exact combo in the scanned pages. Custom RFQ may be needed.':'No exact public combo found. Custom RFQ may be needed.';
+  parlayComboMessage=foundMatch?'Exact combo found, but no current usable ask.':ticker?'Ticker does not match every leg or is not open.':truncated?'No exact combo in the scanned pages. Enter the Kalshi quote manually or use authenticated RFQ in Kalshi.':'No exact public combo found. Enter the Kalshi quote manually or request an RFQ in Kalshi.';
  }catch{if(seq===parlayComboSeq&&key===parlayComboKey())parlayComboMessage='Live combo unavailable. Check Worker deployment or enter the Kalshi quote manually.'}
  finally{parlayComboBusy=false;parlayComboRender()}
 }
@@ -1669,7 +1786,7 @@ function parlayRenderFeed(){
   const legs=parlayEl('div','private-parlay-legs');record.legs.forEach((leg,index)=>legs.append(parlayLegRow(leg,{id:'local-parlay-'+record.id+'-'+index,index})));tile.append(legs);
   const metrics=parlayEl('div','parlay-summary');
   for(const [label,value] of [['Stake',parlayMoney(record.stake.trim()!==''&&Number.isFinite(Number(record.stake))&&Number(record.stake)>=0?Number(record.stake):null,record.currency)],['Est. return',parlayMoney(calc.return,record.currency)],['Est. profit',parlayMoney(calc.profit,record.currency)]]){const m=parlayEl('div','parlay-metric');m.append(parlayEl('small','',label),parlayEl('strong','',value));metrics.append(m)}
-  tile.append(metrics,parlayEl('small','parlay-local-note',(calc.sameGame?'Same-game estimate, unadjusted. ':'')+'Independent-leg estimate before fees; not a Kalshi combo quote. Results are game-stat estimates.'));
+  tile.append(metrics,parlayEl('small','parlay-local-note',parlayPricingNote(calc,record.legs,record.currency)));
   const controls=parlayEl('div','private-parlay-buttons');controls.append(parlayButton('Load',()=>parlayLoadRecord(record)),parlayButton('Share picture',()=>parlayShareRecord(record)),parlayButton('Delete',()=>parlayDeleteRecord(record)));tile.append(controls);
   parlayUpdateStatus(tile);frag.append(tile);
   const row=parlayEl('div','private-parlay-short');
@@ -1801,7 +1918,7 @@ async function parlayPictureBlob(slip){
   const metaY=Math.max(114,50+36*pick.length);
   plans.push({leg,pick,game,branding,pickX,metaY,height:metaY+30*game.length+36});
  }
- const H=380+plans.reduce((n,p)=>n+p.height+15,0)+205;
+ const H=380+plans.reduce((n,p)=>n+p.height+15,0)+325;
  canvas.width=W;canvas.height=H;
  const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#171328');grad.addColorStop(.46,'#111625');grad.addColorStop(1,'#17152b');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
  ctx.fillStyle='#8051e8';ctx.fillRect(0,0,W,12);
@@ -1811,7 +1928,7 @@ async function parlayPictureBlob(slip){
  ctx.fillStyle='#b5b6ce';ctx.font='25px Arial, sans-serif';ctx.textAlign='right';ctx.fillText(data.legs.length+' LEGS',1030,81);ctx.textAlign='left';
  const boxes=[['STAKE',parlayMoney(Number.isFinite(Number(data.stake))&&data.stake.trim()!==''&&Number(data.stake)>=0&&Number(data.stake)<=1e9?Number(data.stake):null,data.currency)],['EST. PROFIT',parlayMoney(calc.profit,data.currency)],['EST. RETURN',parlayMoney(calc.return,data.currency)]];
  boxes.forEach(([label,value],i)=>{const x=45+i*332;parlayRounded(ctx,x,158,320,115,16,'#25213c','#443862');parlayCanvasText(ctx,[label],x+18,194,0,'#bdb2ea','700 20px Arial, sans-serif');parlayCanvasText(ctx,[value],x+18,240,0,'#76edbb','800 37px Arial, sans-serif')});
- parlayCanvasText(ctx,[data.currency+' · Fury estimate before fees (not a combo quote)'],48,315,0,'#ddd6fa','700 26px Arial, sans-serif');
+ parlayCanvasText(ctx,[data.currency+' · '+(calc.sameGame?'Correlation scenario / not a quote':'Independent estimate / not a quote')],48,315,0,'#ddd6fa','700 26px Arial, sans-serif');
  parlayCanvasText(ctx,['LEG DETAILS'],49,365,0,'#a998ed','700 23px Arial, sans-serif');ctx.textAlign='right';parlayCanvasText(ctx,['IMPLIED PROBABILITY'],1028,365,0,'#a998ed','700 20px Arial, sans-serif');ctx.textAlign='left';
  let y=389;
  for(const item of plans){
@@ -1829,8 +1946,8 @@ async function parlayPictureBlob(slip){
   parlayCanvasText(ctx,[leg.odds===null?'Quote unavailable':(leg.source||'Manual')+' quote'],119,base+30*game.length+3,0,'#c8b8fe','700 24px Arial, sans-serif');
   y+=height+15;
  }
- const note=calc.sameGame?'Same-game legs: unadjusted product, not a live combo quote.':'Estimates assume all legs win; actual prices may differ.';
- ctx.font='24px Arial, sans-serif';const notes=parlayWrap(ctx,note+' Estimates exclude fees. Probabilities are odds-implied, not predictions.',974);
+ const note=parlayPricingNote(calc,data.legs,data.currency);
+ ctx.font='24px Arial, sans-serif';const notes=parlayWrap(ctx,note+' Inputs are ask-implied, not forecasts.',974);
  parlayCanvasText(ctx,notes,50,y+38,31,'#b1b6cb','24px Arial, sans-serif');
  parlayCanvasText(ctx,['FURY SPORTS AI  /  '+new Date().toLocaleDateString()],50,H-30,0,'#8d7de2','700 22px Arial, sans-serif');
  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image export failed')),'image/png'));
@@ -1876,7 +1993,7 @@ function multiCurrent(selection,quote){const d=multi$;return cleanParlayLeg({eve
 function multiMarkQuote(button,selection){const l=multiCurrent(selection);if(!l)return;button.dataset.slipKey=parlayLegKey(l);button.dataset.slipSelected=String(multiLegs.some(x=>parlayLegKey(x)===button.dataset.slipKey))}
 function multiToggleQuote(button,quote,selection){if(multiBusy)return;const l=multiCurrent(selection,quote);if(!l||!pkParsePick(l.selection,l.league)||button.dataset.slipKey!==parlayLegKey(l))return;multiToggle({...l,note:multi$('freeNote').value.trim()});multiMarkQuote(button,selection)}
 function multiToggle(leg){if(multiBusy)return;const key=parlayLegKey(leg),i=multiLegs.findIndex(l=>parlayLegKey(l)===key);if(i>=0){multiLegs.splice(i,1);multiMessage='Pick removed.'}else if(multiLegs.length>=12){multiMessage='Maximum 12 selected picks.';multiRender();return}else{multiLegs.push(leg);multiMessage='Pick added.'}multiSave();multiRender()}
-function multiRender(){const d=multi$,n=multiLegs.length,host=d('multiSlipItems');d('multiSlip').hidden=!n&&!multiMessage;d('multiCount').textContent=n;d('multiType').textContent=n<2?'':new Set(multiLegs.map(parlayGameKey)).size===1?'Same game parlay':'Multi-game parlay';d('multiSlipToggle').setAttribute('aria-expanded',String(multiExpanded));d('multiChevron').textContent=multiExpanded?'⌄':'⌃';d('multiSlipBody').hidden=!multiExpanded;d('multiStatus').textContent=multiMessage;host.replaceChildren();for(const l of multiLegs){const row=statsElement('div','multi-row'),info=statsElement('div','');info.append(statsElement('strong','',l.selection),statsElement('small','',l.event+' · '+leagueLabel(l.league)+' · '+l.date));const probability=parlayProbability(l.odds),remove=statsElement('button','','×');remove.type='button';remove.disabled=multiBusy;remove.setAttribute('aria-label','Remove '+l.selection);remove.onclick=()=>multiToggle(l);row.append(info,statsElement('span','multi-prob',probability===null?'—':probability.toFixed(1)+'%'),remove);host.append(row)}d('multiPost').textContent=multiBusy?'Posting…':'Post '+n+' individual '+(n===1?'pick':'picks');d('multiPost').disabled=multiBusy||!n;d('multiParlay').textContent='Create parlay · '+n;d('multiParlay').disabled=multiBusy||n<2;d('multiClear').disabled=multiBusy||!n;for(const b of document.querySelectorAll('[data-slip-key]'))b.dataset.slipSelected=String(multiLegs.some(l=>parlayLegKey(l)===b.dataset.slipKey))}
+function multiRender(){const d=multi$,n=multiLegs.length,host=d('multiSlipItems');d('multiSlip').hidden=!n&&!multiMessage;d('multiCount').textContent=n;d('multiType').textContent=n<2?'':new Set(multiLegs.map(parlayGameKey)).size===1?'Same game parlay':new Set(multiLegs.map(parlayGameKey)).size<n?'Mixed · same-game legs':'Multi-game parlay';d('multiSlipToggle').setAttribute('aria-expanded',String(multiExpanded));d('multiChevron').textContent=multiExpanded?'⌄':'⌃';d('multiSlipBody').hidden=!multiExpanded;d('multiStatus').textContent=multiMessage;host.replaceChildren();for(const l of multiLegs){const row=statsElement('div','multi-row'),info=statsElement('div','');info.append(statsElement('strong','',l.selection),statsElement('small','',l.event+' · '+leagueLabel(l.league)+' · '+l.date));const probability=parlayProbability(l.odds),remove=statsElement('button','','×');remove.type='button';remove.disabled=multiBusy;remove.setAttribute('aria-label','Remove '+l.selection);remove.onclick=()=>multiToggle(l);row.append(info,statsElement('span','multi-prob',probability===null?'—':probability.toFixed(1)+'%'),remove);host.append(row)}d('multiPost').textContent=multiBusy?'Posting…':'Post '+n+' individual '+(n===1?'pick':'picks');d('multiPost').disabled=multiBusy||!n;d('multiParlay').textContent='Create parlay · '+n;d('multiParlay').disabled=multiBusy||n<2;d('multiClear').disabled=multiBusy||!n;for(const b of document.querySelectorAll('[data-slip-key]'))b.dataset.slipSelected=String(multiLegs.some(l=>parlayLegKey(l)===b.dataset.slipKey))}
 multi$('multiSlipToggle').onclick=()=>{multiExpanded=!multiExpanded;if(!multiLegs.length){multiMessage='';multiExpanded=false}multiRender()};
 multi$('multiClear').onclick=()=>{if(multiBusy||!confirm('Clear selected picks?'))return;multiLegs=[];multiMessage='';multiSave();multiRender()};
 multi$('multiParlay').onclick=()=>{if(multiBusy||multiLegs.length<2)return;const d=parlayState.draft,keys=new Set(d.legs.map(parlayLegKey)),added=multiLegs.filter(l=>!keys.has(parlayLegKey(l)));if(d.legs.length+added.length>12){multiMessage='Existing parlay draft plus selections exceeds 12 legs. Clear or edit the draft first.';multiRender();return}const previous=d.legs;d.legs=[...previous,...added.map(cleanParlayLeg)];if(!parlayPersist()){d.legs=previous;multiMessage='Could not save the parlay draft. Selections retained.';multiRender();return}multiLegs=[];multiMessage='';multiExpanded=false;multiSave();multiRender();parlayInvalidatePreview();parlayOpen();parlayNotice('Selections added to your parlay draft. Review and save to Picks.');for(const l of d.legs)if(!l.odds)void parlayFetchOdds(l)};
