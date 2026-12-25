@@ -450,6 +450,16 @@ body:has(#multiSlip:not([hidden])) main{padding-bottom:140px}
    <details><summary>Use a known combo ticker</summary><div class="parlay-combo-fields"><label class="wide">Kalshi market ticker<input type="text" id="parlayComboTicker" maxlength="180" autocomplete="off" placeholder="Optional: exact combo ticker"></label></div><small>Check live market verifies every selected leg against this ticker.</small></details>
    <details><summary>Enter a quote from Kalshi manually</summary><div class="parlay-combo-fields"><label>Total cost (incl. fees)<input id="parlayManualCost" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="6.99"></label><label>Maximum payout<input id="parlayManualPayout" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="117.05"></label><label class="wide">Fee included in cost (optional)<input id="parlayManualFee" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Unknown"></label></div><div class="parlay-combo-actions"><button id="parlayManualApply" type="button">Compare quote</button><button id="parlayManualClear" type="button">Clear quote</button></div><small>USD only. Enter values from the same Kalshi slip. Manual comparison is not live or verified.</small></details>
   </section>
+  <section class="parlay-combo" aria-label="Private Kalshi quote request">
+   <div class="parlay-combo-head"><strong>Request Kalshi quote</strong><small>Owner access</small></div>
+   <label for="parlayRFQToken">Private RFQ access token</label><input id="parlayRFQToken" type="password" autocomplete="off" maxlength="512" placeholder="Worker access token" style="font-size:16px;padding:7px">
+   <p id="parlayRFQStatus" role="status"></p>
+   <div class="parlay-summary"><div class="parlay-metric"><small>Budget incl. fees</small><strong id="parlayRFQBudget">—</strong></div><div class="parlay-metric"><small>Quoted max payout</small><strong id="parlayRFQPayout">—</strong></div><div class="parlay-metric"><small>Profit at budget</small><strong id="parlayRFQProfit">—</strong></div></div>
+   <small id="parlayRFQDetail"></small>
+   <button id="parlayRFQRequest" class="primary" type="button">Request live quote</button>
+   <div class="parlay-combo-actions"><button id="parlayRFQRefresh" type="button" hidden>Refresh quote</button><button id="parlayRFQCancel" type="button" hidden>Cancel request</button><button id="parlayRFQCopy" type="button" hidden>Copy selections</button><a href="https://kalshi.com" target="_blank" rel="noopener noreferrer" style="align-self:center;color:#b8a7ff;font-size:12px">Open Kalshi ↗</a></div>
+   <small>Requires owner configuration in Cloudflare. No private Kalshi key in this app. Opening Kalshi does not prefill the slip or accept the quote. Cancel unused requests before leaving.</small>
+  </section>
   <p id="parlayStatus" role="status"></p>
   <div class="parlay-controls"><button id="parlaySave" type="button" class="primary">Save to Picks</button><button id="parlayPicture" type="button">Share picture</button><button id="parlayClear" type="button">Clear</button></div>
   <div id="parlaySharePreview" hidden><img id="parlayShareImage" alt="Generated Fury Sports parlay picture"><div class="share-controls"><button type="button" id="parlayNativeShare" class="primary">Share image</button><button type="button" id="parlayDownload">Download PNG</button><button type="button" id="parlayHidePreview">Close preview</button></div></div>
@@ -1635,6 +1645,7 @@ function parlaySummary(){
  parlay$('parlaySave').disabled=d.legs.length<2;
  parlay$('parlayPicture').disabled=d.legs.length<2;
  parlayComboRender();
+ parlayRFQRender();
 }
 // Read-only public market comparison; never creates RFQs, trades or saves quote data remotely.
 const PARLAY_COMBO_TTL=30000;
@@ -1647,7 +1658,7 @@ function parlayComboIDs(legs){
 }
 function parlayComboKey(){const d=parlayState.draft;return JSON.stringify([d.currency,d.stake,d.legs.map(l=>[parlayLegKey(l),l.odds,l.source,l.marketTicker,l.eventTicker,l.marketSide,l.quotedAt]).sort((a,b)=>a[0].localeCompare(b[0]))])}
 function parlayComboMatch(m,ids){
- if(!ids||!Array.isArray(m?.mve_selected_legs)||m.mve_selected_legs.length!==ids.length||!pkActive(m)||m.is_provisional===true||Number(m.allowed_leg_misses??0)!==0||Number(m.notional_value_dollars??1)!==1)return false;
+ if(!ids||!Array.isArray(m?.mve_selected_legs)||m.mve_selected_legs.length!==ids.length||!pkActive(m)||m.is_provisional===true||m.allowed_leg_misses!==0||Number(m.notional_value_dollars??1)!==1)return false;
  const actual=m.mve_selected_legs.map(l=>parlayComboLegID(l.event_ticker,l.market_ticker,l.side)).sort();
  return ids.every((id,i)=>id===actual[i]);
 }
@@ -1751,6 +1762,103 @@ async function parlayComboCheck(refreshMissing=true){
  }catch{if(seq===parlayComboSeq&&key===parlayComboKey())parlayComboMessage='Live combo unavailable. Check Worker deployment or enter the Kalshi quote manually.'}
  finally{parlayComboBusy=false;parlayComboRender()}
 }
+// Owner-only authenticated quote preview. API credentials never enter the browser;
+// the separate access token stays in page memory/input only, never localStorage.
+let parlayRFQ=null,parlayRFQBusy=false,parlayRFQMessage='',parlayRFQRun=0,parlayRFQTimer=null;
+function parlayRFQKey(){const d=parlayState.draft;return JSON.stringify([d.currency,Number(d.stake),(parlayComboIDs(d.legs)||[])])}
+function parlayRFQRender(){
+ const d=parlayState.draft,valid=!!parlayComboIDs(d.legs)&&d.currency==='USD'&&Number.isFinite(Number(d.stake))&&Number(d.stake)>=1&&/^\d{1,4}(?:\.\d{1,2})?$/.test(d.stake.trim());
+ const current=parlayRFQ&&parlayRFQ.key===parlayRFQKey(),q=current&&parlayRFQ?.quote&&Date.now()-parlayRFQ.checkedAt<15000?parlayRFQ.quote:null;
+ const token=parlay$('parlayRFQToken').value.trim();
+ parlay$('parlayRFQRequest').disabled=parlayRFQBusy||!valid||token.length<32||!!parlayRFQ;
+ parlay$('parlayRFQRefresh').disabled=parlayRFQBusy||!parlayRFQ||token.length<32;
+ parlay$('parlayRFQCancel').disabled=parlayRFQBusy||!parlayRFQ||token.length<32;
+ parlay$('parlayRFQRefresh').hidden=!parlayRFQ;
+ parlay$('parlayRFQCancel').hidden=!parlayRFQ;
+ parlay$('parlayRFQCopy').hidden=!parlayRFQ&&d.legs.length===0;
+ let status=parlayRFQMessage;
+ if(parlayRFQ&&!current)status='Slip changed. Cancel this request before requesting a new quote.';
+ else if(parlayRFQ?.quote&&!q&&!parlayRFQBusy)status='Quote snapshot expired — refresh before relying on the price.';
+ else if(!status)status=valid?'Enter your private RFQ access token and request a quote.':'Select 2–12 exact Kalshi legs and a USD stake of at least $1.';
+ parlay$('parlayRFQStatus').textContent=status;
+ parlay$('parlayRFQBudget').textContent=current?parlayMoney(parlayRFQ.cost,'USD'):'—';
+ parlay$('parlayRFQPayout').textContent=q?parlayMoney(q.payout,'USD'):'—';
+ parlay$('parlayRFQProfit').textContent=q?parlayMoney(q.profit_at_full_budget,'USD'):'—';
+ parlay$('parlayRFQDetail').textContent=q?'Live snapshot · '+(q.price*100).toFixed(2)+'¢ per $1 payout · '+q.contracts.toFixed(2)+' contracts · '+parlayMoney(q.principal,'USD')+' principal before fees. Exact fee/debit not returned; budget includes fees. Profit shown at full budget. Price may change.':'Quotes are indicative until accepted on Kalshi. No order is submitted. RFQ access is separate from the public market comparison.';
+}
+async function parlayRFQCall(action,payload={}){
+ const token=parlay$('parlayRFQToken').value.trim();if(token.length<32)throw Error('Enter your private RFQ access token.');
+ const url=new URL('/rfq',PICKS_KALSHI_URL);
+ let res;try{res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({action,...payload}),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(action==='create'?60000:20000)})}catch{throw Error('RFQ connection unavailable. Check the Worker, allowed origin and credentials. If you submitted a request, check Kalshi before retrying.')}
+ let data;try{data=await res.json()}catch{throw Error('Private RFQ unavailable. Check the Worker deployment.')}
+ if(!res.ok||data?.rfq_version!==1)throw Error(data?.error||'Private RFQ unavailable. Check the Worker deployment.');
+ return data
+}
+function parlayRFQStop(){++parlayRFQRun;clearTimeout(parlayRFQTimer);parlayRFQTimer=null}
+function parlayRFQScheduleExpiry(){
+ clearTimeout(parlayRFQTimer);parlayRFQTimer=setTimeout(()=>parlayRFQRender(),15100)
+}
+async function parlayRFQStart(){
+ if(parlayRFQBusy||parlayRFQ)return;
+ const d=parlayState.draft,ids=parlayComboIDs(d.legs),cost=Number(d.stake);
+ if(!ids||d.currency!=='USD'||!Number.isFinite(cost)||cost<1){parlayRFQMessage='Select exact Kalshi legs and a valid USD budget.';parlayRFQRender();return}
+ if(!confirm('Request a live Kalshi quote for '+d.legs.length+' selections with a '+parlayMoney(cost,'USD')+' budget? This sends the selections to Kalshi but does not place a trade.'))return;
+ const key=parlayRFQKey(),legs=d.legs.map(l=>({event_ticker:l.eventTicker,market_ticker:l.marketTicker,side:l.marketSide})),description=d.legs.map(l=>l.event+' — '+l.selection);
+ parlayRFQBusy=true;parlayRFQMessage='Submitting exact selections to Kalshi…';parlayRFQRender();
+ try{
+  const data=await parlayRFQCall('create',{legs,target_cost:cost.toFixed(2)});
+  if(typeof data.session!=='string'||!data.session||typeof data.rfq_id!=='string'||!data.rfq_id)throw Error('Invalid response. Check Kalshi before retrying.');
+  parlayRFQ={key,cost,session:data.session,id:data.rfq_id,ticker:data.market_ticker,description,quote:null,checkedAt:0};parlayRFQMessage='RFQ submitted. Waiting for market makers…'
+ }catch(e){parlayRFQMessage=e.message||'Request unavailable. Check Kalshi before retrying.'}
+ finally{parlayRFQBusy=false;parlayRFQRender()}
+ if(parlayRFQ&&parlayRFQ.key===parlayRFQKey()&&parlay$('parlayDialog').open)void parlayRFQPoll(true)
+}
+async function parlayRFQPoll(auto=false){
+ if(parlayRFQBusy||!parlayRFQ)return;
+ parlayRFQStop();const run=parlayRFQRun,active=parlayRFQ;let tries=0;
+ const refresh=async()=>{
+  if(run!==parlayRFQRun||parlayRFQ!==active)return;
+  parlayRFQBusy=true;parlayRFQMessage='Checking Kalshi quote…';parlayRFQRender();
+  try{
+   const data=await parlayRFQCall('status',{session:active.session});
+   if(parlayRFQ!==active)return;
+   if(data.status==='closed'){parlayRFQ=null;parlayRFQMessage='RFQ closed. Request a new quote if needed.';return}
+   if(data.status==='quoted'&&data.quote&&[data.quote.payout,data.quote.principal,data.quote.price,data.quote.contracts,data.quote.profit_at_full_budget].every(Number.isFinite)){
+    active.quote=data.quote;active.checkedAt=Date.now();parlayRFQMessage='Kalshi RFQ quote received · '+new Date(active.checkedAt).toLocaleTimeString()+(data.partial?' · partial quote list':'');
+   }else{active.quote=null;parlayRFQMessage='No quote yet. Kalshi market makers may not respond.'}
+  }catch(e){active.quote=null;parlayRFQMessage=e.message||'Quote unavailable.';auto=false}
+  finally{parlayRFQBusy=false;parlayRFQRender()}
+  if(run!==parlayRFQRun||parlayRFQ!==active)return;
+  if(auto&&!active.quote&&++tries<6&&parlay$('parlayDialog').open&&!document.hidden&&active.key===parlayRFQKey())parlayRFQTimer=setTimeout(refresh,2500);
+  else if(active.quote)parlayRFQScheduleExpiry()
+ };
+ await refresh()
+}
+async function parlayRFQCancel(){
+ if(parlayRFQBusy||!parlayRFQ)return;
+ if(!confirm('Cancel the open quote request? No trade was placed by Fury.'))return;
+ parlayRFQStop();const active=parlayRFQ;parlayRFQBusy=true;parlayRFQMessage='Cancelling RFQ…';parlayRFQRender();
+ try{await parlayRFQCall('cancel',{session:active.session});parlayRFQ=null;parlayRFQMessage='Quote request cancelled.'}
+ catch(e){parlayRFQMessage=e.message||'Unable to cancel. Cancel in Kalshi if necessary.'}
+ finally{parlayRFQBusy=false;parlayRFQRender()}
+}
+async function parlayRFQCopy(){
+ const d=parlayState.draft;if(!parlayRFQ&&!d.legs.length)return;
+ const text=(parlayRFQ?['Kalshi combo '+parlayRFQ.ticker,'RFQ '+parlayRFQ.id,'Budget '+parlayMoney(parlayRFQ.cost,'USD'),...parlayRFQ.description]:['Fury Picks · '+d.legs.length+' selections',...d.legs.map(l=>l.event+' — '+l.selection+(l.marketTicker?' ['+l.marketTicker+' / '+l.marketSide+']':''))]).join('\n');
+ try{await navigator.clipboard.writeText(text);parlayRFQMessage='Selections copied. Open Kalshi to review or recreate the selections.'}catch{parlayRFQMessage='Clipboard unavailable. Open Kalshi to review the selection manually.'}
+ parlayRFQRender()
+}
+function parlayRFQInit(){
+ parlay$('parlayRFQToken').oninput=parlayRFQRender;
+ parlay$('parlayRFQRequest').onclick=()=>void parlayRFQStart();
+ parlay$('parlayRFQRefresh').onclick=()=>void parlayRFQPoll();
+ parlay$('parlayRFQCancel').onclick=()=>void parlayRFQCancel();
+ parlay$('parlayRFQCopy').onclick=()=>void parlayRFQCopy();
+ parlay$('parlayDialog').addEventListener('close',parlayRFQStop);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)parlayRFQStop();else parlayRFQRender()});
+ parlayRFQRender()
+}
+
 function parlayInvalidatePreview(){parlayPreviewSeq++;parlay$('parlaySharePreview').hidden=true;if(parlayImageURL)URL.revokeObjectURL(parlayImageURL);parlayImageURL=null;parlayImageFile=null}
 function parlayLegRow(leg,{draft=false,index=0,id=''}={}){
  const card=parlayEl('article','picktile pending parlay-leg private-leg');card.dataset.legKey=parlayLegKey(leg);
@@ -2009,6 +2117,7 @@ function parlayInit(){
  parlay$('parlayHidePreview').onclick=()=>parlayInvalidatePreview();
  parlay$('parlayDownload').onclick=()=>{if(!parlayImageURL)return;const a=document.createElement('a');a.href=parlayImageURL;a.download='Fury-Sports-Parlay.png';a.click()};
  parlay$('parlayNativeShare').onclick=()=>{if(!parlayImageFile)return;const file=parlayImageFile;try{navigator.share({files:[file],title:'Fury Sports AI Parlay'}).catch(e=>{if(e.name!=='AbortError')parlayNotice('Sharing unavailable. Use Download PNG.')})}catch{parlayNotice('Sharing unavailable. Use Download PNG.')}};
+ parlayRFQInit();
  parlaySummary();
 }
 
