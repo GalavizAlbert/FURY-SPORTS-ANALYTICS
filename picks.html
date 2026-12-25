@@ -456,9 +456,13 @@ body:has(#multiSlip:not([hidden])) main{padding-bottom:140px}
    <p id="parlayRFQStatus" role="status"></p>
    <div class="parlay-summary"><div class="parlay-metric"><small>Budget incl. fees</small><strong id="parlayRFQBudget">—</strong></div><div class="parlay-metric"><small>Quoted max payout</small><strong id="parlayRFQPayout">—</strong></div><div class="parlay-metric"><small>Profit at budget</small><strong id="parlayRFQProfit">—</strong></div></div>
    <small id="parlayRFQDetail"></small>
+   <p id="parlayRFQCompare" role="status"></p>
+   <small id="parlayRFQLast"></small>
+   <div class="parlay-combo-actions"><button id="parlayRFQExecute" type="button" hidden>Review &amp; accept quote</button><button id="parlayRFQExecutionCheck" type="button" hidden>Check execution</button><button id="parlayRFQExecutionDone" type="button" hidden>Finish review</button></div>
+   <small id="parlayRFQExecution" role="status"></small>
    <button id="parlayRFQRequest" class="primary" type="button">Request live quote</button>
    <div class="parlay-combo-actions"><button id="parlayRFQRefresh" type="button" hidden>Refresh quote</button><button id="parlayRFQCancel" type="button" hidden>Cancel request</button><button id="parlayRFQCopy" type="button" hidden>Copy selections</button><a href="https://kalshi.com" target="_blank" rel="noopener noreferrer" style="align-self:center;color:#b8a7ff;font-size:12px">Open Kalshi ↗</a></div>
-   <small>Requires owner configuration in Cloudflare. No private Kalshi key in this app. Opening Kalshi does not prefill the slip or accept the quote. Cancel unused requests before leaving.</small>
+   <small>Requires owner configuration in Cloudflare. No private Kalshi key in this app. Acceptance, if enabled, requires explicit confirmation. Quotes are not fills. Cancel unused requests before leaving.</small>
   </section>
   <p id="parlayStatus" role="status"></p>
   <div class="parlay-controls"><button id="parlaySave" type="button" class="primary">Save to Picks</button><button id="parlayPicture" type="button">Share picture</button><button id="parlayClear" type="button">Clear</button></div>
@@ -1625,15 +1629,23 @@ function cleanParlayLeg(l){
  if(!l||typeof l!=='object'||!l.event||!l.selection||!l.league||!l.date)return null;
  return {event:String(l.event).slice(0,180),selection:String(l.selection).slice(0,180),league:String(l.league).slice(0,100),date:String(l.date).slice(0,10),odds:parlayValidOdds(Number(l.odds))?Number(l.odds):null,source:['Kalshi','Manual'].includes(l.source)?l.source:'',quotedAt:Number(l.quotedAt)||0,marketTicker:l.source==='Kalshi'?parlayTicker(l.marketTicker):'',eventTicker:l.source==='Kalshi'?parlayTicker(l.eventTicker):'',marketSide:l.source==='Kalshi'&&['yes','no'].includes(l.marketSide)?l.marketSide:''};
 }
+function parlayQuoteRecordKey(legs,stake,currency){
+ return JSON.stringify([currency,Number(stake),legs.map(l=>[parlayLegKey(l),l.marketTicker,l.eventTicker,l.marketSide]).sort((a,b)=>a[0].localeCompare(b[0]))])
+}
+function cleanSavedRFQ(q,legs,stake,currency){
+ if(currency!=='USD'||!q||q.key!==parlayQuoteRecordKey(legs,stake,currency)||!Number.isFinite(q.at)||q.at<=0||!Number.isFinite(q.cost)||q.cost!==Number(stake)||!Number.isFinite(q.payout)||q.payout<=0||!Number.isFinite(q.price)||q.price<=0||q.price>=1||!Number.isFinite(q.principal)||q.principal<0||q.principal>q.cost+1e-6)return null;
+ return {key:q.key,at:q.at,cost:q.cost,payout:q.payout,price:q.price,principal:q.principal,market:parlayTicker(q.market)};
+}
 function cleanParlaySlip(s){
  const legs=(Array.isArray(s?.legs)?s.legs:[]).map(cleanParlayLeg).filter(Boolean).slice(0,12);
- return {legs:[...new Map(legs.map(l=>[parlayLegKey(l),l])).values()],stake:s?.stake!==undefined?String(s.stake).slice(0,30):'100',currency:s?.currency==='MXN'?'MXN':'USD'};
+ const result={legs:[...new Map(legs.map(l=>[parlayLegKey(l),l])).values()],stake:s?.stake!==undefined?String(s.stake).slice(0,30):'100',currency:s?.currency==='MXN'?'MXN':'USD'};
+ result.rfqSnapshot=cleanSavedRFQ(s?.rfqSnapshot,result.legs,result.stake,result.currency);return result;
 }
 function parlayRead(){try{const r=JSON.parse(localStorage.getItem(PARLAY_STORAGE)||'{}');return {draft:cleanParlaySlip(r.draft),saved:(Array.isArray(r.saved)?r.saved:[]).slice(0,50).map(s=>({...cleanParlaySlip(s),id:String(s.id||''),at:Number(s.at)||0})).filter(s=>s.id&&s.legs.length>=2)}}catch{return {draft:cleanParlaySlip(null),saved:[]}}}
 let parlayState=parlayRead(),parlayImageURL=null,parlayImageFile=null,parlayPreviewSeq=0;
 function parlayNotice(s){parlay$('parlayStatus').textContent=s}
 function parlayPersist(){try{localStorage.setItem(PARLAY_STORAGE,JSON.stringify(parlayState));return true}catch{parlayNotice('Local storage is unavailable; your changes may not survive a refresh.');return false}}
-function parlayOpen(){const d=parlay$('parlayDialog');if(!d.open){parlay$('parlaySharePreview').hidden=true;d.showModal()}parlayRender()}
+function parlayOpen(){const d=parlay$('parlayDialog'),opening=!d.open;if(opening){parlay$('parlaySharePreview').hidden=true;d.showModal()}parlayRender();if(opening)parlayRFQResume()}
 function parlaySummary(){
  const d=parlayState.draft,r=parlayCalculate(d.legs,d.stake);
  parlay$('parlayCombined').textContent=parlayMoney(d.stake.trim()!==''&&Number.isFinite(Number(d.stake))&&Number(d.stake)>=0?Number(d.stake):null,d.currency);
@@ -1766,25 +1778,39 @@ async function parlayComboCheck(refreshMissing=true){
 // the separate access token stays in page memory/input only, never localStorage.
 let parlayRFQ=null,parlayRFQBusy=false,parlayRFQMessage='',parlayRFQRun=0,parlayRFQTimer=null;
 function parlayRFQKey(){const d=parlayState.draft;return JSON.stringify([d.currency,Number(d.stake),(parlayComboIDs(d.legs)||[])])}
+function parlayRFQSnapshot(){
+ const d=parlayState.draft,active=parlayRFQ;
+ if(active?.key===parlayRFQKey()&&active.lastQuote){
+  const q=active.lastQuote;return cleanSavedRFQ({key:parlayQuoteRecordKey(d.legs,d.stake,d.currency),at:active.lastAt,cost:active.cost,payout:q.payout,price:q.price,principal:q.principal,market:active.ticker},d.legs,d.stake,d.currency);
+ }
+ return cleanSavedRFQ(d.rfqSnapshot,d.legs,d.stake,d.currency)
+}
 function parlayRFQRender(){
  const d=parlayState.draft,valid=!!parlayComboIDs(d.legs)&&d.currency==='USD'&&Number.isFinite(Number(d.stake))&&Number(d.stake)>=1&&/^\d{1,4}(?:\.\d{1,2})?$/.test(d.stake.trim());
  const current=parlayRFQ&&parlayRFQ.key===parlayRFQKey(),q=current&&parlayRFQ?.quote&&Date.now()-parlayRFQ.checkedAt<15000?parlayRFQ.quote:null;
  const token=parlay$('parlayRFQToken').value.trim();
  parlay$('parlayRFQRequest').disabled=parlayRFQBusy||!valid||token.length<32||!!parlayRFQ;
  parlay$('parlayRFQRefresh').disabled=parlayRFQBusy||!parlayRFQ||token.length<32;
- parlay$('parlayRFQCancel').disabled=parlayRFQBusy||!parlayRFQ||token.length<32;
- parlay$('parlayRFQRefresh').hidden=!parlayRFQ;
- parlay$('parlayRFQCancel').hidden=!parlayRFQ;
+ parlay$('parlayRFQCancel').disabled=parlayRFQBusy||!parlayRFQ||token.length<32||!!parlayRFQ?.execution;
+ parlay$('parlayRFQRefresh').hidden=!parlayRFQ||!!parlayRFQ.execution;
+ parlay$('parlayRFQCancel').hidden=!parlayRFQ||!!parlayRFQ.execution;
  parlay$('parlayRFQCopy').hidden=!parlayRFQ&&d.legs.length===0;
  let status=parlayRFQMessage;
  if(parlayRFQ&&!current)status='Slip changed. Cancel this request before requesting a new quote.';
- else if(parlayRFQ?.quote&&!q&&!parlayRFQBusy)status='Quote snapshot expired — refresh before relying on the price.';
+ else if(!parlayRFQ?.execution&&parlayRFQ?.quote&&!q&&!parlayRFQBusy)status='Quote snapshot expired — refresh before relying on the price.';
  else if(!status)status=valid?'Enter your private RFQ access token and request a quote.':'Select 2–12 exact Kalshi legs and a USD stake of at least $1.';
  parlay$('parlayRFQStatus').textContent=status;
  parlay$('parlayRFQBudget').textContent=current?parlayMoney(parlayRFQ.cost,'USD'):'—';
  parlay$('parlayRFQPayout').textContent=q?parlayMoney(q.payout,'USD'):'—';
  parlay$('parlayRFQProfit').textContent=q?parlayMoney(q.profit_at_full_budget,'USD'):'—';
- parlay$('parlayRFQDetail').textContent=q?'Live snapshot · '+(q.price*100).toFixed(2)+'¢ per $1 payout · '+q.contracts.toFixed(2)+' contracts · '+parlayMoney(q.principal,'USD')+' principal before fees. Exact fee/debit not returned; budget includes fees. Profit shown at full budget. Price may change.':'Quotes are indicative until accepted on Kalshi. No order is submitted. RFQ access is separate from the public market comparison.';
+ const snap=parlayRFQSnapshot(),calc=parlayCalculate(d.legs,d.stake),execute=parlay$('parlayRFQExecute'),execution=parlayRFQ?.execution;
+ parlay$('parlayRFQCompare').textContent=q?'Fury estimate: '+parlayMoney(calc.return,d.currency)+' · Kalshi quoted: '+parlayMoney(q.payout,'USD')+' (same budget; Fury excludes fees)':'';
+ parlay$('parlayRFQLast').textContent=snap?'Last captured quote: '+parlayMoney(snap.payout,'USD')+' · '+new Date(snap.at).toLocaleString()+' · historical, not a fill.':'';
+ execute.hidden=!q||!parlayRFQ?.executionEnabled||!!execution;
+ execute.disabled=parlayRFQBusy||!q||!parlayRFQ?.quoteTicket||token.length<32;
+ const check=parlay$('parlayRFQExecutionCheck');check.hidden=!execution;check.disabled=parlayRFQBusy||token.length<32;const done=parlay$('parlayRFQExecutionDone');done.hidden=!execution;done.disabled=parlayRFQBusy;
+ parlay$('parlayRFQExecution').textContent=execution?(execution.message||'Acceptance submitted — check Kalshi for fills.'):(parlayRFQ?.executionEnabled?'Acceptance enabled; explicit confirmation required.':'Execution disabled or not eligible.');
+ parlay$('parlayRFQDetail').textContent=q?'Live snapshot · '+(q.price*100).toFixed(2)+'¢ per $1 payout · '+q.contracts.toFixed(2)+' contracts · '+parlayMoney(q.principal,'USD')+' principal before fees. Exact fee/debit not returned; budget includes fees. Profit shown at full budget. Price may change.':'Quotes are indicative. Requesting a quote alone does not submit an order. RFQ access is separate from public market comparison.';
 }
 async function parlayRFQCall(action,payload={}){
  const token=parlay$('parlayRFQToken').value.trim();if(token.length<32)throw Error('Enter your private RFQ access token.');
@@ -1814,7 +1840,7 @@ async function parlayRFQStart(){
  if(parlayRFQ&&parlayRFQ.key===parlayRFQKey()&&parlay$('parlayDialog').open)void parlayRFQPoll(true)
 }
 async function parlayRFQPoll(auto=false){
- if(parlayRFQBusy||!parlayRFQ)return;
+ if(parlayRFQBusy||!parlayRFQ||parlayRFQ.execution)return;
  parlayRFQStop();const run=parlayRFQRun,active=parlayRFQ;let tries=0;
  const refresh=async()=>{
   if(run!==parlayRFQRun||parlayRFQ!==active)return;
@@ -1824,18 +1850,18 @@ async function parlayRFQPoll(auto=false){
    if(parlayRFQ!==active)return;
    if(data.status==='closed'){parlayRFQ=null;parlayRFQMessage='RFQ closed. Request a new quote if needed.';return}
    if(data.status==='quoted'&&data.quote&&[data.quote.payout,data.quote.principal,data.quote.price,data.quote.contracts,data.quote.profit_at_full_budget].every(Number.isFinite)){
-    active.quote=data.quote;active.checkedAt=Date.now();parlayRFQMessage='Kalshi RFQ quote received · '+new Date(active.checkedAt).toLocaleTimeString()+(data.partial?' · partial quote list':'');
+    active.quote=data.quote;active.checkedAt=Date.now();active.lastQuote=data.quote;active.lastAt=active.checkedAt;active.quoteTicket=data.quote_ticket||null;active.executionEnabled=data.execution_enabled===true;if(active.key===parlayRFQKey()){parlayState.draft.rfqSnapshot=parlayRFQSnapshot();parlayPersist()};parlayRFQMessage='Kalshi RFQ quote received · '+new Date(active.checkedAt).toLocaleTimeString()+(data.partial?' · partial quote list':'');
    }else{active.quote=null;parlayRFQMessage='No quote yet. Kalshi market makers may not respond.'}
   }catch(e){active.quote=null;parlayRFQMessage=e.message||'Quote unavailable.';auto=false}
   finally{parlayRFQBusy=false;parlayRFQRender()}
   if(run!==parlayRFQRun||parlayRFQ!==active)return;
-  if(auto&&!active.quote&&++tries<6&&parlay$('parlayDialog').open&&!document.hidden&&active.key===parlayRFQKey())parlayRFQTimer=setTimeout(refresh,2500);
+  if(auto&&++tries<30&&parlay$('parlayDialog').open&&!document.hidden&&active.key===parlayRFQKey())parlayRFQTimer=setTimeout(refresh,active.quote?5000:4000);
   else if(active.quote)parlayRFQScheduleExpiry()
  };
  await refresh()
 }
 async function parlayRFQCancel(){
- if(parlayRFQBusy||!parlayRFQ)return;
+ if(parlayRFQBusy||!parlayRFQ||parlayRFQ.execution)return;
  if(!confirm('Cancel the open quote request? No trade was placed by Fury.'))return;
  parlayRFQStop();const active=parlayRFQ;parlayRFQBusy=true;parlayRFQMessage='Cancelling RFQ…';parlayRFQRender();
  try{await parlayRFQCall('cancel',{session:active.session});parlayRFQ=null;parlayRFQMessage='Quote request cancelled.'}
@@ -1848,14 +1874,46 @@ async function parlayRFQCopy(){
  try{await navigator.clipboard.writeText(text);parlayRFQMessage='Selections copied. Open Kalshi to review or recreate the selections.'}catch{parlayRFQMessage='Clipboard unavailable. Open Kalshi to review the selection manually.'}
  parlayRFQRender()
 }
+function parlayRFQResume(){
+ if(parlayRFQ&&!parlayRFQ.execution&&!parlayRFQBusy&&parlayRFQ.key===parlayRFQKey()&&parlay$('parlayDialog').open&&!document.hidden&&parlay$('parlayRFQToken').value.trim().length>=32)void parlayRFQPoll(true)
+}
+async function parlayRFQExecute(){
+ const active=parlayRFQ,q=active?.quote;
+ if(!q||!active.executionEnabled||!active.quoteTicket||active.execution||parlayRFQBusy||active.key!==parlayRFQKey()||Date.now()-active.checkedAt>=15000)return;
+ if(!confirm('ACCEPT KALSHI QUOTE — BUY YES on all selected legs. Maximum debit '+parlayMoney(active.cost,'USD')+' including fees; '+q.contracts.toFixed(2)+' contracts at '+(q.price*100).toFixed(2)+'¢. Potential maximum payout '+parlayMoney(q.payout,'USD')+'. You may lose the entire debit. Acceptance may lead to a real trade after maker confirmation. Continue?'))return;
+ if(active.key!==parlayRFQKey()||Date.now()-active.checkedAt>=15000){parlayRFQMessage='Quote expired. Refresh and review again.';parlayRFQRender();return}
+ parlayRFQStop();parlayRFQBusy=true;active.execution={message:'Submitting acceptance; do not retry until status is checked.'};parlayRFQRender();
+ try{
+  const data=await parlayRFQCall('accept',{session:active.session,quote_ticket:active.quoteTicket,confirmation:'BUY YES'});
+  if(data.status!=='accepted')throw Error('Acceptance result not verified.');
+  active.execution.message='Acceptance acknowledged; waiting for maker and fill confirmation.'
+ }catch(e){active.execution.message='Acceptance outcome not verified: '+e.message+' Check status and Kalshi before any retry.'}
+ finally{active.quote=null;active.quoteTicket=null;parlayRFQBusy=false;parlayRFQRender()}
+ void parlayRFQExecutionCheck()
+}
+async function parlayRFQExecutionCheck(){
+ const active=parlayRFQ;if(!active?.execution||parlayRFQBusy)return;
+ parlayRFQBusy=true;parlayRFQRender();
+ try{
+  const data=await parlayRFQCall('execution_status',{session:active.session});
+  const f=data.fill;
+  if(data.status==='fills_reported'&&f&&[f.contracts,f.principal,f.fees,f.debit,f.payout,f.profit].every(Number.isFinite)){
+   active.execution.message='Reported fills: '+f.contracts.toFixed(2)+' YES · debit '+parlayMoney(f.debit,'USD')+' · confirmed fees '+parlayMoney(f.fees,'USD')+' · potential payout '+parlayMoney(f.payout,'USD')+'. Check Kalshi for final order status.'
+  }else active.execution.message=({accepted:'Accepted; waiting for maker confirmation.',confirmed:'Maker confirmed; waiting for reported fills.',execution_reported:'Execution reported; fill and fee details not verified.',unverified:'No execution confirmation yet. Check Kalshi before attempting another request.'})[data.status]||'Execution status not verified. Check Kalshi.'
+ }catch(e){active.execution.message='Execution status unavailable. Check Kalshi. '+e.message}
+ finally{parlayRFQBusy=false;parlayRFQRender()}
+}
 function parlayRFQInit(){
  parlay$('parlayRFQToken').oninput=parlayRFQRender;
  parlay$('parlayRFQRequest').onclick=()=>void parlayRFQStart();
- parlay$('parlayRFQRefresh').onclick=()=>void parlayRFQPoll();
+ parlay$('parlayRFQRefresh').onclick=()=>void parlayRFQPoll(true);
+ parlay$('parlayRFQExecute').onclick=()=>void parlayRFQExecute();
+ parlay$('parlayRFQExecutionCheck').onclick=()=>void parlayRFQExecutionCheck();
+ parlay$('parlayRFQExecutionDone').onclick=()=>{if(parlayRFQBusy||!parlayRFQ?.execution)return;if(!confirm('Have you checked Kalshi for actual orders and fills? This closes the local review only; it cannot undo any accepted trade.'))return;parlayRFQStop();parlayRFQ=null;parlayRFQMessage='Review closed. Check Kalshi for final order details.';parlayRFQRender()};
  parlay$('parlayRFQCancel').onclick=()=>void parlayRFQCancel();
  parlay$('parlayRFQCopy').onclick=()=>void parlayRFQCopy();
  parlay$('parlayDialog').addEventListener('close',parlayRFQStop);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)parlayRFQStop();else parlayRFQRender()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)parlayRFQStop();else{parlayRFQRender();parlayRFQResume()}});
  parlayRFQRender()
 }
 
@@ -1925,6 +1983,10 @@ function parlayRenderFeed(){
   const metrics=parlayEl('div','parlay-summary');
   for(const [label,value] of [['Stake',parlayMoney(record.stake.trim()!==''&&Number.isFinite(Number(record.stake))&&Number(record.stake)>=0?Number(record.stake):null,record.currency)],['Est. return',parlayMoney(calc.return,record.currency)],['Est. profit',parlayMoney(calc.profit,record.currency)]]){const m=parlayEl('div','parlay-metric');m.append(parlayEl('small','',label),parlayEl('strong','',value));metrics.append(m)}
   tile.append(metrics,parlayEl('small','parlay-local-note',parlayPricingNote(calc,record.legs,record.currency)));
+  if(record.rfqSnapshot){const q=record.rfqSnapshot,box=parlayEl('div','parlay-summary');
+   for(const [label,value] of [['Quoted budget',parlayMoney(q.cost,'USD')],['Kalshi quoted payout',parlayMoney(q.payout,'USD')],['Quote profit at budget',parlayMoney(q.payout-q.cost,'USD')]]){const m=parlayEl('div','parlay-metric');m.append(parlayEl('small','',label),parlayEl('strong','',value));box.append(m)}
+   tile.append(box,parlayEl('small','parlay-local-note','Captured '+new Date(q.at).toLocaleString()+' · historical RFQ quote, not a fill · exact fees unknown.'));
+  }
   const controls=parlayEl('div','private-parlay-buttons');controls.append(parlayButton('Load',()=>parlayLoadRecord(record)),parlayButton('Share picture',()=>parlayShareRecord(record)),parlayButton('Delete',()=>parlayDeleteRecord(record)));tile.append(controls);
   parlayUpdateStatus(tile);frag.append(tile);
   const row=parlayEl('div','private-parlay-short');
@@ -2056,7 +2118,7 @@ async function parlayPictureBlob(slip){
   const metaY=Math.max(114,50+36*pick.length);
   plans.push({leg,pick,game,branding,pickX,metaY,height:metaY+30*game.length+36});
  }
- const H=380+plans.reduce((n,p)=>n+p.height+15,0)+325;
+ const H=380+plans.reduce((n,p)=>n+p.height+15,0)+325+(data.rfqSnapshot?100:0);
  canvas.width=W;canvas.height=H;
  const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#171328');grad.addColorStop(.46,'#111625');grad.addColorStop(1,'#17152b');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
  ctx.fillStyle='#8051e8';ctx.fillRect(0,0,W,12);
@@ -2084,7 +2146,7 @@ async function parlayPictureBlob(slip){
   parlayCanvasText(ctx,[leg.odds===null?'Quote unavailable':(leg.source||'Manual')+' quote'],119,base+30*game.length+3,0,'#c8b8fe','700 24px Arial, sans-serif');
   y+=height+15;
  }
- const note=parlayPricingNote(calc,data.legs,data.currency);
+ const note=parlayPricingNote(calc,data.legs,data.currency)+(data.rfqSnapshot?' Historical Kalshi RFQ payout: '+parlayMoney(data.rfqSnapshot.payout,'USD')+' at '+parlayMoney(data.rfqSnapshot.cost,'USD')+' budget. Not a fill.':'');
  ctx.font='24px Arial, sans-serif';const notes=parlayWrap(ctx,note+' Inputs are ask-implied, not forecasts.',974);
  parlayCanvasText(ctx,notes,50,y+38,31,'#b1b6cb','24px Arial, sans-serif');
  parlayCanvasText(ctx,['FURY SPORTS AI  /  '+new Date().toLocaleDateString()],50,H-30,0,'#8d7de2','700 22px Arial, sans-serif');
@@ -2108,12 +2170,12 @@ function parlayInit(){
  parlay$('parlayStake').oninput=e=>{parlayState.draft.stake=e.target.value;parlayInvalidatePreview();parlayPersist();parlaySummary()};
  parlay$('parlayCurrency').onchange=e=>{parlayState.draft.currency=e.target.value;parlayInvalidatePreview();parlayPersist();parlaySummary()};
  parlay$('parlayClear').onclick=()=>{if(parlayState.draft.legs.length&&!confirm('Clear the current parlay?'))return;parlayState.draft.legs=[];parlayInvalidatePreview();parlayPersist();parlayRender();parlayNotice('Draft cleared.')};
- parlay$('parlaySave').onclick=()=>{const d=cleanParlaySlip(parlayState.draft);if(d.legs.length<2)return;parlayState.saved.unshift({...d,id:String(Date.now())+'-'+Math.random().toString(36).slice(2,7),at:Date.now()});parlayState.saved=parlayState.saved.slice(0,50);const record=parlayState.saved[0];const persisted=parlayPersist();if(persisted)parlayNotice('Saved privately in Picks.');parlayRender();parlayRenderFeed();if(persisted)window.showPrivateParlay?.(record)};
+ parlay$('parlaySave').onclick=()=>{const d=cleanParlaySlip({...parlayState.draft,rfqSnapshot:parlayRFQSnapshot()});if(d.legs.length<2)return;parlayState.saved.unshift({...d,id:String(Date.now())+'-'+Math.random().toString(36).slice(2,7),at:Date.now()});parlayState.saved=parlayState.saved.slice(0,50);const record=parlayState.saved[0];const persisted=parlayPersist();if(persisted)parlayNotice('Saved privately in Picks.');parlayRender();parlayRenderFeed();if(persisted)window.showPrivateParlay?.(record)};
  parlay$('parlayComboCheck').onclick=()=>void parlayComboCheck();
  parlay$('parlayManualApply').onclick=parlayComboManual;
  parlay$('parlayComboTicker').onchange=()=>{++parlayComboSeq;parlayCombo=null;parlayComboMessage='';parlayComboRender()};
  parlay$('parlayManualClear').onclick=()=>{++parlayComboSeq;parlayCombo=null;parlayComboMessage='';parlayComboRender()};
- parlay$('parlayPicture').onclick=()=>void parlayMakePicture(parlayState.draft);
+ parlay$('parlayPicture').onclick=()=>void parlayMakePicture({...parlayState.draft,rfqSnapshot:parlayRFQSnapshot()});
  parlay$('parlayHidePreview').onclick=()=>parlayInvalidatePreview();
  parlay$('parlayDownload').onclick=()=>{if(!parlayImageURL)return;const a=document.createElement('a');a.href=parlayImageURL;a.download='Fury-Sports-Parlay.png';a.click()};
  parlay$('parlayNativeShare').onclick=()=>{if(!parlayImageFile)return;const file=parlayImageFile;try{navigator.share({files:[file],title:'Fury Sports AI Parlay'}).catch(e=>{if(e.name!=='AbortError')parlayNotice('Sharing unavailable. Use Download PNG.')})}catch{parlayNotice('Sharing unavailable. Use Download PNG.')}};
