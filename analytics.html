@@ -5187,25 +5187,35 @@ function flRenderProjections(res,g,model){
  for(const group of model.groups){
   table.append(el('b','',group.name),el('b','flstatHome',group.sides[0]?.final.toFixed(2)??'—'),el('b','flstatAway',group.sides[1]?.final.toFixed(2)??'—'),el('b','flprojecttotal',group.total?.toFixed(2)??'—'));
  }
- res.append(table,el('div','flcap','OVER / UNDER · MODEL PROBABILITY'));
- for(const group of model.groups){
-  const box=el('div','flmarketgroup'),title=el('div','flmarkettitle',group.name);
-  box.append(title);
-  if(!group.probabilities.length){box.append(el('small','','Waiting for both teams’ live counts'));res.append(box);continue}
-  const head=el('div','flmarketrow');head.append(el('small','','Line'),el('small','','Over'),el('small','','Under'));box.append(head);
-  for(const p of group.probabilities){
+ res.append(table);
+}
+function flKalshiTotals(root,lines,status,at){
+ if(!root)return;
+ root.replaceChildren(el('div','flcap','OVER / UNDER · KALSHI'));
+ if(!lines.length)root.append(el('small','flprojectnote',status));
+ else{
+  const box=el('div','flmarketgroup');
+  box.append(el('div','flmarkettitle','Goals'));
+  const head=el('div','flmarketrow');
+  for(const label of ['Line','Over','Under'])head.append(el('small','',label));
+  box.append(head);
+  for(const line of lines){
    const row=el('div','flmarketrow');
-   row.append(el('b','',p.line.toFixed(1)));
-   for(const [side,n] of [['over',p.over],['under',p.under]]){
-    const cell=el('div','flprobcell'+(n>=.65?' flprobhigh':''));
-    cell.append(el('b','',(n*100).toFixed(0)+'%'));
-    const bar=el('i','flprobbar');bar.style.width=(n*100)+'%';cell.append(bar);row.append(cell);
+   row.append(el('b','',line.point.toFixed(1)));
+   for(const price of [line.over,line.under]){
+    const n=price>1?100/price:null;
+    const cell=el('div','flprobcell'+(n>=65?' flprobhigh':''));
+    cell.append(el('b','',n===null?'—':Number(n.toFixed(2))+'%'));
+    if(n!==null){
+     const bar=el('i','flprobbar');bar.style.width=n+'%';cell.append(bar);
+    }
+    row.append(cell);
    }
    box.append(row);
   }
-  res.append(box);
+  root.append(box,el('small','flprojectnote','Fetched '+new Date(at).toLocaleTimeString()+' · Kalshi asks before fees may add up to more than 100%. A dash means no quote.'));
  }
- res.append(el('small','flprojectnote','Expected counts, not guaranteed outcomes. Poisson probabilities are experimental; added time and extra time are not modeled.'));
+ root.append(el('small','flprojectnote','Shots on target and corners are unavailable in this feed.'));
 }
 const flBaselineCache=new Map();
 async function flLoadBaselines(games,redraw){
@@ -5461,20 +5471,22 @@ const kCache=new Map();
 function kPaint(card,g){
  const panel=card.querySelector('.kline'),data=kCache.get(g.key);
  if(!panel)return;
- let msg='Loading…';
+ let msg='Loading…',lines=[],status;
  if(data?.error)msg='Feed unavailable';
  else if(data?.markets){
- const pct=p=>p>0&&p<1 ? Number((100*p).toFixed(2))+'%' : '—';
- let odds;
- try{odds=kMatch(g,data.markets,true)}
- catch(error){console.warn('Live market unavailable',g.id,error);panel.textContent='Kalshi · Market unavailable';return}
- msg=Date.now()-data.at>35000||data.at<g.scoreChangedAt?'Updating…':!odds?'No matching open market':
- '1  '+pct(odds[0])+'   ·   X  '+pct(odds[1])+'   ·   2  '+pct(odds[2])+'  |  '+new Date(data.at).toLocaleTimeString();
- if(odds&&msg!=='Updating…'){
- for(const t of odds.lines)msg+='\nGoals '+t.point+'   ·   Over '+pct(1/t.over)+'   ·   Under '+pct(1/t.under);
- if(data.markets.totalsMissing)msg+='\nTotals unavailable';
+  if(Date.now()-data.at>35000||data.at<g.scoreChangedAt)msg='Updating…';
+  else try{
+   const odds=kMatch(g,data.markets,true);
+   const pct=p=>p>0&&p<1 ? Number((100*p).toFixed(2))+'%' : '—';
+   if(!odds)msg='No matching open market';
+   else{
+    msg='1  '+pct(odds[0])+'   ·   X  '+pct(odds[1])+'   ·   2  '+pct(odds[2])+'  |  '+new Date(data.at).toLocaleTimeString();
+    lines=odds.lines;
+    status=data.markets.totalsMissing?'Goal totals unavailable':'No open goal totals';
+   }
+  }catch(error){console.warn('Live market unavailable',g.id,error);msg='Market unavailable'}
  }
- }
+ flKalshiTotals(card.querySelector('.flKalshiTotals'),lines,status||msg,data?.at);
  panel.textContent='Kalshi  ·  '+msg;
  panel.title='Home / Draw / Away • Implied probabilities from Yes and No asks before fees • Local fetch time • — means no ask';
 }
@@ -5501,7 +5513,7 @@ async function kRefresh(){
 setInterval(kRefresh,3000);
 function populate(card,g){
  if(card.open)kPaint(card,g);
- const summary=card.querySelector('.flrow'),view=card.querySelector('.flview'),res=card.querySelector('.flresult');
+ const summary=card.querySelector('.flrow'),view=card.querySelector('.flview'),res=card.querySelector('.flModelSummary');
  const stale=Date.now()-g.at>90000;
  const reds=flLiveRedCards(g);
  const rowKey=JSON.stringify([g.league,g.score,g.clock,g.halfTime,stale,g.h.team.id,g.a.team.id,reds]);
@@ -5532,7 +5544,7 @@ function drawLive(){
   if(!card){
    card=el('details','flcard');card.dataset.event=g.id;
    const summary=el('summary','flrow'),body=el('div','fldetailbody');
-   const line=el('div','kline');line.style.cssText='grid-column:1/-1;text-align:center;font-size:12px;font-weight:700;color:var(--accent,#24ceac);white-space:pre-wrap;padding:6px 0;font-variant-numeric:tabular-nums';body.append(line,el('div','flview'),el('div','flresult'));card.append(summary,body);
+   const line=el('div','kline');line.style.cssText='grid-column:1/-1;text-align:center;font-size:12px;font-weight:700;color:var(--accent,#24ceac);white-space:pre-wrap;padding:6px 0;font-variant-numeric:tabular-nums';const result=el('div','flresult');result.append(el('div','flModelSummary'),el('div','flKalshiTotals'));body.append(line,el('div','flview'),result);card.append(summary,body);
    card.addEventListener('toggle',()=>{
     flUpdateCollapse();
     if(!card.open)return;
