@@ -3843,7 +3843,7 @@ function kLines(id,markets){
  }
  return result.sort((a,b)=>a.point-b.point);
 }
-function kMatch(g,markets){
+function kMatch(g,markets,live=false){
  if(!Number.isFinite(g.kickoff))return;
  const day=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'2-digit',month:'short',day:'2-digit'}).formatToParts(g.kickoff);
  const date=['year','month','day'].map(t=>day.find(p=>p.type===t).value).join('').toUpperCase();
@@ -3858,7 +3858,7 @@ function kMatch(g,markets){
   if(i<0)continue;
   if(!events.has(m.event_ticker))events.set(m.event_ticker,[]);
   const row=events.get(m.event_ticker),p=Number(m.yes_ask_dollars);
-  row[i]=p>0&&p<1&&Number(m.yes_ask_size_fp??1)>0?(1/p).toFixed(2):'—';
+  row[i]=p>0&&p<1&&Number(m.yes_ask_size_fp??1)>0?(live?liveAskPct(p):(1/p).toFixed(2)):'—';
  }
  const hits=[...events.values()].filter(r=>r[0]&&r[1]&&r[2]);
  if(hits.length===1){
@@ -5458,22 +5458,25 @@ function flRefreshDetails(g){
  return task;
 }
 const kCache=new Map();
+function liveAskPct(p){
+ return p>0&&p<1 ? Number((100*p).toFixed(2))+'%' : '—';
+}
 function kPaint(card,g){
  const panel=card.querySelector('.kline'),data=kCache.get(g.key);
  if(!panel)return;
  let msg='Loading…';
  if(data?.error)msg='Feed unavailable';
  else if(data?.markets){
- const odds=kMatch(g,data.markets);
+ const odds=kMatch(g,data.markets,true);
  msg=Date.now()-data.at>35000||data.at<g.scoreChangedAt?'Updating…':!odds?'No matching open market':
  '1  '+odds[0]+'   ·   X  '+odds[1]+'   ·   2  '+odds[2]+'  |  '+new Date(data.at).toLocaleTimeString();
  if(odds&&msg!=='Updating…'){
- for(const t of odds.lines)msg+='\nGoals '+t.point+'   ·   Over '+(t.over?.toFixed(2)||'—')+'   ·   Under '+(t.under?.toFixed(2)||'—');
+ for(const t of odds.lines)msg+='\nGoals '+t.point+'   ·   Over '+liveAskPct(1/t.over)+'   ·   Under '+liveAskPct(1/t.under);
  if(data.markets.totalsMissing)msg+='\nTotals unavailable';
  }
  }
  panel.textContent='Kalshi  ·  '+msg;
- panel.title='Home / Draw / Away • Decimal odds from Yes and No asks before fees • Local fetch time • — means no ask';
+ panel.title='Home / Draw / Away • Implied probabilities from Yes and No asks before fees • Local fetch time • — means no ask';
 }
 async function kRefresh(){
  if(document.hidden||!activeLive())return;
