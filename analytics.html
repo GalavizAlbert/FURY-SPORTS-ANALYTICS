@@ -3843,7 +3843,7 @@ function kLines(id,markets){
  }
  return result.sort((a,b)=>a.point-b.point);
 }
-function kMatch(g,markets,rawAsk=false){
+function kMatch(g,markets,raw=false){
  if(!Number.isFinite(g.kickoff))return;
  const day=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'2-digit',month:'short',day:'2-digit'}).formatToParts(g.kickoff);
  const date=['year','month','day'].map(t=>day.find(p=>p.type===t).value).join('').toUpperCase();
@@ -3858,7 +3858,7 @@ function kMatch(g,markets,rawAsk=false){
   if(i<0)continue;
   if(!events.has(m.event_ticker))events.set(m.event_ticker,[]);
   const row=events.get(m.event_ticker),p=Number(m.yes_ask_dollars);
-  row[i]=p>0&&p<1&&Number(m.yes_ask_size_fp??1)>0?(rawAsk?p:(1/p).toFixed(2)):'—';
+  row[i]=p>0&&p<1&&Number(m.yes_ask_size_fp??1)>0?(raw?p:(1/p).toFixed(2)):'—';
  }
  const hits=[...events.values()].filter(r=>r[0]&&r[1]&&r[2]);
  if(hits.length===1){
@@ -5189,33 +5189,28 @@ function flRenderProjections(res,g,model){
  }
  res.append(table);
 }
-function flKalshiTotals(root,lines,status,at){
- if(!root)return;
- root.replaceChildren(el('div','flcap','OVER / UNDER · KALSHI'));
- if(!lines.length)root.append(el('small','flprojectnote',status));
+function flTotals(res,lines,status){
+ res.replaceChildren(el('div','flcap','OVER / UNDER · KALSHI'));
+ if(!lines.length)res.append(el('small','flprojectnote',status));
  else{
-  const box=el('div','flmarketgroup');
-  box.append(el('div','flmarkettitle','Goals'));
-  const head=el('div','flmarketrow');
-  for(const label of ['Line','Over','Under'])head.append(el('small','',label));
-  box.append(head);
-  for(const line of lines){
+  const group={name:'Goals',probabilities:lines.map(t=>({line:t.point,over:t.over?1/t.over:null,under:t.under?1/t.under:null}))};
+  const box=el('div','flmarketgroup'),title=el('div','flmarkettitle',group.name);
+  box.append(title);
+
+  const head=el('div','flmarketrow');head.append(el('small','','Line'),el('small','','Over'),el('small','','Under'));box.append(head);
+  for(const p of group.probabilities){
    const row=el('div','flmarketrow');
-   row.append(el('b','',line.point.toFixed(1)));
-   for(const price of [line.over,line.under]){
-    const n=price>1?100/price:null;
-    const cell=el('div','flprobcell'+(n>=65?' flprobhigh':''));
-    cell.append(el('b','',n===null?'—':Number(n.toFixed(2))+'%'));
-    if(n!==null){
-     const bar=el('i','flprobbar');bar.style.width=n+'%';cell.append(bar);
-    }
-    row.append(cell);
+   row.append(el('b','',p.line.toFixed(1)));
+   for(const [side,n] of [['over',p.over],['under',p.under]]){
+    const cell=el('div','flprobcell'+(n>=.65?' flprobhigh':''));
+    cell.append(el('b','',n===null?'—':Number((n*100).toFixed(2))+'%'));
+    const bar=el('i','flprobbar');bar.style.width=(n*100)+'%';cell.append(bar);row.append(cell);
    }
    box.append(row);
   }
-  root.append(box,el('small','flprojectnote','Fetched '+new Date(at).toLocaleTimeString()+' · Kalshi asks before fees may add up to more than 100%. A dash means no quote.'));
+  res.append(box);
  }
- root.append(el('small','flprojectnote','Shots on target and corners are unavailable in this feed.'));
+ res.append(el('small','flprojectnote','Kalshi asks before fees may total more than 100%. A dash means no quote. Shots on target and corners are unavailable in this feed.'));
 }
 const flBaselineCache=new Map();
 async function flLoadBaselines(games,redraw){
@@ -5471,29 +5466,32 @@ const kCache=new Map();
 function kPaint(card,g){
  const panel=card.querySelector('.kline'),data=kCache.get(g.key);
  if(!panel)return;
- let msg='Loading…',lines=[],status;
+ let msg='Loading…',odds=null;
  if(data?.error)msg='Feed unavailable';
  else if(data?.markets){
   if(Date.now()-data.at>35000||data.at<g.scoreChangedAt)msg='Updating…';
   else try{
-   const odds=kMatch(g,data.markets,true);
-   const pct=p=>p>0&&p<1 ? Number((100*p).toFixed(2))+'%' : '—';
-   if(!odds)msg='No matching open market';
-   else{
-    msg='1  '+pct(odds[0])+'   ·   X  '+pct(odds[1])+'   ·   2  '+pct(odds[2])+'  |  '+new Date(data.at).toLocaleTimeString();
-    lines=odds.lines;
-    status=data.markets.totalsMissing?'Goal totals unavailable':'No open goal totals';
-   }
-  }catch(error){console.warn('Live market unavailable',g.id,error);msg='Market unavailable'}
+   odds=kMatch(g,data.markets,true);
+   msg=odds?new Date(data.at).toLocaleTimeString():'No matching open market';
+  }catch{msg='Market unavailable'}
  }
- flKalshiTotals(card.querySelector('.flKalshiTotals'),lines,status||msg,data?.at);
- panel.textContent='Kalshi  ·  '+msg;
- panel.title='Home / Draw / Away • Implied probabilities from Yes and No asks before fees • Local fetch time • — means no ask';
+ const labels=['.flrowhome','.flrowscore','.flrowaway'];
+ labels.forEach((sel,i)=>{
+  const target=card.querySelector(sel);
+  if(!target)return;
+  let badge=target.querySelector('.flQuote');
+  if(!odds){badge?.remove();return}
+  if(!badge){badge=el('span','flQuote');target.append(badge)}
+  const p=odds[i];
+  badge.textContent=(i===1?'X ':'')+(p>0&&p<1?Number((100*p).toFixed(2))+'%':'—');
+  badge.title='Kalshi · '+['Home win','Draw','Away win'][i]+' · '+msg;
+ });
+ panel.textContent='Kalshi · '+msg;
+ if(card.open)flTotals(card.querySelector('.flKTotals'),odds?.lines||[],odds?(data.markets.totalsMissing?'Goal totals unavailable':'No open goal totals'):msg);
 }
 async function kRefresh(){
  if(document.hidden||!activeLive())return;
- const open=[...liveRoot.children].filter(c=>c.open);
- const games=liveRows.filter(g=>open.some(c=>c.dataset.event===g.id));
+ const games=liveRows;
  for(const key of new Set(games.map(g=>g.key))){
  const old=kCache.get(key);
  if(old?.busy||Date.now()-(old?.at||0)<14000&&!games.some(g=>g.key===key&&g.scoreChangedAt>old?.at))continue;
@@ -5505,14 +5503,14 @@ async function kRefresh(){
  }catch{ kCache.set(key,{error:true,at:Date.now()}); }
  for(const c of liveRoot.children){
  const g=liveRows.find(g=>g.id===c.dataset.event);
- if(c.open&&g?.key===key)kPaint(c,g);
+ if(g?.key===key)kPaint(c,g);
  }
  })();
  }
 }
 setInterval(kRefresh,3000);
 function populate(card,g){
- if(card.open)kPaint(card,g);
+
  const summary=card.querySelector('.flrow'),view=card.querySelector('.flview'),res=card.querySelector('.flModelSummary');
  const stale=Date.now()-g.at>90000;
  const reds=flLiveRedCards(g);
@@ -5530,6 +5528,7 @@ function populate(card,g){
   const cardLabel=reds.map((n,i)=>n>0?', '+[g.h,g.a][i].team.displayName+' '+n+' red card'+(n===1?'':'s'):'').join('');
   summary.setAttribute('aria-label',g.title+', '+g.score+cardLabel+', '+(stale?'stale feed':g.halfTime?'half time':g.clock||'live')+'. Expand or collapse match details');
  }
+ kPaint(card,g);
  if(!card.open)return;
  const model=flLiveModel(g),values=flLiveValues(g),statsStatus=flStatsStatus(g);
  const key=JSON.stringify([g.at,model,values,statsStatus,g.goalEvents]);
@@ -5544,7 +5543,7 @@ function drawLive(){
   if(!card){
    card=el('details','flcard');card.dataset.event=g.id;
    const summary=el('summary','flrow'),body=el('div','fldetailbody');
-   const line=el('div','kline');line.style.cssText='grid-column:1/-1;text-align:center;font-size:12px;font-weight:700;color:var(--accent,#24ceac);white-space:pre-wrap;padding:6px 0;font-variant-numeric:tabular-nums';const result=el('div','flresult');result.append(el('div','flModelSummary'),el('div','flKalshiTotals'));body.append(line,el('div','flview'),result);card.append(summary,body);
+   const line=el('div','kline');line.style.cssText='grid-column:1/-1;text-align:center;font-size:12px;font-weight:700;color:var(--accent,#24ceac);white-space:pre-wrap;padding:6px 0;font-variant-numeric:tabular-nums';const result=el('div','flresult');result.append(el('div','flModelSummary'),el('div','flKTotals'));body.append(line,el('div','flview'),result);card.append(summary,body);
    card.addEventListener('toggle',()=>{
     flUpdateCollapse();
     if(!card.open)return;
@@ -6318,5 +6317,17 @@ html[data-fury-theme="light"] #flgames .flrowstatus.flhalf{color:#92600c}
  #flgames .flscoreline{gap:1px}
  #flgames .flrowstatus{font-size:10px}
  #flgames .fldetailbody{grid-template-columns:minmax(0,1fr);padding:12px}
+}
+</style><style>
+#flgames .flQuote{flex:none;display:inline-block;border-radius:7px;padding:4px 6px;font:800 12px/1.1 system-ui;color:#50e5ce;background:#27d4b820;border:1px solid #27d4b84a;white-space:nowrap;font-variant-numeric:tabular-nums}
+#flgames .flrowscore .flQuote{color:#c9baff;background:#9474ff20;border-color:#9474ff55;font-size:10px;padding:3px 4px}
+#flgames .flrow{container-type:inline-size}
+@container (max-width:390px){
+ #flgames .flrow .flteam{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px}
+ #flgames .flrow .flrowaway{grid-template-columns:auto minmax(0,1fr)}
+ #flgames .flteam .flbadge{grid-row:1/3;grid-column:1}
+ #flgames .flrowhome .flbadge{grid-column:2}
+ #flgames .flteam .flQuote{justify-self:start;font-size:10px;padding:3px 5px}
+ #flgames .flrowhome .flQuote{justify-self:end}
 }
 </style></body></html>
