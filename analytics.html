@@ -3843,7 +3843,7 @@ function kLines(id,markets){
  }
  return result.sort((a,b)=>a.point-b.point);
 }
-function kMatch(g,markets,live=false){
+function kMatch(g,markets,rawAsk=false){
  if(!Number.isFinite(g.kickoff))return;
  const day=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'2-digit',month:'short',day:'2-digit'}).formatToParts(g.kickoff);
  const date=['year','month','day'].map(t=>day.find(p=>p.type===t).value).join('').toUpperCase();
@@ -3858,7 +3858,7 @@ function kMatch(g,markets,live=false){
   if(i<0)continue;
   if(!events.has(m.event_ticker))events.set(m.event_ticker,[]);
   const row=events.get(m.event_ticker),p=Number(m.yes_ask_dollars);
-  row[i]=p>0&&p<1&&Number(m.yes_ask_size_fp??1)>0?(live?liveAskPct(p):(1/p).toFixed(2)):'—';
+  row[i]=p>0&&p<1&&Number(m.yes_ask_size_fp??1)>0?(rawAsk?p:(1/p).toFixed(2)):'—';
  }
  const hits=[...events.values()].filter(r=>r[0]&&r[1]&&r[2]);
  if(hits.length===1){
@@ -5458,20 +5458,20 @@ function flRefreshDetails(g){
  return task;
 }
 const kCache=new Map();
-function liveAskPct(p){
- return p>0&&p<1 ? Number((100*p).toFixed(2))+'%' : '—';
-}
 function kPaint(card,g){
  const panel=card.querySelector('.kline'),data=kCache.get(g.key);
  if(!panel)return;
  let msg='Loading…';
  if(data?.error)msg='Feed unavailable';
  else if(data?.markets){
- const odds=kMatch(g,data.markets,true);
+ const pct=p=>p>0&&p<1 ? Number((100*p).toFixed(2))+'%' : '—';
+ let odds;
+ try{odds=kMatch(g,data.markets,true)}
+ catch(error){console.warn('Live market unavailable',g.id,error);panel.textContent='Kalshi · Market unavailable';return}
  msg=Date.now()-data.at>35000||data.at<g.scoreChangedAt?'Updating…':!odds?'No matching open market':
- '1  '+odds[0]+'   ·   X  '+odds[1]+'   ·   2  '+odds[2]+'  |  '+new Date(data.at).toLocaleTimeString();
+ '1  '+pct(odds[0])+'   ·   X  '+pct(odds[1])+'   ·   2  '+pct(odds[2])+'  |  '+new Date(data.at).toLocaleTimeString();
  if(odds&&msg!=='Updating…'){
- for(const t of odds.lines)msg+='\nGoals '+t.point+'   ·   Over '+liveAskPct(1/t.over)+'   ·   Under '+liveAskPct(1/t.under);
+ for(const t of odds.lines)msg+='\nGoals '+t.point+'   ·   Over '+pct(1/t.over)+'   ·   Under '+pct(1/t.under);
  if(data.markets.totalsMissing)msg+='\nTotals unavailable';
  }
  }
