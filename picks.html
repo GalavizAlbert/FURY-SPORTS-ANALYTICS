@@ -562,7 +562,18 @@ button.quarter-score:hover,button.quarter-score:focus-visible{outline:2px solid 
 .qs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid #35354c;background:#242037}
 .qs-head h2{font-size:18px;margin:0}.qs-head small{color:#c6b6fb;font-size:11px}
 #qsClose{padding:3px 10px;font-size:23px;line-height:1;background:#39314e}
-.qs-body{display:grid;gap:12px;padding:14px 16px}.qs-status{font-size:12px;color:#b29aff;font-weight:750}
+.qs-body{display:grid;gap:12px;padding:14px 16px}.qs-status{font-size:12px;color:#b29aff;font-weight:750;text-align:center;margin:0}
+.qs-status[data-state=live]{color:#76e6b0}.qs-status[data-state=final]{color:#b9bbce}
+.qs-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:12px 10px 9px;background:#201e30;border:1px solid #38364d;border-radius:12px}
+.qs-score-team{display:grid;justify-items:center;gap:3px;min-width:0;text-align:center}
+.qs-score-mark{display:grid;place-items:center;width:54px;height:54px;position:relative;font-size:13px;font-weight:850;color:#c3b5ef}
+.qs-score-mark img{position:absolute;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 6px var(--score-glow,#899ddc77))}
+.qs-score-team strong{font-size:12px;font-weight:750;line-height:1.2;overflow-wrap:anywhere}.qs-score-team small{font-size:9px;text-transform:uppercase;letter-spacing:.45px;color:#a5abc3}
+.qs-score-numbers{display:flex;align-items:center;gap:7px;font-size:clamp(24px,6vw,36px);font-weight:900;line-height:1.15;letter-spacing:-1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qs-score-numbers b{display:grid;place-items:center;min-width:45px;padding:5px 6px;color:#141322;background:#fff;border-radius:7px}
+.qs-score-numbers span{color:#9487bd;font-weight:650;font-size:18px}
+@media(max-width:360px){.qs-scoreboard{gap:5px;padding:10px 6px 7px}.qs-score-mark{width:43px;height:43px}.qs-score-numbers{gap:4px}.qs-score-numbers b{min-width:37px;padding:5px 4px}}
+
 .qs-scroll{overflow-x:auto;border:1px solid #38374e;border-radius:9px}
 .qs-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .qs-table th,.qs-table td{text-align:center;padding:9px 5px;border-bottom:1px solid #343448}
@@ -570,7 +581,8 @@ button.quarter-score:hover,button.quarter-score:focus-visible{outline:2px solid 
 .qs-table th:first-child{text-align:left}.qs-table th:last-child,.qs-table td:last-child{background:#302848;color:white;font-weight:850}
 .qs-team{display:flex;align-items:center;gap:5px}.qs-team img{width:25px;height:25px;object-fit:contain}.qs-team strong{font-size:12px}
 .qs-averages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qs-avg-card{border:1px solid #4a4168;background:#25213a;border-radius:9px;padding:10px;min-width:0}
-.qs-avg-card h3{margin:0 0 7px;font-size:13px;color:#e2d7ff}.qs-avg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0}.qs-avg-row small{font-size:11px}.qs-avg-row b{color:#78edb9;font-variant-numeric:tabular-nums;font-size:18px}
+.qs-avg-card h3{margin:0 0 7px;font-size:13px;color:#e2d7ff;overflow-wrap:anywhere}
+.qs-projection{display:grid;gap:2px;background:#35275a;border:1px solid #685299;border-radius:8px;padding:9px;margin:5px 0 10px;text-align:center}.qs-projection small{font-size:11px;color:#ded0ff;font-weight:650}.qs-projection strong{font-size:30px;line-height:1.1;color:#f3edff;letter-spacing:-.6px;font-variant-numeric:tabular-nums}.qs-projection[data-final=true]{background:#203d37;border-color:#3f7665}.qs-projection[data-final=true] strong{color:#78edb9}.qs-avg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0}.qs-avg-row small{font-size:11px}.qs-avg-row b{color:#78edb9;font-variant-numeric:tabular-nums;font-size:18px}
 .qs-note{margin:0;color:#a5abc3;font-size:11px;line-height:1.45}.qs-footer{display:flex;justify-content:space-between;align-items:center;gap:6px}.qs-footer button{padding:6px 10px;font-size:12px}
 .free-fixture.fixture-score-card{border:1px solid #383c50;background:#282b3e;border-radius:10px;cursor:pointer;font-weight:700}
 .free-fixture.fixture-score-card[data-selected=true]{background:linear-gradient(115deg,#6944d3,#885cf3);border-color:#ac91ff}
@@ -634,8 +646,8 @@ button.quarter-score:hover,button.quarter-score:focus-visible{outline:2px solid 
 </dialog>
 <dialog id="quartersDialog" aria-labelledby="qsTitle">
  <div class="qs-head"><div><small id="qsLeague"></small><h2 id="qsTitle">Quarter scores</h2></div><button id="qsClose" type="button" aria-label="Close quarter scores">×</button></div>
- <div class="qs-body"><div id="qsStatus" class="qs-status" role="status"></div><div class="qs-scroll"><table id="qsTable" class="qs-table" aria-label="Quarter by quarter scores"></table></div>
- <section id="qsNBA" hidden><div id="qsAverages" class="qs-averages"></div><p class="qs-note">Current game only. Completed-quarter average excludes overtime and partial quarters. Live pace normalizes regulation points by elapsed regulation minutes.</p></section>
+ <div class="qs-body"><div id="qsStatus" class="qs-status" role="status"></div><div id="qsScoreboard" class="qs-scoreboard" role="group" aria-label="Current game score"></div><div class="qs-scroll"><table id="qsTable" class="qs-table" aria-label="Quarter by quarter scores"></table></div>
+ <section id="qsNBA" hidden><div id="qsAverages" class="qs-averages"></div><p id="qsProjectionNote" class="qs-note"></p></section>
  <p id="qsNote" class="qs-note" role="status"></p><div class="qs-footer"><small>Game data: ESPN</small><button id="qsRefresh" type="button">↻ Refresh</button></div></div>
 </dialog>
 <dialog id="playerStatsDialog" aria-labelledby="psName"><div class="ps-header"><div id="psPhoto" class="ps-face"></div><div class="ps-heading"><h2 id="psName">Player stats</h2><small id="psTeam"></small></div><button id="psClose" type="button" aria-label="Close player statistics">×</button></div><div class="ps-body"><div id="psGame" class="ps-game"></div><div id="psPick" class="ps-pick"></div><p id="psStatus" role="status"></p><div id="psGroups" style="display:grid;gap:9px"></div><div class="ps-footer"><small>Game data: ESPN</small><button id="psRefresh" type="button">↻ Refresh</button></div></div></dialog><script>function leagueLabel(v){return String(v||'').replace('Inglaterra','England').replace('España','Spain').replace('Italia','Italy').replace('Alemania','Germany').replace('Francia','France')}
@@ -2653,33 +2665,79 @@ function quarterGameData(game,league){
  const maxReported=Math.max(0,...lines.flatMap(m=>[...m.keys()]));
  const reached=started?(final?Math.max(4,safePeriod,maxReported):safePeriod||maxReported):0;
  const completed=final?4:started&&safePeriod>0?Math.min(4,Math.max(halftime?2:0,safePeriod-1+((clock===0||ended)?1:0))):0;
- return {pair,lines,type,status,started,final,clock,safePeriod,reached,completed,maxPeriod:Math.max(4,reached),halftime}
+ return {pair,lines,type,status,started,final,clock,safePeriod,reached,completed,maxPeriod:Math.max(4,reached),halftime,ended}
+}
+// NBA projection: extrapolate actual scoring per elapsed game minute.
+function nbaGameMinutes(data){
+ if(!data.started)return null;
+ if(data.final){const duration=48+5*Math.max(0,data.safePeriod-4,data.maxPeriod-4);return {elapsed:duration,duration}}
+ if(data.halftime)return {elapsed:24,duration:48};
+ const period=data.safePeriod;
+ if(!Number.isInteger(period)||period<1)return null;
+ const regulation=period<=4,periodSeconds=regulation?720:300;
+ const before=regulation?(period-1)*12:48+(period-5)*5;
+ const clock=data.ended?0:data.clock;
+ if(clock===null||!Number.isFinite(clock)||clock<0||clock>periodSeconds)return null;
+ return {elapsed:before+(periodSeconds-clock)/60,duration:regulation?48:48+(period-4)*5}
 }
 function nbaQuarterAverage(data,i){
  const line=data.lines[i],score=scoreValue(data.pair[i]?.score),n=data.completed;
  const completed=Array.from({length:n},(_,j)=>line.get(j+1));
  const average=n>0&&completed.every(Number.isFinite)?completed.reduce((a,b)=>a+b,0)/n:null;
- let pace=null;
- // During OT or at final, show the completed regulation average only.
- if(data.final||data.safePeriod>4)pace=average;
- else if(data.started&&data.safePeriod>=1&&data.safePeriod<=4&&score!==null){
-  const elapsed=data.halftime?24: data.clock!==null&&data.clock>=0&&data.clock<=720?(data.safePeriod-1)*12+(720-data.clock)/60:null;
-  if(elapsed!==null&&elapsed>0)pace=score/elapsed*12;
- }
- return {average,pace}
+ const time=nbaGameMinutes(data);
+ const usable=score!==null&&time&&time.elapsed>0;
+ const pace=usable?score/time.elapsed*12:null;
+ // The estimate includes the current overtime period, but never assumes another OT.
+ const projected=data.final?score:usable?Math.max(score,score/time.elapsed*time.duration):null;
+ return {average,pace,projected}
+}
+function nbaProjectionExplanation(data){
+ if(data.final)return 'Final scores shown. Completed-quarter average excludes overtime and partial quarters.';
+ if(!data.started)return 'Projection appears once the game starts and any game time has elapsed.';
+ const time=nbaGameMinutes(data);
+ if(!time||time.elapsed<=0)return 'Waiting for a valid game clock. Projection uses the current game’s scoring pace.';
+ if(data.safePeriod>4)return 'Projected total uses scoring pace through the current overtime period. Additional overtime is not assumed.';
+ return 'Projected team total = current scoring pace × 4 quarters (48 minutes). No overtime assumed. '+(time.elapsed<12?'Early-game projections can change quickly.':'Estimates update as the score and clock change.')+' Completed-quarter average excludes partial quarters.';
 }
 function quarterScoreButton(cls,score,game,league,date,name){
  const b=statsElement('button',cls+' quarter-score',score);b.type='button';
- b.title='View quarter scores'+(league==='NBA'?' and scoring averages':'');
+ b.title='View quarter scores'+(league==='NBA'?', scoring averages and projected team totals':'');
  b.setAttribute('aria-label',name+' score '+score+' — '+b.title);b.setAttribute('aria-haspopup','dialog');
  b.onclick=ev=>{ev.stopPropagation();openQuarterScores(game,league,date)};
  return b
+}
+function paintQuarterScoreboard(host,d){
+ const scoreText=c=>d.started?(scoreValue(c?.score)??'—'):'—';
+ if(d.pair.length!==2){host.hidden=true;host.replaceChildren();return}
+ host.hidden=false;
+ const teamCard=(c)=>{
+  const team=c.team||{},name=team.shortDisplayName||team.displayName||team.name||team.abbreviation||'Team';
+  const box=statsElement('div','qs-score-team'),mark=statsElement('div','qs-score-mark');
+  mark.style.setProperty('--score-glow',scoreboardGlow(team));
+  const abbrev=team.abbreviation||name.slice(0,3).toUpperCase(),fallback=statsElement('span','',abbrev);
+  mark.append(fallback);
+  const url=team.logo||team.logos?.[0]?.href;
+  if(url&&/^https:\/\//i.test(url)){const img=statsElement('img');img.alt='';img.src=url;img.onload=()=>{fallback.style.visibility='hidden'};img.onerror=()=>{fallback.style.visibility='visible';img.remove()};mark.append(img)}
+  box.append(mark,statsElement('strong','',name));
+  if(c.homeAway==='away'||c.homeAway==='home')box.append(statsElement('small','',c.homeAway));
+  return box
+ };
+ const key=JSON.stringify(d.pair.map(c=>[c.team?.id,c.team?.shortDisplayName,c.team?.displayName,c.team?.logo,c.team?.logos?.[0]?.href,c.homeAway]));
+ // Reuse team logos while the score changes rather than recreating the header.
+ if(host.dataset.teams!==key||host.children.length!==3){
+  const score=statsElement('div','qs-score-numbers');score.append(statsElement('b','',scoreText(d.pair[0])),statsElement('span','','–'),statsElement('b','',scoreText(d.pair[1])));
+  host.replaceChildren(teamCard(d.pair[0]),score,teamCard(d.pair[1]));host.dataset.teams=key
+ }else{
+  const scores=host.querySelectorAll('.qs-score-numbers b');d.pair.forEach((c,i)=>{const text=String(scoreText(c));if(scores[i].textContent!==text)scores[i].textContent=text})
+ }
+ host.setAttribute('aria-label',d.pair.map(c=>(c.team?.displayName||c.team?.abbreviation||'Team')+' '+scoreText(c)).join(' versus '));
 }
 function paintQuarterScores(ctx){
  const d=quarterGameData(ctx.game,ctx.league),table=qs$('qsTable');
  qs$('qsLeague').textContent=ctx.league+' · '+ctx.date;
  qs$('qsTitle').textContent='Quarter scores';
- qs$('qsStatus').textContent=deviceGameDetail(ctx.game,d.type,ctx.date)||d.type.description||(d.final?'Final':d.started?'Live':'Scheduled');
+ const status=qs$('qsStatus');status.dataset.state=d.final?'final':d.started?'live':'pre';status.textContent=d.final?'FINAL':d.halftime?'● HALFTIME':d.started?'● '+(deviceGameDetail(ctx.game,d.type,ctx.date)||d.type.description||'LIVE'):deviceGameDetail(ctx.game,d.type,ctx.date)||d.type.description||'Scheduled';
+ paintQuarterScoreboard(qs$('qsScoreboard'),d);
  const head=statsElement('thead'),row=statsElement('tr');
  const th=label=>{const h=statsElement('th','',label);h.scope='col';return h};
  row.append(th('Team'));
@@ -2700,9 +2758,10 @@ function paintQuarterScores(ctx){
  if(nba){const avg=qs$('qsAverages'),cards=d.pair.map((c,i)=>{
   const a=nbaQuarterAverage(d,i),card=statsElement('div','qs-avg-card'),name=c.team?.shortDisplayName||c.team?.displayName||'Team';
   card.append(statsElement('h3','',name));
+  const projection=statsElement('div','qs-projection');projection.dataset.final=String(d.final);projection.append(statsElement('small','',d.final?'Final team total':'Projected team total'),statsElement('strong','',a.projected===null?'—':d.final?String(a.projected):a.projected.toFixed(1)));card.append(projection);
   for(const [label,value] of [['Avg pts / completed Q',a.average],['Pace / 12 min',a.pace]]){const r=statsElement('div','qs-avg-row');r.append(statsElement('small','',label),statsElement('b','',value===null?'—':value.toFixed(1)));card.append(r)}
   return card
- });if(avg.innerHTML!==cards.map(c=>c.outerHTML).join(''))avg.replaceChildren(...cards)}
+ });if(avg.innerHTML!==cards.map(c=>c.outerHTML).join(''))avg.replaceChildren(...cards);qs$('qsProjectionNote').textContent=nbaProjectionExplanation(d)}
  qs$('qsNote').textContent=ctx.error?'Latest refresh unavailable — showing last available ESPN data.':!d.started?'Quarter scores appear after tipoff or kickoff.':d.lines.every(x=>x.size===0)?'Quarter scores not published by ESPN yet.':d.final?'Final score · overtime shown separately when played.':'Live quarter scores · refreshes about every 30 seconds.';
 }
 function openQuarterScores(game,league,date){
