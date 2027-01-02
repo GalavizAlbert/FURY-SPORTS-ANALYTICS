@@ -589,7 +589,21 @@ button.quarter-score:hover,button.quarter-score:focus-visible{outline:2px solid 
 .fixture-score-card>button.fixture-select{display:block;width:100%;text-align:left;padding:0;border:0;background:transparent;color:inherit;font-size:11px;line-height:1.25}
 .fixture-score-card button.quarter-score{margin-left:auto;display:inline-grid;place-items:center;min-width:22px;padding:3px 4px;background:#fff!important;color:#111!important;border-radius:5px;font-size:11px;font-weight:800;line-height:1}
 @media(max-width:360px){.qs-body{padding:12px 10px}.qs-table th,.qs-table td{padding:7px 3px}.qs-team img{width:19px;height:19px}.qs-avg-card{padding:7px}}
-</style></head><body class="access-locked"><header class="fury-banner" aria-label="Fury Picks">
+</style><style>
+#kalshiFormQuotes button.ml-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:2px 10px;min-height:58px;padding:9px 11px;border-radius:14px;background:linear-gradient(115deg,#282d44,#212538);border:1px solid #3d435e;color:#fafaff}
+#kalshiFormQuotes button.ml-card[aria-pressed=true]{background:linear-gradient(110deg,#51359e,#39276f);border-color:#b39aff;box-shadow:inset 3px 0 #ba9aff}
+#kalshiFormQuotes .ml-card:focus-visible{outline:2px solid #d8cdff}
+.ml-emblem{grid-column:1;grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#16192c;color:#d3c7ff;font-size:12px}
+.ml-emblem img{width:31px;height:31px;object-fit:contain;filter:drop-shadow(0 1px 3px #ffffff38)}
+.ml-name{grid-column:2;grid-row:1/3;font-size:13px;font-weight:700;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+#kalshiFormQuotes .ml-card .pk-option-price{grid-column:3;grid-row:1/3}
+#kalshiFormQuotes .ml-card .pk-option-price b{font-size:15px;color:#79f4cf}
+#kalshiFormQuotes .ml-card .pk-prob{color:#ddd9f5;font-size:11px}
+#kalshiFormQuotes .ml-card[data-slip-selected=true] .ml-name{grid-row:1}
+#kalshiFormQuotes .ml-card[data-slip-selected=true]::after{grid-column:2;grid-row:2}
+#freePicksPanel #freeSide.ml-crest{padding-left:44px;background-image:var(--crest);background-size:26px 26px;background-position:10px center;background-repeat:no-repeat;text-overflow:ellipsis}
+</style>
+</head><body class="access-locked"><header class="fury-banner" aria-label="Fury Picks">
  <div class="fury-brand">
   <img class="fury-logo" alt="Fury Picks logo" width="96" height="96" src="https://galavizalbert.github.io/FURY-SPORTS-ANALYTICS/icons/Fury-Picks-Logo.png">
   <div class="fury-brand-copy">
@@ -606,10 +620,12 @@ button.quarter-score:hover,button.quarter-score:focus-visible{outline:2px solid 
 <div class="today-datebar"><button id="schedulePrev" type="button" aria-label="Previous day">‹</button><input id="scheduleDatePick" type="date" aria-label="Schedule date"><button id="scheduleNext" type="button" aria-label="Next day">›</button><button id="scheduleToday" type="button">Today</button></div>
 <style>
 #leagueStrip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#7761ae transparent;padding:5px 1px 8px;max-width:100%;scroll-snap-type:x proximity}
-#leagueStrip button{display:grid;justify-items:center;align-content:center;gap:5px;flex:none;min-width:64px;padding:7px 9px;border:1px solid #42385e;border-radius:13px;background:#1d1831;color:#e8e3ff;font:600 11px/1.2 system-ui;white-space:nowrap;scroll-snap-align:start}
-#leagueStrip button[aria-pressed=true],#leagueStrip button:hover{background:#493280;border-color:#b198ff;color:white}
-#leagueStrip b{display:grid;place-items:center;height:32px;min-width:32px;color:#cebfff;font-size:13px}
-#leagueStrip img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 3px #ffffff65)}
+#leagueStrip button{display:grid;justify-items:center;align-content:center;gap:7px;flex:none;min-width:58px;padding:5px 4px;border:0;background:transparent;color:#e8e3ff;font:600 11px/1.2 system-ui;white-space:nowrap;scroll-snap-align:start}
+#leagueStrip b{display:grid;place-items:center;box-sizing:border-box;width:46px;height:46px;border-radius:50%;background:#39415c;border:1px solid #59647f;color:#fff;font-size:12px;overflow:hidden}
+#leagueStrip img{width:34px;height:34px;object-fit:contain}
+#leagueStrip button[aria-pressed=true] b{box-shadow:0 0 0 2px #201632,0 0 0 4px #ae82ff}
+#leagueStrip button[aria-pressed=true],#leagueStrip button:hover{color:#cbaaff}
+#leagueStrip button:hover b{outline:2px solid #ae82ff}
 </style>
 <div id="leagueStrip" role="group" aria-label="Filter schedule by league"></div>
 <div class="today-filterbar" role="group" aria-label="Filter schedule by sport" id="todayScheduleFilters"></div>
@@ -1114,8 +1130,13 @@ function pkTeamVariants(t,league){
  const raw=String(t?.abbreviation||'').toUpperCase();
  const aliases={GS:['GSW'],GSW:['GS'],NY:['NYK'],NYK:['NY'],NO:['NOP'],NOP:['NO'],SA:['SAS'],SAS:['SA'],UTAH:['UTA'],UTA:['UTAH'],WSH:['WAS'],WAS:['WSH'],BKN:['BRK'],BRK:['BKN'],JAX:['JAC'],JAC:['JAX'],GB:['GNB'],KC:['KAN'],NE:['NWE'],SF:['SFO'],TB:['TAM'],LV:['LVR'],LAC:['SD'],LAR:['LA']};
  const codes=[raw,...(aliases[raw]||[])].filter(x=>/^[A-Z0-9]{2,5}$/.test(x));
+ const extraNames=[];
+ if(league==='Soccer · La Liga (España)'){
+  if(raw==='RAY'||pkName(t?.displayName)==='rayovallecano'){codes.push('RVC');extraNames.push('Vallecano')}
+  if(raw==='VAL'||pkName(t?.displayName)==='valencia')codes.push('VCF');
+ }
  if(league==='NFL'){const x=scNflCode(t?.displayName,league);if(x)codes.push(x,...(aliases[x]||[]))}
- return {codes:[...new Set(codes)],names:[t?.displayName,t?.shortDisplayName,t?.name,t?.location,t?.nickname,t?.abbreviation,...codes].map(pkName).filter(Boolean),label:t?.displayName||t?.shortDisplayName||raw}
+ return {codes:[...new Set(codes)],names:[t?.displayName,t?.shortDisplayName,t?.name,t?.location,t?.nickname,t?.abbreviation,...extraNames,...codes].map(pkName).filter(Boolean),label:t?.displayName||t?.shortDisplayName||raw}
 }
 function pkDate(date){const d=new Date(date);if(!Number.isFinite(d.getTime()))return '';const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'2-digit',month:'short',day:'2-digit'}).formatToParts(d);return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('').toUpperCase()}
 function pkEventSuffix(eventTicker,series,date){const prefix=series+'-'+date;return String(eventTicker||'').startsWith(prefix)?String(eventTicker).slice(prefix.length):null}
@@ -1335,7 +1356,7 @@ async function pkGetOdds(league,game,pick){
   const slot=pkMLSlot(m,teams),price=pkPrice(m,'no');
   return slot>=0&&price?[{ticker:m.ticker,eventTicker:m.event_ticker,label:(slot===2?'Draw':teams[slot].label)+' (No)',line:null,team:slot,price,side:'no'}]:[]
  })):undefined;
- return {rows,noRows,teams,reason:'No matching open quote'};
+ return {rows,noRows,teams,reason:!matched.length?'No matching open market':'No open quotes'};
 }
 function pkExact(result,pick){
  if(pick.kind==='contract')return result.rows.find(q=>q.ticker===pick.ticker&&q.side===pick.side);
@@ -1754,10 +1775,29 @@ function pkRenderTeamTotals(result,game,options,status,el){
  if(el('freeGameLine').value===''){const slot=pkTeamSlot(el('freeSide').value,result.teams);const row=defaults[slot]||defaults.find(Boolean);if(row)choose(row)}
  update()
 }
+function mlLogo(team){
+ const url=team?.logo||team?.logos?.[0]?.href;
+ return parlayImageURLValid(url)?url:'';
+}
+function mlEmblem(team,isDraw){
+ const mark=statsElement('span','ml-emblem',isDraw?'X':team?.abbreviation||'•');
+ mark.setAttribute('aria-hidden','true');
+ const url=mlLogo(team);
+ if(url&&!isDraw){
+  const img=new Image();img.alt='';img.onload=()=>mark.replaceChildren(img);img.src=url;
+ }
+ return mark;
+}
+function mlSelectLogo(side,url){
+ side.classList.toggle('ml-crest',!!url);
+ if(url)side.style.setProperty('--crest','url('+JSON.stringify(url)+')');
+ else side.style.removeProperty('--crest');
+}
 function queueKalshiForm(){clearTimeout(pkFormTimer);const seq=++pkFormSeq;pkFormTimer=setTimeout(()=>void pkFormOdds(seq),250)}
 async function pkFormOdds(seq){
  const el=id=>document.getElementById(id),status=el('kalshiFormStatus'),options=el('kalshiFormQuotes'),kind=el('freeKind').value,league=el('freeLeague').value,date=el('freeDate').value,event=el('freeEvent').value.trim();
  if(seq!==pkFormSeq)return;
+ mlSelectLogo(el("freeSide"),"");
  pkPropControls(league,kind);
  const catalogKey=[league,date,event].join('|');
  if(kind==='prop')pkPropReset(catalogKey);
@@ -1777,6 +1817,11 @@ async function pkFormOdds(seq){
  if(!game){status.textContent='Choose a matching ESPN game to load odds.';return}
  if(game.status?.type?.completed||game.competitions?.[0]?.status?.type?.completed){status.textContent='Game finished · no current quote.';return}
  if(kind==='prop'){await pkLoadPropCatalog(league,game,catalogKey,seq);return}
+ const mlTeams=kind==='ml'?orderedCompetitors(game.competitions?.[0]?.competitors||game.competitors,league).map(c=>c.team):[];
+ if(mlTeams.length===2){
+  const side=el('freeSide'),slot=pkTeamSlot(side.value,mlTeams.map(t=>pkTeamVariants(t,league)));
+  mlSelectLogo(side,mlLogo(mlTeams[slot]));
+ }
  const result=await pkGetOdds(league,game,pick);if(seq!==pkFormSeq)return;
  if(kind==='teamtotal'){pkRenderTeamTotals(result,game,options,status,el);return}
  if(kind==='spread'||kind==='total'){
@@ -1786,7 +1831,10 @@ async function pkFormOdds(seq){
   if(seq!==pkFormSeq)return;pkRenderSpread(result,game,reference,options,status,el,kind);return
  }
  const exact=pkExact(result,pick);status.textContent=exact?'Selected: '+pkQuoteWithProb(exact.price):(result.rows.length?'Choose an available line below.':result.reason);
- for(const row of result.rows){const b=document.createElement('button');b.type='button';b.className='kalshi-option';b.setAttribute('aria-pressed',String(row===exact));const label=statsElement('span','',row.label),price=statsElement('span','pk-option-price');price.append(statsElement('b','',pkQuote(row.price)),pkProbLabel(row.price));b.append(label,price);b.title='Current '+row.side.toUpperCase()+' ask; before fees';const slipSelection=multiGameSelection(kind,row.team===2?'Draw':[...el('freeSide').options].find(o=>pkTeamSlot(o.value,result.teams)===row.team)?.value,row.line);multiMarkQuote(b,slipSelection);b.onclick=()=>{
+ for(const row of result.rows){const b=document.createElement('button');b.type='button';b.className='kalshi-option';b.setAttribute('aria-pressed',String(row===exact));const label=statsElement('span','',row.label),price=statsElement('span','pk-option-price');price.append(statsElement('b','',pkQuote(row.price)),pkProbLabel(row.price));if(kind==='ml'){
+ b.classList.add('ml-card');label.className='ml-name';
+ b.append(mlEmblem(mlTeams[row.team],row.team===2),label,price);
+ }else b.append(label,price);b.title='Current '+row.side.toUpperCase()+' ask; before fees';const slipSelection=multiGameSelection(kind,row.team===2?'Draw':[...el('freeSide').options].find(o=>pkTeamSlot(o.value,result.teams)===row.team)?.value,row.line);multiMarkQuote(b,slipSelection);b.onclick=()=>{
   if(kind==='prop'){el('freeDirection').value=row.team===1?'Under':'Over';el('freeLine').value=String(row.line);el('freeLine').dispatchEvent(new Event('input'))}
   else {if(kind==='total')el('freeSide').value=row.team===1?'Under':'Over';else if(row.team===2)el('freeSide').value='Draw';else {const name=result.teams[row.team].label;const target=[...el('freeSide').options].find(o=>pkName(o.value)===pkName(name)||pkTeamSlot(o.value,result.teams)===row.team);if(!target)return;el('freeSide').value=target.value}if(kind!=='ml')el('freeGameLine').value=String(row.line);el('freeSide').dispatchEvent(new Event('change'))}
   multiToggleQuote(b,row,slipSelection);queueKalshiForm();
@@ -3006,8 +3054,18 @@ document.getElementById('showSchedule').onclick=()=>window.furyShowPanel('schedu
  function logo(url,cls,fallback=''){const wrap=el('span','today-team-icon',fallback);if(!/^https:\/\//i.test(url||''))return wrap;const img=el('img',cls);img.src=url;img.alt='';img.loading='lazy';img.onerror=()=>img.replaceWith(wrap);return img}
  const strip=$('leagueStrip'),marks=new Map();
  let leagueChoice=null;
- const priority=['NFL','NBA','Liga MX','Premier League','Champions League','La Liga','Serie A','Bundesliga','Ligue 1','MLS','Europa League','Conference League'];
- const rank=f=>priority.includes(f.name)?priority.indexOf(f.name):f.sport==='Soccer'?20:30;
+ const leagueIcons={
+ NFL:'nfl',NBA:'nba','Premier League':23,'La Liga':15,'Serie A':12,Bundesliga:10,'Liga MX':22,'Ligue 1':9,'Champions League':2,'Europa League':2310,MLS:19,'Conference League':20296,
+ MLB:'mlb',NHL:'nhl',WNBA:'wnba','NCAA Football':'Football','NCAA Basketball':'MensBasketball','Primeira Liga':14,Eredivisie:11,'Süper Lig':18,'Scottish Premiership':45,'Belgian Pro League':6};
+ const shortNames={'Premier League':'Premier','Champions League':'UCL','Europa League':'UEL','Conference League':'UECL','NCAA Football':'NCAAF','NCAA Basketball':'NCAAB','Scottish Premiership':'Scotland','Belgian Pro League':'Belgium'};
+ const rank=f=>Object.keys(leagueIcons).indexOf(f.name);
+ function iconURL(name){
+  const code=leagueIcons[name],base='https://a.espncdn.com/';
+  if(typeof code==='number')return base+'i/leaguelogos/soccer/500-dark/'+code+'.png';
+  if(name.startsWith('NCAA'))return base+'redesign/assets/img/icons/NCAASports_'+code+'.png';
+  const path='/i/teamlogos/leagues/500-dark/'+code+'.png';
+  return ['nba','mlb'].includes(code)?base+'combiner/i?img='+path+'&w=500&h=500&transparent=true':base.slice(0,-1)+path;
+ }
  function choose(f,v){
   leagueChoice=f;sport=v;
   for(const b of strip.children)b.setAttribute('aria-pressed',String(b.dataset.feed===(f?.feed||'')));
@@ -3015,21 +3073,26 @@ document.getElementById('showSchedule').onclick=()=>window.furyShowPanel('schedu
   if(!f)strip.scrollLeft=0;
   render()
  }
- for(const f of [null,...feeds.slice().sort((a,b)=>rank(a)-rank(b))]){
+ for(const f of [...feeds.slice().sort((a,b)=>rank(a)-rank(b)),null]){
   const name=f?.name||'All leagues',b=el('button'),mark=el('b','',f?name.split(' ').map(w=>w[0]).join('').length>1?name.split(' ').map(w=>w[0]).join(''):name.slice(0,3).toUpperCase():'▦');
   b.type='button';b.dataset.feed=f?.feed||'';b.setAttribute('aria-label',name);mark.setAttribute('aria-hidden','true');
-  b.setAttribute('aria-pressed',String(!f));b.append(mark,el('span','',name));strip.append(b);
-  if(f)marks.set(f.feed,mark);
+  b.setAttribute('aria-pressed',String(!f));b.append(mark,el('span','',shortNames[name]||name));strip.append(b);
+  if(f)marks.set(f.feed,{mark,url:iconURL(name)});
   b.onclick=()=>{choose(f,'All sports');b.scrollIntoView({block:'nearest',inline:'nearest'})}
  }
  function refreshMarks(){
-  for(const [feed,mark] of marks){
-   const media=parlayLeagueMedia.get(feed),url=media?.logos?.[0]?.href||media?.logo;
-   if(!/^https:\/\//i.test(url||'')||mark.dataset.url===url)continue;
+  for(const [feed,item] of marks){
+   const {mark}=item,media=parlayLeagueMedia.get(feed);
+   const url=item.url||media?.logos?.[0]?.href||media?.logo;
+   if(!url||!url.startsWith('https://')||mark.dataset.url===url)continue;
    mark.dataset.url=url;
-   const img=new Image();img.alt='';img.onload=()=>{if(mark.dataset.url===url)mark.replaceChildren(img)};img.src=url;
+   const img=new Image();img.alt='';
+   img.onload=()=>mark.replaceChildren(img);
+   img.onerror=()=>{if(item.url){item.url=null;refreshMarks()}};
+   img.src=url;
   }
  }
+ refreshMarks();
  for(const v of ['All sports','Football','Basketball','Soccer','Baseball','Hockey']){
   const b=el('button','',v);b.type='button';b.setAttribute('aria-pressed',String(v===sport));
   b.onclick=()=>choose(null,v);filters.append(b)
@@ -3138,7 +3201,7 @@ document.getElementById('showSchedule').onclick=()=>window.furyShowPanel('schedu
       grid.append(schedulePriceButton('ml',row,league.value,gameDate,event,pair,subject+' '+label,pending?'…':'—'));
      }
     }
-    marketStatus.textContent=pending?'Loading odds…':count?'Tap odds to add · before fees':quotes?.ml===null?'Odds unavailable · refresh to retry':'No open quotes';
+    marketStatus.textContent=pending?'Loading odds…':count?'Tap odds to add · before fees':quotes?.ml===null?'Odds unavailable · refresh to retry':(quotes?.ml?.reason||'No open quotes');
     return
    }
    grid.replaceChildren(el('span','today-market-col',''),...['Spread','Total','Winner'].map(x=>el('span','today-market-col',x)));
